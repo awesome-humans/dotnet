@@ -62,10 +62,10 @@ With `TreatWarningsAsErrors` on, a missing `StringComparison` fails the build. M
 
 ```csharp
 // CA1309 reports this one
-var isJson = string.Equals(header, "application/json", StringComparison.InvariantCultureIgnoreCase);
+bool isJson = string.Equals(header, "application/json", StringComparison.InvariantCultureIgnoreCase);
 
 // CA1309 and Meziantou.Analyzer stay silent, and only RS0030 reports it
-var isApplication = header.StartsWith("application/", StringComparison.InvariantCultureIgnoreCase);
+bool isApplication = header.StartsWith("application/", StringComparison.InvariantCultureIgnoreCase);
 ```
 
 ### Treat `InvariantGlobalization` as an explicit decision, never an inherited template line

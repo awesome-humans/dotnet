@@ -137,9 +137,9 @@ public sealed record Product(int Id, string Name);
 public sealed record ProductNotFound(string Sku);
 public readonly union ProductLookup(Product, ProductNotFound);
 
-public closed record class PaymentResult;
-public sealed record class Paid(string Reference) : PaymentResult;
-public sealed record class Declined(string Reason) : PaymentResult;
+public closed record PaymentResult;
+public sealed record Paid(string Reference) : PaymentResult;
+public sealed record Declined(string Reason) : PaymentResult;
 
 public static class Describe
 {
