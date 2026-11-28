@@ -46,7 +46,7 @@ Use Blazor for web UI, .NET MAUI for mobile, and Avalonia for cross-platform des
 
 - **Use bUnit with xUnit v3,** the stack in [testing.md](testing.md), at the versions [templates/Directory.Packages.props](../templates/Directory.Packages.props) pins. The test class inherits `BunitContext` and renders with `Render<T>()`. ([bUnit: Writing tests](https://bunit.dev/docs/getting-started/writing-tests.html))
 
-  <!-- Verified: compiles and passes on net11.0 / bunit 2.15.2 / xunit.v3 4.0.3 (2026-11-14) -->
+  <!-- Verified: compiles and passes on net11.0 / bunit 2.15.2 / xunit.v3 4.0.3 (2026-11-28) -->
 
   ```csharp
   public sealed class CounterTests : BunitContext

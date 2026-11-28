@@ -1,4 +1,4 @@
-# awesome-humans/dotnet template | targets: net11.0, csharp-15 | last-reviewed: 2026-11-28 | sources: meziantou, ms-learn
+# awesome-humans/dotnet template | targets: net11.0, csharp-15 | last-reviewed: 2026-11-14 | sources: meziantou, ms-learn
 # Copy to the repository root. Remove a rule only after you've decided you disagree with it.
 
 root = true

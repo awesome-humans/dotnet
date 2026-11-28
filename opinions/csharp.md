@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-14
 sources:
   [
     andrew-lock,
@@ -218,7 +218,7 @@ To pass a capacity or a comparer, put a `with(...)` element first, as in `HashSe
 
 **Seal every class and record that isn't designed for inheritance, public ones included.** A type is designed for inheritance when it's `abstract` or `closed`, or has a `virtual` member. Sealing records the decision not to extend the type by inheritance, and you can undo it: "While sealing an unsealed class is a breaking change, unsealing a sealed class isn't." ([Seemann: Pendulum swing: sealed by default](https://blog.ploeh.dk/2021/03/08/pendulum-swing-sealed-by-default/))
 
-Sealing also lets the JIT turn virtual calls into direct calls and check a type in one comparison. On .NET 6, Meziantou measured an `is` check at 1.656 ns against an unsealed type and 0.151 ns against a sealed one. The .NET runtime team has "adopted a general policy that all non-public types that can be sealed should be". ([Meziantou: Performance benefits of sealed class in .NET](https://www.meziantou.net/performance-benefits-of-sealed-class.htm), [Toub: Performance Improvements in .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6/))
+Sealing also lets the JIT turn virtual calls into direct calls and check a type in one comparison. On .NET 6, Meziantou measured an `is` check at 1.66 ns against an unsealed type and 0.15 ns against a sealed one. The .NET runtime team has "adopted a general policy that all non-public types that can be sealed should be". ([Meziantou: Performance benefits of sealed class in .NET](https://www.meziantou.net/performance-benefits-of-sealed-class.htm), [Toub: Performance Improvements in .NET 6](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-6/))
 
 ```csharp
 // The default: nothing is meant to derive from it.
@@ -243,10 +243,10 @@ public sealed class Circle(double radius) : Shape
 }
 ```
 
-[templates/.editorconfig](../templates/.editorconfig) enforces the rule. CA1852 and MA0053 report an unsealed non-public class, and `MA0053.public_class_should_be_sealed = true` extends MA0053 to public classes and records. On SDK 11.0.100 with Meziantou.Analyzer 3.0.340, MA0053 doesn't report a public class that's abstract, has a `virtual` member, or derives from `Exception`. ([Microsoft Learn: CA1852](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1852), [Meziantou: Performance benefits of sealed class in .NET](https://www.meziantou.net/performance-benefits-of-sealed-class.htm))
+[templates/.editorconfig](../templates/.editorconfig) enforces the rule. CA1852 and MA0053 report an unsealed non-public class, and `MA0053.public_class_should_be_sealed = true` extends MA0053 to public classes and records. On SDK 11.0.100 with Meziantou.Analyzer 3.0.340, MA0053 doesn't report a public class that's abstract, has a `virtual` member, or derives from `Exception`. CA1852 still reports a non-public class that has a `virtual` member when nothing in its assembly derives from it, so seal that one too. ([Microsoft Learn: CA1852](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1852), [Meziantou.Analyzer: MA0053](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0053.md), [Meziantou: Performance benefits of sealed class in .NET](https://www.meziantou.net/performance-benefits-of-sealed-class.htm))
 
 - **In a published library, seal a public class in the release that adds it.** A later release can't: "DISALLOWED: Sealing a type that was previously unsealed". ([Microsoft Learn: Change rules for compatibility](https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules))
-- **When an EF Core entity uses lazy-loading proxies, leave it unsealed.** A proxy lazy-loads a navigation that "must be `virtual` and on a class that can be inherited from". Suppress MA0053 on that entity, and write the reason in the suppression. ([Microsoft Learn: Lazy loading of related data](https://learn.microsoft.com/ef/core/querying/related-data/lazy))
+- **When an EF Core entity uses lazy-loading proxies, leave it unsealed.** A proxy lazy-loads a navigation that "must be `virtual` and on a class that can be inherited from". Those `virtual` navigations make a public entity a type designed for inheritance, so MA0053 doesn't report it. ([Microsoft Learn: Lazy loading of related data](https://learn.microsoft.com/ef/core/querying/related-data/lazy))
 
 ### Nullable reference types
 
