@@ -89,7 +89,7 @@ builder.Services.AddRateLimiter(options =>
 WebApplication app = builder.Build();
 app.UseRateLimiter();
 
-app.MapGet("/api/orders", () => Results.Ok()).RequireRateLimiting("api");
+app.MapGet("/api/orders", () => TypedResults.Ok()).RequireRateLimiting("api");
 ```
 
 The limiters keep their counts in memory, so each app instance enforces its own limits. That makes rate limiting a guard against unfair use and abuse, not DDoS. Put DDoS protection in front of the app, in a WAF or CDN. Load-test your limits before you ship them. ([Microsoft Learn: Rate limiting middleware in ASP.NET Core](https://learn.microsoft.com/aspnet/core/performance/rate-limit))
@@ -217,11 +217,11 @@ builder.Services.AddHybridCache();
 
 WebApplication app = builder.Build();
 
-app.MapGet("/api/orders/{id}", async (string id, HybridCache cache, CancellationToken ct) =>
+app.MapGet("/api/orders/{id}", async (string id, HybridCache cache, CancellationToken cancellationToken) =>
     await cache.GetOrCreateAsync(
         $"order:{id}",
         async token => await LoadOrderAsync(id, token),
-        cancellationToken: ct));
+        cancellationToken: cancellationToken));
 ```
 
 Concurrent callers for the same key share one factory call. A distributed backend, such as Redis or Postgres, plugs in through your existing `IDistributedCache` registration, and the call sites don't change.
