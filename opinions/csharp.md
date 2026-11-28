@@ -112,7 +112,7 @@ customer?.LastSeen = DateTimeOffset.UtcNow;
 
 ### Pattern matching
 
-**Check for null with `is null` and `is not null`, and use a switch expression when each branch produces a value.** An overloaded `==` or `!=` can't change the result of an `is` pattern. A switch expression with property, relational, and type patterns replaces an `if`/`else` chain with one table. The compiler reports CS8509 when "The switch expression does not handle all possible values of its input type". ([Microsoft Learn: Pattern matching errors and warnings](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/pattern-matching-warnings))
+**Check for null with `is null` and `is not null`, and use a switch expression when each branch produces a value.** An overloaded `==` or `!=` can't change the result of an `is` pattern. A switch expression with property, relational, and type patterns replaces an `if`/`else` chain with one table. The compiler reports [CS8509](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/pattern-matching-warnings) when "The switch expression does not handle all possible values of its input type". ([Microsoft Learn: Pattern matching errors and warnings](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/pattern-matching-warnings))
 
 ```csharp
 public static decimal DiscountFor(Customer customer) => customer switch
