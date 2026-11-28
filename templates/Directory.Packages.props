@@ -49,7 +49,7 @@
 
   <!-- No Microsoft.Testing.Platform entry: xunit.v3 brings its own compatible version, and
        a pin here overrides it through transitive pinning. A pin below the version xunit.v3
-       needs fails restore with NU1109. A pin a major version above it restores and builds,
+       needs fails restore with NU1109. An MTP v2 pin under xunit.v3 3.x restores and builds,
        and then every test run throws a TypeLoadException (opinions/testing.md). -->
   <ItemGroup Label="Testing">
     <PackageVersion Include="bunit" Version="2.15.2" />
