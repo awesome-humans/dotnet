@@ -17,7 +17,7 @@ sources: [andrew-lock, barry-dorrans, code-with-mukesh, ms-learn]
 | [opinions/aspnet-core.md](../opinions/aspnet-core.md)                   | Non-root containers, and TLS ownership behind a proxy                                                                                                                                                                                                 |
 | [opinions/ci.md](../opinions/ci.md)                                     | NuGet Audit under the warnings rule, package source mapping, and trusted publishing instead of an API key                                                                                                                                             |
 | [opinions/data-access.md](../opinions/data-access.md)                   | Parameterised raw SQL: interpolated methods only, and never a `*Raw` method with input                                                                                                                                                                |
-| [templates/Directory.Build.props](../templates/Directory.Build.props)   | NU1901 to NU1904 failing restore on purpose. #123 had already reframed the lock file as a content pin, not drift protection.                                                                                                                          |
+| [templates/Directory.Build.props](../templates/Directory.Build.props)   | [NU1901](https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1901-nu1904) to NU1904 failing restore on purpose. #123 had already reframed the lock file as a content pin, not drift protection.                                         |
 
 ## Still blocked on a source
 
@@ -32,7 +32,7 @@ sources: [andrew-lock, barry-dorrans, code-with-mukesh, ms-learn]
 ## Waiting on a release, not a source
 
 - **.NET 11 GA, expected November 2026:** The CSRF note in aspnet-core-security.md becomes the opinion, and the CORS allowed-origins list becomes part of CSRF configuration. The CSP-compliant `Virtualize` component removes the .NET 8 to 10 conflict recorded under security headers. This is for `refresh-dotnet-versions`.
-- **`CheckSdkVulnerabilities`:** `ms-learn` documents the property, and warning NETSDK1239 for an end-of-life SDK. ([Microsoft Learn: .NET releases, patches, and support](https://learn.microsoft.com/dotnet/core/releases-and-support), reviewed 2026-05-15) The installed 10.0.400 SDK doesn't reference it, NETSDK1238, or NETSDK1240. Adopt it when an SDK this repository pins includes it.
+- **`CheckSdkVulnerabilities`:** `ms-learn` documents the property, and warning [NETSDK1239](https://learn.microsoft.com/dotnet/core/tools/sdk-errors/netsdk1239) for an end-of-life SDK. ([Microsoft Learn: .NET releases, patches, and support](https://learn.microsoft.com/dotnet/core/releases-and-support), reviewed 2026-05-15) The installed 10.0.400 SDK doesn't reference it, [NETSDK1238](https://learn.microsoft.com/dotnet/core/tools/sdk-errors/netsdk1238), or [NETSDK1240](https://learn.microsoft.com/dotnet/core/tools/sdk-errors/netsdk1240). Adopt it when an SDK this repository pins includes it.
 - **.NET 8 and 9 end of support, 2026-11-10:** [opinions/security.md](../opinions/security.md) records the date. After it, `review-project` should report either target framework as a finding.
 
 ## A lead for `vet-source`

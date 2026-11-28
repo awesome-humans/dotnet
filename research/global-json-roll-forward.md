@@ -99,7 +99,7 @@ Its design document names this exact case: users "are often not in control of th
 </PropertyGroup>
 ```
 
-Under .NET 10, that value keeps `PrunePackageReference` off by default, keeps the legacy restore resolver with lock files, and keeps a versionless `PackageReference` at warning NU1603 instead of error NU1015.
+Under .NET 10, that value keeps `PrunePackageReference` off by default, keeps the legacy restore resolver with lock files, and keeps a versionless `PackageReference` at warning [NU1603](https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1603) instead of error [NU1015](https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1015).
 It has two limits:
 
 - It covers only the documented behaviours, mostly restore and NuGet diagnostics. An MSBuild change like custom-culture handling needs its own flag.

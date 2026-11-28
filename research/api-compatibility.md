@@ -70,7 +70,7 @@ For an intentional break, generate the suppression file with `GenerateCompatibil
 Baseline validation fails the pack, but it doesn't show a reviewer the change while the pull request is open, and it ignores additions.
 Three tools write the surface into the repository, and they differ in where the check runs:
 
-- **`Microsoft.CodeAnalysis.PublicApiAnalyzers`** (5.6.0 as of 2026-09-25, now maintained in `dotnet/roslyn`): `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` beside the project. RS0016 reports a public symbol missing from the files, and RS0017 an entry that no longer exists. With `#nullable enable` at the top of the files, RS0036 and RS0037 track nullable annotations too.
+- **`Microsoft.CodeAnalysis.PublicApiAnalyzers`** (5.6.0 as of 2026-09-25, now maintained in `dotnet/roslyn`): `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` beside the project. [RS0016](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/Microsoft.CodeAnalysis.PublicApiAnalyzers.md) reports a public symbol missing from the files, and RS0017 an entry that no longer exists. With `#nullable enable` at the top of the files, RS0036 and RS0037 track nullable annotations too.
 - **PublicApiGenerator with Verify:** A test renders the surface as C# and snapshots it, and fails with a diff when it changes. Andrew Lock prefers this, and says plainly that it detects rather than prevents: "Neither of these approaches will prevent breaking changes to your API, but they both provide a way for you to document and track what your public API is." ([Lock: Preventing breaking changes in public APIs with PublicApiGenerator](https://andrewlock.net/preventing-breaking-changes-in-public-apis-with-publicapigenerator/), 2024-09-10)
 - **Meziantou.Framework.PublicApiGenerator:** A generator that writes compilable C# for the surface, verified in CI with `--verify-no-change`. "The generated file becomes a small contract that lives next to your source code. If the file changes, reviewers know the public API changed too." ([Meziantou: Generate and review the public API of a .NET library](https://www.meziantou.net/generate-and-review-the-public-api-of-a-dotnet-library.htm), 2026-08)
 
@@ -108,7 +108,7 @@ Serialization formats are a separate topic.
 Checked on SDK 10.0.400:
 
 - **A new `ReadOnlySpan<T>` overload captures array callers.** With `Describe(IEnumerable<int>)` shipped, adding `Describe(ReadOnlySpan<int>)` changes the call `Describe(int[])`:
-  - A C# 13 caller **fails to compile** with CS0121, an ambiguous call: a source break.
+  - A C# 13 caller **fails to compile** with [CS0121](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/overload-resolution), an ambiguous call: a source break.
   - A C# 14 caller **binds to the span overload**: a silent behaviour change on recompile. The first-class span conversions behind it are listed among the C# 14 breaking changes, as [csharp.md](../opinions/csharp.md) notes.
 - **`[OverloadResolutionPriority]` exists for this.** With `[OverloadResolutionPriority(1)]` on the span overload, C# 13 and C# 14 callers both bind to it without ambiguity. `ms-learn`: "Its primary use case is for library authors to write better performing overloads while still supporting existing code without breaks", but authors "should use this attribute as a last resort" ([Microsoft Learn: OverloadResolutionPriority attribute](https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#overloadresolutionpriority-attribute)). Adding it to an existing overload, or changing its value, can itself be a source break under the rules table. Baseline validation sees none of this, because a new overload is an addition.
 - **Changing a `params` collection type**, say from `params T[]` to `params ReadOnlySpan<T>`, changes the IL signature: a binary break.
@@ -139,7 +139,7 @@ Consumers opt in to each diagnostic ID, so they agreed to any break there in adv
 
 **Mark, then escalate, then delete, one major version apart.**
 Seemann's sequence in C#: `[Obsolete]` as a warning in major N, `error: true` in N+1, and deletion in N+2. "Only in version 5.0.0 can you entirely delete it... this whole process may take years. I find that appropriate." ([Seemann: Phased breaking changes](https://blog.ploeh.dk/2025/03/17/phased-breaking-changes/))
-Give each obsoletion its own `DiagnosticId`, and a `UrlFormat` that links to migration notes. Consumers can then suppress one retirement without silencing all of CS0618, and every warning links to its replacement ([Microsoft Learn: ObsoleteAttribute](https://learn.microsoft.com/dotnet/api/system.obsoleteattribute)).
+Give each obsoletion its own `DiagnosticId`, and a `UrlFormat` that links to migration notes. Consumers can then suppress one retirement without silencing all of [CS0618](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs0618), and every warning links to its replacement ([Microsoft Learn: ObsoleteAttribute](https://learn.microsoft.com/dotnet/api/system.obsoleteattribute)).
 For low- and mid-level libraries, such as serializers, ORMs, and frameworks, `ms-learn` suggests keeping obsolete members indefinitely: removal is a binary break for consumers who can't control their transitive graph.
 That's Stannard's "measured in years" taken to its limit.
 

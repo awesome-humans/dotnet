@@ -44,13 +44,13 @@ if (string.Equals(header, "application/json", StringComparison.OrdinalIgnoreCase
 
 The .NET SDK's code analysis rules report the calls to fix:
 
-| Rule           | Reports                                                 |
-| -------------- | ------------------------------------------------------- |
-| CA1304, CA1305 | Formatting without a culture                            |
-| CA1309         | `InvariantCulture` comparison in `Equals` and `Compare` |
-| CA1310, CA1311 | `IndexOf` and casing without a culture                  |
+| Rule                                                                                                                                                                                       | Reports                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| [CA1304](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1304), [CA1305](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1305) | Formatting without a culture                            |
+| [CA1309](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1309)                                                                                               | `InvariantCulture` comparison in `Equals` and `Compare` |
+| [CA1310](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1310), [CA1311](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1311) | `IndexOf` and casing without a culture                  |
 
-All five warn at the `latest-recommended` level that [templates/Directory.Build.props](../templates/Directory.Build.props) sets. **CA1307 needs an explicit severity**, which [templates/.editorconfig](../templates/.editorconfig) sets:
+All five warn at the `latest-recommended` level that [templates/Directory.Build.props](../templates/Directory.Build.props) sets. **[CA1307](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1307) needs an explicit severity**, which [templates/.editorconfig](../templates/.editorconfig) sets:
 
 ```ini
 dotnet_diagnostic.CA1307.severity = warning
@@ -58,7 +58,7 @@ dotnet_diagnostic.CA1307.severity = warning
 
 With `TreatWarningsAsErrors` on, a missing `StringComparison` fails the build. Meziantou.Analyzer, described in [csharp.md](csharp.md), covers the same cases.
 
-**Ban the two invariant comparisons with `Microsoft.CodeAnalysis.BannedApiAnalyzers`, because CA1309 checks only `Equals` and `Compare`.** On SDK 11.0.100, neither CA1309 nor Meziantou.Analyzer 3.0.340 reports `StringComparison.InvariantCulture` in `StartsWith`, `EndsWith`, `IndexOf`, or `Contains`. [templates/BannedSymbols.txt](../templates/BannedSymbols.txt) bans both enum fields, so RS0030 reports every use in C# and Visual Basic, whatever the call. [templates/Directory.Build.props](../templates/Directory.Build.props) adds the package and passes the file to every project. Keep the file beside `Directory.Build.props`, at the repository root. Roslyn analyzers don't run in an F# build, so an F# project that uses either field still builds. ([Meziantou: StringComparison.InvariantCulture is not always invariant](https://www.meziantou.net/stringcomparison-invariantculture-is-not-always-invariant.htm), [Roslyn: BannedApiAnalyzers](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers/BannedApiAnalyzers.Help.md), [Microsoft Learn: CA1309](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1309))
+**Ban the two invariant comparisons with `Microsoft.CodeAnalysis.BannedApiAnalyzers`, because CA1309 checks only `Equals` and `Compare`.** On SDK 11.0.100, neither CA1309 nor Meziantou.Analyzer 3.0.340 reports `StringComparison.InvariantCulture` in `StartsWith`, `EndsWith`, `IndexOf`, or `Contains`. [templates/BannedSymbols.txt](../templates/BannedSymbols.txt) bans both enum fields, so [RS0030](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers.md) reports every use in C# and Visual Basic, whatever the call. [templates/Directory.Build.props](../templates/Directory.Build.props) adds the package and passes the file to every project. Keep the file beside `Directory.Build.props`, at the repository root. Roslyn analyzers don't run in an F# build, so an F# project that uses either field still builds. ([Meziantou: StringComparison.InvariantCulture is not always invariant](https://www.meziantou.net/stringcomparison-invariantculture-is-not-always-invariant.htm), [Roslyn: BannedApiAnalyzers](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers/BannedApiAnalyzers.Help.md), [Microsoft Learn: CA1309](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1309))
 
 ```csharp
 // CA1309 reports this one
