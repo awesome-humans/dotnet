@@ -15,7 +15,7 @@ Use one structured pipeline, exported over OTLP. Treat logs and traces as one te
 - **Log through `ILogger<T>`, and declare every event as a source-generated `[LoggerMessage]` partial method.** `logger.LogInformation($"...")` boxes, allocates, and formats the string even when the level is off. The generator skips that work, and keeps the message template, so structured sinks get named properties. Unlike `LoggerMessage.Define`, it has no six-parameter limit, allows a dynamic level, and reports duplicate event IDs at compile time. ([Microsoft Learn: Compile-time logging source generation](https://learn.microsoft.com/dotnet/core/extensions/logger-message-generator))
 
   ```csharp
-  public partial class OrderService(ILogger<OrderService> logger)
+  public sealed partial class OrderService(ILogger<OrderService> logger)
   {
       [LoggerMessage(EventId = 100, Level = LogLevel.Information,
           Message = "Order {OrderId} accepted for {CustomerId}")]

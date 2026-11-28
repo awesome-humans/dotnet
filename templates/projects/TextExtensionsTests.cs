@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Example.Library.Tests;
 
-public class TextExtensionsTests
+public sealed class TextExtensionsTests
 {
     [Fact]
     public void TruncateReturnsTextShorterThanMaxLengthUnchanged() =>
