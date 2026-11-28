@@ -95,11 +95,15 @@ Its design document names this exact case: users "are often not in control of th
 
 ```xml
 <PropertyGroup>
-  <SdkAnalysisLevel>10.0.100</SdkAnalysisLevel>
+  <SdkAnalysisLevel>9.0.300</SdkAnalysisLevel>
 </PropertyGroup>
 ```
 
-Under .NET 10, that value keeps `PrunePackageReference` off by default, keeps the legacy restore resolver with lock files, and keeps a versionless `PackageReference` at warning [NU1603](https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1603) instead of error [NU1015](https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1015).
+Under .NET 10, that value keeps `PrunePackageReference` off by default, keeps the legacy restore resolver with lock files, and keeps a versionless `PackageReference` at a warning instead of error [NU1015](https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1015).
+All three changes take effect at `10.0.100`, so the value has to name an earlier band.
+
+<!-- Verified: a versionless PackageReference gives warning NU1604 with SdkAnalysisLevel 9.0.300 and error NU1015 with 10.0.100, on SDK 11.0.100 (2026-11-28). Microsoft Learn's table names the warning as NU1603. -->
+
 It has two limits:
 
 - It covers only the documented behaviours, mostly restore and NuGet diagnostics. An MSBuild change like custom-culture handling needs its own flag.
