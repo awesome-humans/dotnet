@@ -103,11 +103,11 @@ Pass the provider on. `Task.Delay`, `Task.WaitAsync`, and `CancellationTokenSour
 
 Two template files enforce this together. [templates/Directory.Build.props](../templates/Directory.Build.props) adds Meziantou.Analyzer and sets `TreatWarningsAsErrors`, but the rules below default to info severity or off, so they never fail the build alone. `dotnet_analyzer_diagnostic.severity = warning` in [templates/.editorconfig](../templates/.editorconfig) raises them to warnings, which `TreatWarningsAsErrors` makes errors. Without both files, a hand-written `IClock` builds cleanly. ([Meziantou: Meziantou.Analyzer rules](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/README.md))
 
-| Rule     | Title                                                          | Default                                                                    |
-| -------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `MA0188` | Use `System.TimeProvider` instead of a custom time abstraction | Enabled, info severity                                                     |
-| `MA0166` | Forward the `TimeProvider` to methods that take one            | Enabled, info severity                                                     |
-| `MA0167` | Use an overload with a `TimeProvider` argument                 | Disabled; [templates/.editorconfig](../templates/.editorconfig) enables it |
+| Rule                                                                                          | Title                                                          | Default                                                                    |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [`MA0188`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0188.md) | Use `System.TimeProvider` instead of a custom time abstraction | Enabled, info severity                                                     |
+| [`MA0166`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0166.md) | Forward the `TimeProvider` to methods that take one            | Enabled, info severity                                                     |
+| [`MA0167`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0167.md) | Use an overload with a `TimeProvider` argument                 | Disabled; [templates/.editorconfig](../templates/.editorconfig) enables it |
 
 ## Testing time
 

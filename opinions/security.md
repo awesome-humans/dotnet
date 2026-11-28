@@ -84,7 +84,7 @@ To derive a key from a password outside Identity, call `Rfc2898DeriveBytes.Pbkdf
 
 **Use `MLKem` and `MLDsa`, and check `IsSupported` at every call site.** The algorithms come from the operating system, not the runtime. Linux needs OpenSSL 3.5 or later, and Apple platforms, Android, and the browser have none of them. ([Microsoft Learn: Cross-platform cryptography in .NET](https://learn.microsoft.com/dotnet/standard/security/cross-platform-cryptography))
 
-Both classes shipped without `[Experimental]`, but four export and import members keep it under diagnostic `SYSLIB5006`. So code that moves a key out of the process still opts into an experimental API. Windows support arrived with the same release, and the Learn compatibility table doesn't reflect it yet. `SlhDsa` and `CompositeMLDsa` ship with `[Experimental]` on the classes themselves, so they stay out of the GA set. ([Barton: Post-Quantum Cryptography in .NET](https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/))
+Both classes shipped without `[Experimental]`, but four export and import members keep it under diagnostic [`SYSLIB5006`](https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/experimental-overview). So code that moves a key out of the process still opts into an experimental API. Windows support arrived with the same release, and the Learn compatibility table doesn't reflect it yet. `SlhDsa` and `CompositeMLDsa` ship with `[Experimental]` on the classes themselves, so they stay out of the GA set. ([Barton: Post-Quantum Cryptography in .NET](https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/))
 
 ### Servicing: take the monthly patch
 
