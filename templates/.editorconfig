@@ -1,4 +1,4 @@
-# awesome-humans/dotnet template | targets: net11.0, csharp-15 | last-reviewed: 2026-11-14 | sources: meziantou, ms-learn
+# awesome-humans/dotnet template | targets: net11.0, csharp-15 | last-reviewed: 2026-11-28 | sources: meziantou, ms-learn
 # Copy to the repository root. Remove a rule only after you've decided you disagree with it.
 
 root = true
@@ -70,6 +70,11 @@ dotnet_diagnostic.MA0167.severity = warning
 # block, which can't be made static and still extend an instance.
 dotnet_diagnostic.MA0038.severity = none
 dotnet_diagnostic.MA0041.severity = none
+
+# Seal public classes and records too. MA0053 and CA1852 already report an unsealed non-public
+# one, and MA0053 leaves a public class alone when it is abstract or has a virtual member
+# (opinions/csharp.md).
+MA0053.public_class_should_be_sealed = true
 
 # --- .NET style: modifiers, initializers, and null checks ---
 dotnet_style_require_accessibility_modifiers = always:warning

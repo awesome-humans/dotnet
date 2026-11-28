@@ -21,7 +21,7 @@ Hold tests to the same review bar and conventions as production code.
 **House:** Name tests `UnitOfWork_Scenario_ExpectedBehaviour`, and mark each test's Arrange, Act, and Assert sections with comments. Leave out the marker for a section with no statements of its own. When the only setup is a literal passed to the call, inline it and mark that line `// Act`. When the call and the check are one expression, such as `Assert.Throws`, mark it `// Act & Assert`. A marker over an empty section labels nothing, and a fixed set of markers lets a reviewer or a script check the rule. ([HOUSE-OPINIONS.md](../HOUSE-OPINIONS.md))
 
 ```csharp
-public class BasketTests
+public sealed class BasketTests
 {
     [Fact]
     public void Total_MultipleItemsAdded_SumsAllItemPrices()
@@ -130,7 +130,7 @@ public class BasketTests
   Before: two unrelated literals, which the reader has to compare.
 
   ```csharp
-  public class TokenValidatorTests
+  public sealed class TokenValidatorTests
   {
       [Fact]
       public void IsExpired_LifetimeElapsed_ReturnsTrue()
@@ -151,7 +151,7 @@ public class BasketTests
   After: one clock, one chosen start, and the test checks elapsed time. The start is six minutes before the EU fall-back, in a zone that observes it, so the local clock goes from 02:57 CEST back to 02:03 CET while six minutes pass. A validator that compared local clock times would call the token unexpired, and this test catches it.
 
   ```csharp
-  public class TokenValidatorTests
+  public sealed class TokenValidatorTests
   {
       [Fact]
       public void IsExpired_LifetimeElapsedAcrossFallBack_ReturnsTrue()

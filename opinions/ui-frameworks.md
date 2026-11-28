@@ -49,7 +49,7 @@ Use Blazor for web UI, .NET MAUI for mobile, and Avalonia for cross-platform des
   <!-- Verified: compiles and passes on net11.0 / bunit 2.15.2 / xunit.v3 4.0.3 (2026-11-14) -->
 
   ```csharp
-  public class CounterTests : BunitContext
+  public sealed class CounterTests : BunitContext
   {
       [Fact]
       public void Counter_ClickingButton_IncrementsCount()
@@ -87,7 +87,7 @@ Use Blazor for web UI, .NET MAUI for mobile, and Avalonia for cross-platform des
   <!-- Illustrative only: MAUI workloads are not installed on the authoring machine, so this snippet is unverified -->
 
   ```csharp
-  public class MainWindow : Window
+  public sealed class MainWindow : Window
   {
       protected override void OnStopped() => _sync.PauseBackgroundSync();
 
