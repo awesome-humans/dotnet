@@ -71,9 +71,9 @@ dotnet_diagnostic.MA0167.severity = warning
 dotnet_diagnostic.MA0038.severity = none
 dotnet_diagnostic.MA0041.severity = none
 
-# Seal public classes and records too. MA0053 and CA1852 already report an unsealed non-public
-# one, and MA0053 leaves a public class alone when it is abstract or has a virtual member
-# (opinions/csharp.md).
+# Seal public classes and records too. CA1852 and MA0053 already report an unsealed non-public
+# one. With this option, MA0053 still doesn't report a public class that's abstract or has a
+# virtual member (opinions/csharp.md).
 MA0053.public_class_should_be_sealed = true
 
 # --- .NET style: modifiers, initializers, and null checks ---
