@@ -33,6 +33,17 @@
       "enabled": false
     }
   ],
+  "customManagers": [
+    {
+      "description": "just, which install-action installs from its tool input. Renovate tracks the action, not the tools it installs, so without this the pin never moves.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["\\bjust@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "just",
+      "packageNameTemplate": "casey/just",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
   "nuget": {
     "description": "The scripts/ checks are .NET 11 file-based apps that declare their packages with #:package. Renovate understands the directive but does not scan .cs by default, so YamlDotNet would sit unbumped without this. Patterns are added to the manager defaults, not substituted for them, and scoping to scripts/ keeps the example and generated .cs files under templates/ out of it.",
     "managerFilePatterns": ["/^scripts/.*\\.cs$/"]
