@@ -1,0 +1,47 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax", "style"],
+  "autoReview": ["open"],
+  "triggerOnDrafts": false,
+  "excludeAuthors": ["renovate[bot]", "dependabot[bot]"],
+  "shouldUpdateDescription": false,
+  "ignorePatterns": "**/package-lock.json\n**/uv.lock\n**/Cargo.lock\n**/packages.lock.json\n.github/state/**\nassets/diagrams/**\nbuild/**\nartifacts/**\npages/assets/fonts/**",
+  "instructions": "Write every comment in Australian English. Reviews are advisory: the maintainer reviews and merges, so never request changes or block a merge. Don't add poems or jokes.",
+  "context": {
+    "repos": ["awesome-humans/website"]
+  },
+  "customContext": {
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "description": "This repository's rules for every task. It links one file under agents/ for each topic, such as metadata or pull requests."
+      },
+      {
+        "path": "REVIEW.md",
+        "description": "What this repository wants flagged in a review, and at what severity."
+      }
+    ],
+    "other": [
+      {
+        "content": "The files under agents/ hold the rest of this repository's rules, one topic per file. AGENTS.md links them. Read them directly and apply them to every file."
+      },
+      {
+        "content": "The shared conventions are the Markdown files under pages/conventions/ in awesome-humans/website, at its default branch. Read them directly and apply them to every file. The writing style covers code comments too."
+      }
+    ],
+    "rules": [
+      {
+        "rule": "Apply the shared writing style in website's pages/conventions/writing-style.md, including its spelling rules, and the rules that this repository's AGENTS.md adds under Writing style, such as its platform's spelling exception. Flag prose that breaks them.",
+        "scope": ["**/*.md"]
+      },
+      {
+        "rule": "Check that every claim cites a source, and that every source id in the frontmatter's `sources` is in AWESOME-HUMANS.md: on the roster, or for a `house:` id, as a house profile. Check that the frontmatter is complete, as agents/metadata.md describes, and that the file follows agents/writing-opinions.md.",
+        "scope": ["opinions/**"]
+      },
+      {
+        "rule": "Check that the first-line metadata comment is complete, as agents/metadata.md describes, and that every source id in it is in AWESOME-HUMANS.md: on the roster, or for a `house:` id, as a house profile.",
+        "scope": ["templates/**"]
+      }
+    ]
+  }
+}
