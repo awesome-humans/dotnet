@@ -18,11 +18,11 @@ sources:
 
 # Runtime & performance
 
-The .NET 11 JIT optimizes idiomatic code best. Optimize what you've measured, not what you've heard is slow.
+The .NET 11 JIT optimises idiomatic code best. Optimise what you've measured, not what you've heard is slow.
 
 ## Opinions
 
-- **Write idiomatic C#.** Since .NET 10, the JIT applies escape analysis, stack allocation of small objects, a default inlining budget that's more than doubled, and bounds-check elimination to plain code. `unsafe` code and unusual patterns written to help the JIT usually block those optimizations. ([Toub: Performance Improvements in .NET 10](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-10/)) On .NET 11, go back over the workarounds you already have:
+- **Write idiomatic C#.** Since .NET 10, the JIT applies escape analysis, stack allocation of small objects, a default inlining budget that's more than doubled, and bounds-check elimination to plain code. `unsafe` code and unusual patterns written to help the JIT usually block those optimisations. ([Toub: Performance Improvements in .NET 10](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-10/)) On .NET 11, go back over the workarounds you already have:
   - **Rewrite pointer and `Unsafe` loops that exist only to avoid bounds checks.** "Unsafe code written to work around the JIT is a snapshot of what the JIT could do at the time that code was written", so "it's worth rewriting them with safe, bounds-checked C# and measuring again on .NET 11". Keep `unsafe` for interop.
   - **Stop reordering reads to put the largest index first.** The JIT now merges the bounds checks of several constant-index reads in a block into one, so the manual version is "no longer necessary".
   - **Write `i < length` in a loop condition, not `i != length`.** Loop cloning now handles `!=` too, but only under conditions such as a stride of exactly 1 or -1.
@@ -31,7 +31,7 @@ The .NET 11 JIT optimizes idiomatic code best. Optimize what you've measured, no
 
 - **Profile first, then benchmark the inner loop.** Find the bottleneck with a profiler, such as dotTrace or PerfView, then iterate on it with BenchmarkDotNet. The two report different allocation numbers because of GC padding and alignment. Use the benchmark to compare inner-loop changes, and the profiler to find where allocations come from. ([Gordon: The Grand Mystery of the Missing 18 Bytes](https://www.stevejgordon.co.uk/the-grand-mystery-of-the-missing-18-bytes), [JetBrains: Your AI Agent Keeps Missing The Real Bottleneck. JetBrains Rider Can Fix It Now.](https://blog.jetbrains.com/dotnet/2026/06/25/performance-profiling-agent-skill-in-rider/))
 - **Use `Span<T>` on parsing and formatting hot paths, and `ArrayPool<T>` for large temporary buffers.** For examples, see [`Span<T>` and `ArrayPool<T>`](#spant-and-arraypoolt). Gordon's JSON property encryption is a worked case: it rents its buffers from `ArrayPool<byte>` and writes through spans. ([Gordon: Encrypting Properties with System.Text.Json and a TypeInfoResolver Modifier (Part 2)](https://www.stevejgordon.co.uk/encrypting-properties-with-system-text-json-and-a-typeinforesolver-modifier-part-2))
-- **At each GA release, read Toub's "Performance Improvements in .NET X" post.** It lists what the runtime now optimizes by itself, which tells you which manual optimizations to delete. ([Toub: Performance Improvements in .NET 11](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/))
+- **At each GA release, read Toub's "Performance Improvements in .NET X" post.** It lists what the runtime now optimises by itself, which tells you which manual optimisations to delete. ([Toub: Performance Improvements in .NET 11](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/))
 
 ## Immutable collections
 

@@ -69,7 +69,7 @@ jobs:
 
           mv "$snapshot" .github/state/dotnet-releases.json
 
-      - name: Summarize changes
+      - name: Summarise changes
         id: diff
         run: |
           set -euo pipefail

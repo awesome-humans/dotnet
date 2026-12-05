@@ -4,9 +4,11 @@
   // read this file too, so the editor and CI flag the same words.
   "version": "0.2",
 
-  // British spelling, per AGENTS.md: Writing style. en-US would flag every
-  // "behaviour"; the flagWords below catch the American forms en-GB misses.
-  "language": "en-GB",
+  // Australian spelling, per AGENTS.md: Writing style. en-US would flag every
+  // "behaviour"; the flagWords below catch the commonest American forms
+  // that the other dictionaries still accept. They don't catch every one.
+  "import": ["@cspell/dict-en-au/cspell-ext.json"],
+  "language": "en-AU",
   "dictionaries": [
     "dotnet",
     "csharp",
@@ -27,6 +29,12 @@
     },
   ],
 
+  // .NET's spelling for a .NET concept, per AGENTS.md: Writing style. en-AU
+  // rejects these, and cspell.words.txt takes no American spelling.
+  // cspell:disable
+  "words": ["localizes", "materialization", "materialized"],
+  // cspell:enable
+
   "useGitignore": true,
   // .claude/skills is a local symlink to skills/, and artifacts/site is generated
   // from files already checked at source (see .markdownlint-cli2.jsonc).
@@ -42,6 +50,12 @@
 
   "overrides": [
     {
+      // The key .editorconfig gives a naming style. In prose it's capitalisation.
+      "filename": "templates/.editorconfig",
+      // cspell:disable-next-line
+      "words": ["capitalization"],
+    },
+    {
       // Skip what the shared Writing style's Scope of these rules keeps as written: link text
       // (usually a third-party title), inline code (an identifier someone else
       // named), a quotation, and a product name in American spelling.
@@ -53,7 +67,7 @@
         "/Azure Architecture Center/g",
       ],
       // The .NET dictionaries accept these because API names use them
-      // (Behavior, Color), so en-GB alone lets them through in prose. Code
+      // (Behavior, Color), so en-AU alone lets them through in prose. Code
       // files aren't covered: an identifier keeps the platform's spelling.
       // cspell:disable
       "flagWords": [
@@ -88,6 +102,17 @@
         "fulfill",
         "judgment",
         "gray",
+        "organization",
+        "organizations",
+        "customize",
+        "customization",
+        "recognize",
+        "recognized",
+        "summarize",
+        "minimize",
+        "maximize",
+        "optimize",
+        "optimized",
       ],
       // cspell:enable
     },
