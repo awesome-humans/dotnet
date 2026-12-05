@@ -116,6 +116,8 @@ He's also the earliest source on the term, using it in 2012 for splitting user s
 
 **`ardalis` gives the enforcement rule, the first thing in this topic a reviewer can check line by line.** Asked how to map an Entity Framework relationship to an entity in another module, he says don't: "don't use navigation properties for entities that live outside your module. Instead always just use keys". His reframing generalises past EF Core:
 
+<!-- cspell:ignore organization -->
+
 > Imagine instead that the data owned by other modules is outside not just that module but outside your organization.
 
 He states the rule for both units the opinion separates: "data that is outside of an aggregate or module should only be referenced using its key or ID, not as a navigation property". For local access, he names a materialised view, "essentially a read-only cache", synchronised by events, and "If you need to make changes, send a command to the module that owns that data." ([Ardalis: Modeling Navigation Properties Between Aggregates or Modules](https://ardalis.com/navigation-properties-between-aggregates-modules/), 2024-06-19)
