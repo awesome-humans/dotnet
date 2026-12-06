@@ -23,7 +23,7 @@
     ],
     "other": [
       {
-        "content": "The files under agents/ hold the rest of this repository's rules, one topic per file. AGENTS.md links them. Read them directly and apply them to every file."
+        "content": "The files under agents/ hold the rest of this repository's rules, one topic per file. AGENTS.md links them. Read a file when the change touches its topic, as AGENTS.md directs, and apply its rules to that change."
       },
       {
         "content": "The shared conventions are the Markdown files under pages/conventions/ in awesome-humans/website, at its default branch. Read them directly and apply them to every file. The writing style covers code comments too."
