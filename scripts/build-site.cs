@@ -1,5 +1,5 @@
 #!/usr/bin/env dotnet
-#:package YamlDotNet@18.1.0
+#:package YamlDotNet@18.1.1
 #:include Opinions.cs
 #:include Frontmatter.cs
 #:include House.cs
