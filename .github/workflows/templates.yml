@@ -38,7 +38,7 @@ jobs:
       # every entry point.
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
-          tool: just@1.58.0
+          tool: just@1.59.0
 
       # Two SDK pins: the script runs on the repository's, and the assembled copies build
       # on the templates' own. They match after a major release and can differ between

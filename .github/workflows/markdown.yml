@@ -39,7 +39,7 @@ jobs:
       # call its recipes, never npm, because the justfile holds every entry point.
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
-          tool: just@1.58.0
+          tool: just@1.59.0
 
       # just install runs npm ci, not npm install. It installs only what package-lock.json
       # pins, and fails if package.json has drifted from it.
