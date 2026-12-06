@@ -30,7 +30,7 @@ jobs:
       # every entry point.
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
-          tool: just@1.58.0
+          tool: just@1.59.0
 
       - name: Verify script permissions match their shebangs
         run: just check-script-permissions
