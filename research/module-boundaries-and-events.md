@@ -37,7 +37,7 @@ This pass also settles commands versus events, which the second pass left open b
 | `jeremy-miller`   | Citable, **Corroborate.**                                                                                                             | Modular monolith criteria, vertical slices, the outbox, and event sourcing scope             |
 | `oskar-dudycz`    | Citable, **Corroborate.**                                                                                                             | Slices and modules, internal and external events, event sourcing scope, and cutting services |
 | `derek-comartin`  | Citable, **Corroborate.**                                                                                                             | Boundary ownership, commands versus events, and the cost of decoupling                       |
-| `milan-jovanovic` | Citable, conflict of interest noted                                                                                                   | Module communication patterns and event sourcing framing (from the first pass)               |
+| `milan-jovanovic` | Citable, conflict of interest noted                                                                                                   | Module communication patterns, event sourcing framing, and the module merge test             |
 | `andrew-lock`     | Citable, independent                                                                                                                  | Swept 2026-08-24: nothing on this ground (negative result, recorded below)                   |
 
 `jimmy-bogard` and `kamil-grzybek` remain unvetted, and no claim here rests on them. Item 4 at the end settles their status.
@@ -327,7 +327,7 @@ Link two existing files instead of repeating them. [data-access.md](../opinions/
 
 ## 4. When a module needs its own process
 
-Four sources give criteria, and they combine into one list.
+Several sources give criteria, and they combine into one list.
 
 **`ms-learn` gives three signals, all observed in an existing module, not predicted.**
 
