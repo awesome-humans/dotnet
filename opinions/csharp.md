@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-11-14
+last-reviewed: 2026-12-17
 sources:
   [
     andrew-lock,
@@ -243,7 +243,7 @@ public sealed class Circle(double radius) : Shape
 }
 ```
 
-[templates/.editorconfig](../templates/.editorconfig) enforces the rule. [CA1852](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1852) and [MA0053](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0053.md) report an unsealed non-public class, and `MA0053.public_class_should_be_sealed = true` extends MA0053 to public classes and records. On SDK 11.0.100 with Meziantou.Analyzer 3.0.340, MA0053 doesn't report a public class that's abstract, has a `virtual` member, or derives from `Exception`. CA1852 still reports a non-public class that has a `virtual` member when nothing in its assembly derives from it, so seal that one too. ([Meziantou: Performance benefits of sealed class in .NET](https://www.meziantou.net/performance-benefits-of-sealed-class.htm))
+[templates/.editorconfig](../templates/.editorconfig) enforces the rule. [CA1852](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1852) and [MA0053](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.357/docs/Rules/MA0053.md) report an unsealed non-public class, and `MA0053.public_class_should_be_sealed = true` extends MA0053 to public classes and records. On SDK 11.0.100 with Meziantou.Analyzer 3.0.357, MA0053 doesn't report a public class that's abstract, has a `virtual` member, or derives from `Exception`. CA1852 still reports a non-public class that has a `virtual` member when nothing in its assembly derives from it, so seal that one too. ([Meziantou: Performance benefits of sealed class in .NET](https://www.meziantou.net/performance-benefits-of-sealed-class.htm))
 
 - **In a published library, seal a public class in the release that adds it.** A later release can't: "DISALLOWED: Sealing a type that was previously unsealed". ([Microsoft Learn: Change rules for compatibility](https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules))
 - **When an EF Core entity uses lazy-loading proxies, leave it unsealed.** A proxy lazy-loads a navigation that "must be `virtual` and on a class that can be inherited from". Those `virtual` navigations make a public entity a type designed for inheritance, so MA0053 doesn't report it. ([Microsoft Learn: Lazy loading of related data](https://learn.microsoft.com/ef/core/querying/related-data/lazy))

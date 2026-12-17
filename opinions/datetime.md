@@ -105,9 +105,9 @@ Two template files enforce this together. [templates/Directory.Build.props](../t
 
 | Rule                                                                                          | Title                                                          | Default                                                                    |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| [`MA0188`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0188.md) | Use `System.TimeProvider` instead of a custom time abstraction | Enabled, info severity                                                     |
-| [`MA0166`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0166.md) | Forward the `TimeProvider` to methods that take one            | Enabled, info severity                                                     |
-| [`MA0167`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.340/docs/Rules/MA0167.md) | Use an overload with a `TimeProvider` argument                 | Disabled; [templates/.editorconfig](../templates/.editorconfig) enables it |
+| [`MA0188`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.357/docs/Rules/MA0188.md) | Use `System.TimeProvider` instead of a custom time abstraction | Enabled, info severity                                                     |
+| [`MA0166`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.357/docs/Rules/MA0166.md) | Forward the `TimeProvider` to methods that take one            | Enabled, info severity                                                     |
+| [`MA0167`](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.357/docs/Rules/MA0167.md) | Use an overload with a `TimeProvider` argument                 | Disabled; [templates/.editorconfig](../templates/.editorconfig) enables it |
 
 ## Testing time
 
