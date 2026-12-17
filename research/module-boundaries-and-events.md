@@ -343,6 +343,12 @@ Four sources give criteria, and they combine into one list.
 
 Take co-change frequency. It's measurable from git history, needs no instrumentation, and catches a bad boundary before any traffic exists.
 
+**`milan-jovanovic` turns that into a merge test with three checks, and puts the transaction first.** "I consider merging two modules when we have to save the changes together in the same transaction." If the second write can happen later, an outbox keeps the boundary. Then he checks how often the two modules change together, with `git log` on `main`, and whether one needs the other's current data in nearly every feature. ([Jovanović: When to Merge Two Modules in a Modular Monolith: Three Checks](https://milanjovanovic.tech/blog/where-to-draw-module-boundaries), 2026-12-05)
+
+That gives the co-change test an unmarked source. Until now it rested on `jeremy-miller`, marked **Corroborate.**
+
+He also shows why one enforcement mechanism isn't enough. An ArchUnitNET rule catches a class that uses another module's `DbContext`, but not a raw SQL join, because the query is a string. A Postgres role and schema per module blocks the join, but not the injected `DbContext`, which connects with the other module's role. Use both, and treat neither as evidence that the boundary is right: "An architecture test won't tell you if the split makes sense."
+
 He also gives the reason to defer the decision, from community experience, not his own tools: "In every single experience report you'll ever find about a team trying to break up and modernize a large monolithic application the authors will invariably say that breaking apart the database was the single most challenging task." He calls the shared-database failure the "Pond Scum Anti-Pattern": many modules over one murky schema.
 
 His planning approach is Citadel and Outpost, which he credits to Glenn Henriksen: "I actually want to think a little bit upfront about having a path to easily break out modules into separate processes or services later." (2024-04-08)
