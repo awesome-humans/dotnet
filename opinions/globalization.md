@@ -42,7 +42,19 @@ if (string.Equals(header, "application/json", StringComparison.InvariantCultureI
 if (string.Equals(header, "application/json", StringComparison.OrdinalIgnoreCase))
 ```
 
-The .NET SDK's code analysis rules report the calls to fix:
+**Build a machine-facing interpolated string with `string.Create(CultureInfo.InvariantCulture, $"...")`.** A plain `$"..."` formats numbers and dates with the current culture. `string.Create` also allocates less than `FormattableString.Invariant`: 176 B against 264 B in Lock's benchmark. ([Lock: Invariant culture string interpolation with [InterpolatedStringHandler]](https://andrewlock.net/invariant-culture-string-interpolation-with-interpolatedstringhandler/))
+
+```csharp
+// Wrong: "price=1,5" under de-DE
+string localized = $"price={price}";
+
+// Right: "price=1.5" under every culture
+string invariant = string.Create(CultureInfo.InvariantCulture, $"price={price}");
+```
+
+On SDK 11.0.100, CA1305 doesn't report the first form. Meziantou.Analyzer's [MA0076](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0076.md) does, and the templates turn it on.
+
+The .NET SDK's code analysis rules report the other calls to fix:
 
 | Rule                                                                                                                                                                                       | Reports                                                 |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |

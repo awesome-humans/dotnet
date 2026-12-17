@@ -9,6 +9,7 @@ sources:
     jon-skeet,
     mark-seemann,
     meziantou,
+    milan-jovanovic,
     ms-learn,
     stephen-toub,
   ]
@@ -164,6 +165,9 @@ The `null` arm matches `default(ProductLookup)`. A union is a struct, so its def
 
 - **When an abstract base type restricts derivation with an empty `private protected` or `internal` constructor, replace `abstract` and that constructor with `closed`.** The constructor stops another assembly deriving from the type, but the compiler still reports CS8509 on a switch without `_`. A closed class is implicitly abstract, so `closed` breaks the build on a base type that code instantiates. On a public type in a shipped library, it's a breaking change. ([Lock: Closed class hierarchies](https://andrewlock.net/exploring-the-dotnet-11-preview-4-closed-class-hierarchies/))
 - **Seal each derived type, or mark it `closed` too.** "Derivation isn't transitive: a non-closed descendant of a closed class can still be derived from in other assemblies." Don't add `abstract` or `sealed` to the closed class itself, because the compiler rejects both. ([Microsoft Learn: What's new in C# 15](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15))
+- **Give each expected failure its own case type, not one `Error` type with a code.** In a generic `union Result<T>(T, Error)`, a new failure is only a new string, so the arm that matches `Error` already covers it and the build stays clean. With a record per failure, such as `union ReserveBookingError(ApartmentNotFound, Overlap)`, CS8509 reports the missing arm. ([Jovanović: C# 15 Union Types vs the Result Pattern in a Use Case](https://milanjovanovic.tech/blog/csharp-union-types-vs-result-pattern))
+- **Read a union with a switch expression, not a `switch` statement or an `if` chain.** CS8509 covers only the expression. Jovanović left a case out of the other two forms, and both compiled with no warnings. ([Jovanović: C# 15 Union Types vs the Result Pattern in a Use Case](https://milanjovanovic.tech/blog/csharp-union-types-vs-result-pattern))
+- **Map a union to an HTTP result in the endpoint, and never return it directly.** ASP.NET Core 11 "serializes the case it holds and returns 200 OK, even for an error". ([Jovanović: C# 15 Union Types vs the Result Pattern in a Use Case](https://milanjovanovic.tech/blog/csharp-union-types-vs-result-pattern))
 - **If two cases of a union have the same JSON shape, configure a classifier.** System.Text.Json serializes C# unions in .NET 11, and deserialization can't tell such cases apart without one. ASP.NET Core supports unions only in JSON bodies, "not to route, query, header, or form binding". ([.NET Blog: Announcing .NET 11](https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/))
 
 ### Collection expressions
