@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-11-14
+last-reviewed: 2026-12-17
 sources:
   [
     andrew-lock,
@@ -208,6 +208,18 @@ public sealed class BasketTests
       Assert.Equal(celsius, roundTripped, 1e-9);
   }
   ```
+
+## Fuzzing
+
+- **Fuzz any library code that parses input it doesn't control, with SharpFuzz and libFuzzer.** That covers parsers, serializers, protocol servers, and sanitisers. Unit tests check the inputs you chose, and a coverage-guided fuzzer generates millions that nobody did. In three weeks, it led Meziantou to open about 160 issues in his own libraries, plus five in Roslyn.
+  - Start with one target that catches only the exceptions the library documents for invalid input. Any other exception, or a hang, is a bug.
+  - Then check results, not only exceptions. Assert that a parsed document survives a write and a second parse, or that two overloads of a parser agree.
+  - Seed the corpus with the test files you already have.
+  - Commit each failing input after the fix, and replay them all from an ordinary xUnit test. The replay doesn't need libFuzzer, so it runs on every OS and every build.
+  - Fuzz on a weekly schedule, not in the pull request build. The libFuzzer driver runs only on Linux or WSL.
+  - Open issues from a separate job, so the job that runs generated input holds no token that can write to the repository.
+
+  ([Meziantou: Fuzzing .NET libraries with SharpFuzz and libFuzzer](https://www.meziantou.net/fuzzing-dotnet-libraries-with-sharpfuzz.htm))
 
 ## F#
 
