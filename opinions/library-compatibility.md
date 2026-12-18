@@ -107,7 +107,7 @@ The rule covers wire and persistence formats too, and Stannard calls wire compat
 Checked on SDK 11.0.100:
 
 - **A new `ReadOnlySpan<T>` overload changes what array callers bind to.** With `Sum(IEnumerable<int>)` shipped, adding `Sum(ReadOnlySpan<int>)` makes a C# 13 call with an `int[]` fail with [CS0121](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/overload-resolution), an ambiguous call. A C# 14 or 15 caller binds to the span overload when it recompiles. Baseline validation sees neither, because the new overload is an addition.
-- **Give the new span overload `[OverloadResolutionPriority(1)]`.** Callers on C# 13, 14, and 15 then all bind to it without an error. Microsoft calls this the attribute's "primary use case", and says to use it "as a last resort". Adding it to an existing overload, or changing its value, can itself be a breaking change, so put it only on the new overload.
+- **Give the new span overload `[OverloadResolutionPriority(1)]`.** Callers on C# 13, 14, and 15 then all bind to it without an error. Microsoft calls this the attribute's "primary use case", and says to use it "as a last resort". Adding it to an existing overload, or changing its value, can itself be a breaking change, so put it only on the new overload. The attribute also changes behaviour for a null array: a null `int[]` that reached `Sum(IEnumerable<int>)` and threw `ArgumentNullException` now converts to an empty span, so `Sum` returns 0.
 - **The attribute doesn't help a caller on C# 12 or earlier.** The compiler honours it from C# 13. A caller on an older language version, such as a `net8.0` project at its default, C# 12, ignores it and still gets CS0121, so for that caller the new overload stays a source break.
 - **For a target older than .NET 9, declare the attribute `internal` yourself.** `OverloadResolutionPriorityAttribute` ships in .NET 9, so a `net8.0` or `netstandard2.0` build of the library fails with [CS0246](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/assembly-references). The compiler recognises the attribute by its full name, so an internal copy in `System.Runtime.CompilerServices` works, as the second sample shows. On SDK 11.0.100, a `net8.0` caller on C# 13 binds to the span overload of the `net8.0` build. Keep the copy internal: Meziantou warns that a polyfill in the public API "may cause issues when using the library from a project with newer TFMs". If the library already references Meziantou.Polyfill, it generates the same attribute.
 - **Don't change the collection type of a `params` parameter,** such as from `params T[]` to `params ReadOnlySpan<T>`. It changes the method's signature, so it's a binary break.
@@ -134,6 +134,7 @@ public static class Stats
 
     // Added in 1.1. Without the attribute, a C# 13 caller that passes an int[] gets CS0121.
     // A C# 12 caller gets CS0121 either way.
+    // With the attribute, a null int[] binds here as an empty span, so Sum returns 0 where 1.0 threw.
     [OverloadResolutionPriority(1)]
     public static int Sum(ReadOnlySpan<int> values)
     {
