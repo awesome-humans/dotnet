@@ -136,7 +136,7 @@ public static class Stats
         var total = 0;
         foreach (var value in values)
         {
-            total += value;
+            total = checked(total + value);
         }
 
         return total;
