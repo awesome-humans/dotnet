@@ -17,7 +17,7 @@ sources:
 
 Treat a published library's public API as a contract that the build checks:
 
-- From the second release on, validate each package against the version you last shipped, with `PackageValidationBaselineVersion`. Package validation without a baseline lets a binary break ship.
+- From the second release on, validate each package against the version you last shipped, with `PackageValidationBaselineVersion`. Without a baseline, package validation only checks that the package's target frameworks and runtime-specific assemblies are compatible with each other, so a break against your last release ships unnoticed.
 - In a C# library, record the public API in `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`, so a reviewer sees every change to it.
 - Extend, don't modify: add overloads and types beside the ones consumers compiled against.
 - Version the package with SemVer and the assembly by major version only, and retire an API with `[Obsolete]` across major versions.
