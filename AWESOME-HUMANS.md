@@ -452,7 +452,7 @@ The cadence is thin, so watch it for dormancy.
 - **Longevity:** Writing since [2008-06-20](https://blog.stephencleary.com/2008/06/interop-on-64-bit-platforms.html), at 30 to 67 posts a year from 2009 to 2013, and fewer than 20 a year after.
   The blog has no posts in 2019, between 2018-06 and 2020-03. The second edition of the book (O'Reilly, 2019-08) covers that year.
   He wrote eight MSDN Magazine articles from 2011 to 2015, including ["Async/Await: Best Practices in Asynchronous Programming"](https://learn.microsoft.com/archive/msdn-magazine/2013/march/async-await-best-practices-in-asynchronous-programming) (2013-03).
-- **Dormancy:** Not dormant, but close: the latest post is ["Debug Dumps in Visual Studio"](https://blog.stephencleary.com/2025/12/debug-dumps-in-visual-studio.html) (2025-12-04), the only post in 2025, after five in 2024.
+- **Dormancy:** Not dormant, but close: the latest post is ["Runtime Async"](https://blog.stephencleary.com/2026/12/runtime-async.html) (2026-12-03), the only post in 2026. Before it came ["Debug Dumps in Visual Studio"](https://blog.stephencleary.com/2025/12/debug-dumps-in-visual-studio.html) (2025-12-04), the only post in 2025, after five in 2024.
 - **Depth:** ["There Is No Thread"](https://blog.stephencleary.com/2013/11/there-is-no-thread.html) traces an async write from the library through the driver, the interrupt, and the I/O completion port back to the awaiting context.
   ["Don't Block on Async Code"](https://blog.stephencleary.com/2012/07/dont-block-on-async-code.html) walks a `SynchronizationContext` deadlock step by step, and argues for async all the way over `ConfigureAwait(false)` as the fix.
   ["ConfigureAwait in .NET 8"](https://blog.stephencleary.com/2023/11/configureawait-in-net-8.html) covers each `ConfigureAwaitOptions` value, including that `SuppressThrowing` throws on `Task<T>`, which `CA2261` reports.
@@ -466,7 +466,7 @@ The cadence is thin, so watch it for dormancy.
 - **Conflict of interest:** He sells the book and contract work, and maintains the free Nito.AsyncEx library, which some posts link. Flag it where an opinion names Nito.AsyncEx.
 - **Cite:** The async, concurrency, and cancellation posts.
   The 2012 and 2013 posts predate ASP.NET Core, so check any claim about a `SynchronizationContext` against the host the citing opinion targets.
-- **Re-evaluate:** From 2026-12-04, if no post or other writing has appeared since 2025-12-04.
+- **Re-evaluate:** From 2027-12-03, if no post or other writing has appeared since 2026-12-03.
 
 ### `stephen-toub`: Citable
 
@@ -499,6 +499,7 @@ Blocked on dormancy: no posts since 2016-02-19, and no continuing written channe
 <!-- prettier-ignore -->
 | Date | Decision | Detail |
 | --- | --- | --- |
+| 2026-12-17 | Harvest (2026-11-14 to 2026-12-17) | Updated `ci.md` (NuGet staged publishing, and a minimum publish age), `csharp.md` (a case type per failure, and switch expressions over unions), `globalization.md` (invariant interpolated strings), `logging.md` (registering an `ActivitySource`, and spans per phase), `runtime-performance.md` (Cleary on runtime async), `testing.md` (fuzzing), and `ui-frameworks.md` (Avalonia 12.2 for WebAssembly on .NET 11). Added to `research/ai-usage.md` and `research/module-boundaries-and-events.md`. Flagged `nicholas-blumhardt` and `scott-wlaschin`. Cleared `stephen-cleary`'s dormancy check, since he posted on 2026-12-03 |
 | 2026-11-14 | Harvest (2026-10-10 to 2026-11-14) | Updated `aspnet-core-security.md` (refresh token families, and a `token_version` check), `aspnet-core.md` (localized validation messages), `runtime-performance.md` (`FileOptions.Asynchronous`, and a runtime async migration order), and `ui-frameworks.md` (the UIKit scene lifecycle for Xcode 27). Fixed or dropped the unsupported claims that #238 reports, in 13 opinions and 5 templates. Flagged `ardalis`, `nicholas-blumhardt`, `scott-wlaschin`, and `stephen-cleary` |
 | 2026-11-14 | Let a reference support a reference fact alone (no roster change) | A reference fact is a statement about a reference's own subject that a reader can check against it, including what the subject requires of a project that uses it. It needs no roster source. A choice or a judgement still rests on one. The shared admission criteria define the terms. The maintainer's decision, in awesome-humans/website#188 |
 | 2026-10-23 | Watch-listed `ms-dotnet-skills` | The .NET team's skill pack, first published 2026-02-03, so short of two years. Re-evaluate from 2028-02, and check its MSTest steer then |

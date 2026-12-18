@@ -37,7 +37,7 @@ This pass also settles commands versus events, which the second pass left open b
 | `jeremy-miller`   | Citable, **Corroborate.**                                                                                                             | Modular monolith criteria, vertical slices, the outbox, and event sourcing scope             |
 | `oskar-dudycz`    | Citable, **Corroborate.**                                                                                                             | Slices and modules, internal and external events, event sourcing scope, and cutting services |
 | `derek-comartin`  | Citable, **Corroborate.**                                                                                                             | Boundary ownership, commands versus events, and the cost of decoupling                       |
-| `milan-jovanovic` | Citable, conflict of interest noted                                                                                                   | Module communication patterns and event sourcing framing (from the first pass)               |
+| `milan-jovanovic` | Citable, conflict of interest noted                                                                                                   | Module communication patterns, event sourcing framing, and the module merge test             |
 | `andrew-lock`     | Citable, independent                                                                                                                  | Swept 2026-08-24: nothing on this ground (negative result, recorded below)                   |
 
 `jimmy-bogard` and `kamil-grzybek` remain unvetted, and no claim here rests on them. Item 4 at the end settles their status.
@@ -327,7 +327,7 @@ Link two existing files instead of repeating them. [data-access.md](../opinions/
 
 ## 4. When a module needs its own process
 
-Four sources give criteria, and they combine into one list.
+Several sources give criteria, and they combine into one list.
 
 **`ms-learn` gives three signals, all observed in an existing module, not predicted.**
 
@@ -346,6 +346,12 @@ Take co-change frequency. It's measurable from git history, needs no instrumenta
 He also gives the reason to defer the decision, from community experience, not his own tools: "In every single experience report you'll ever find about a team trying to break up and modernize a large monolithic application the authors will invariably say that breaking apart the database was the single most challenging task." He calls the shared-database failure the "Pond Scum Anti-Pattern": many modules over one murky schema.
 
 His planning approach is Citadel and Outpost, which he credits to Glenn Henriksen: "I actually want to think a little bit upfront about having a path to easily break out modules into separate processes or services later." (2024-04-08)
+
+**`milan-jovanovic` turns co-change into a merge test with three checks, and puts the transaction first.** "I consider merging two modules when we have to save the changes together in the same transaction." If the second write can happen later, an outbox keeps the boundary. Then he checks how often the two modules change together, with `git log` on `main`, and whether one needs the other's current data in nearly every feature. ([Jovanović: When to Merge Two Modules in a Modular Monolith: Three Checks](https://milanjovanovic.tech/blog/where-to-draw-module-boundaries), 2026-12-05)
+
+That gives the co-change test an unmarked source. Until now it rested on `jeremy-miller`, marked **Corroborate.**
+
+He also shows why one enforcement mechanism isn't enough. An ArchUnitNET rule catches a class that uses another module's `DbContext`, but not a raw SQL join, because the query is a string. A Postgres schema per module blocks the join only if each module connects with a role of its own, and that role has no access to the other module's schema. It still doesn't block the injected `DbContext`, which connects with the other module's role. Use both, and treat neither as evidence that the boundary is right: "An architecture test won't tell you if the split makes sense." ([Jovanović: When to Merge Two Modules in a Modular Monolith: Three Checks](https://milanjovanovic.tech/blog/where-to-draw-module-boundaries))
 
 **`oskar-dudycz` gives operational criteria.** He lists four reasons to split: different traffic and workload, independent horizontal scaling, tenant isolation, and multi-region deployment. He rejects two common ones: chasing total availability, and wanting a different storage technology. ([Dudycz: How (not) to cut microservices](https://event-driven.io/en/how_to_cut_microservices/), 2021-01-13)
 
