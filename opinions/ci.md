@@ -1,6 +1,6 @@
 ---
 targets: [net11.0]
-last-reviewed: 2026-12-17
+last-reviewed: 2026-12-18
 sources:
   [
     aaron-stannard,
@@ -137,7 +137,7 @@ This repository runs the `checkout` and `setup-dotnet` pins. The `upload-artifac
 
 **Spend your signing effort on provenance and credentials, not on author signing.** For NuGet packages:
 
-- Ship deterministic builds, with Source Link, symbols, and package validation enabled. ([Meziantou: Publishing a NuGet package using GitHub Actions](https://www.meziantou.net/publishing-a-nuget-package-following-best-practices-using-github.htm))
+- Ship deterministic builds, with Source Link, symbols, and package validation enabled. ([Meziantou: Publishing a NuGet package using GitHub Actions](https://www.meziantou.net/publishing-a-nuget-package-following-best-practices-using-github.htm)) Validate against the version you last shipped, as [library-compatibility.md](library-compatibility.md) describes: without `PackageValidationBaselineVersion`, a binary break packs without an error. ([Microsoft Learn: Baseline package validator](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/baseline-version-validator))
 - Publish with trusted publishing, which leaves no credential in the repository. The workflow trades "a short-lived GitHub OIDC token to request a temporary, single-use NuGet API key", and "These keys expire quickly (≈ 1 hour)". That removes a secret whose "lifecycle... is notoriously difficult" to manage. ([Tvorun and Iyer: New Trusted Publishing enhances security on NuGet.org](https://devblogs.microsoft.com/dotnet/enhanced-security-is-here-with-the-new-trust-publishing-on-nuget-org/), [Lock: Publishing NuGet packages from GitHub actions the easy way with Trusted Publishing](https://andrewlock.net/easily-publishing-nuget-packages-from-github-actions-with-trusted-publishing/), [Microsoft Learn: Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing))
 - If your CI host can't present an OIDC token, use a staging-only API key stored as a repository secret, and name an owner to rotate it. Never give the pipeline a key that can push directly: "A staging-only API key can upload staged packages but cannot use the normal push path to publish them directly." ([Douglas and Parsons: Introducing staged publishing on NuGet.org](https://devblogs.microsoft.com/dotnet/nuget-staged-publishing/)) nuget.org caps a new key at 30 days. ([.NET Team: Strengthening NuGet Supply Chain Security: Reducing API Key Lifetime](https://devblogs.microsoft.com/dotnet/strengthening-nuget-supply-chain-security-reducing-api-key-lifetime/))
 - Push to staging, and have a maintainer promote the release. Restrict the trusted publishing policy to staging only, and replace `dotnet nuget push` with `dotnet package stage push`, which SDK 11 includes. The package goes through validation but stays private until an authorised maintainer promotes it on NuGet.org. Someone who steals the pipeline's credential "can submit content for review, but they cannot use it to release packages directly to consumers". ([Douglas and Parsons: Introducing staged publishing on NuGet.org](https://devblogs.microsoft.com/dotnet/nuget-staged-publishing/))
