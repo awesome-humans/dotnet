@@ -466,7 +466,7 @@ The cadence is thin, so watch it for dormancy.
 - **Conflict of interest:** He sells the book and contract work, and maintains the free Nito.AsyncEx library, which some posts link. Flag it where an opinion names Nito.AsyncEx.
 - **Cite:** The async, concurrency, and cancellation posts.
   The 2012 and 2013 posts predate ASP.NET Core, so check any claim about a `SynchronizationContext` against the host the citing opinion targets.
-- **Re-evaluate:** From 2026-12-04, if no post or other writing has appeared since 2025-12-04.
+- **Re-evaluate:** From 2027-12-03, if no post or other writing has appeared since 2026-12-03.
 
 ### `stephen-toub`: Citable
 
@@ -499,7 +499,7 @@ Blocked on dormancy: no posts since 2016-02-19, and no continuing written channe
 <!-- prettier-ignore -->
 | Date | Decision | Detail |
 | --- | --- | --- |
-| 2026-12-17 | Harvest (2026-11-14 to 2026-12-17) | Updated `ci.md` (NuGet staged publishing, and a minimum publish age), `csharp.md` (a case type per failure, and switch expressions over unions), `globalization.md` (invariant interpolated strings), `logging.md` (registering an `ActivitySource`, and spans per phase), `runtime-performance.md` (Cleary on runtime async), `testing.md` (fuzzing), and `ui-frameworks.md` (Avalonia 12.2 for WebAssembly on .NET 11). Added to `research/ai-usage.md` and `research/module-boundaries-and-events.md`. Flagged `nicholas-blumhardt`, `scott-wlaschin`, and `stephen-cleary` |
+| 2026-12-17 | Harvest (2026-11-14 to 2026-12-17) | Updated `ci.md` (NuGet staged publishing, and a minimum publish age), `csharp.md` (a case type per failure, and switch expressions over unions), `globalization.md` (invariant interpolated strings), `logging.md` (registering an `ActivitySource`, and spans per phase), `runtime-performance.md` (Cleary on runtime async), `testing.md` (fuzzing), and `ui-frameworks.md` (Avalonia 12.2 for WebAssembly on .NET 11). Added to `research/ai-usage.md` and `research/module-boundaries-and-events.md`. Flagged `nicholas-blumhardt` and `scott-wlaschin`. Cleared `stephen-cleary`'s dormancy check, since he posted on 2026-12-03 |
 | 2026-11-14 | Harvest (2026-10-10 to 2026-11-14) | Updated `aspnet-core-security.md` (refresh token families, and a `token_version` check), `aspnet-core.md` (localized validation messages), `runtime-performance.md` (`FileOptions.Asynchronous`, and a runtime async migration order), and `ui-frameworks.md` (the UIKit scene lifecycle for Xcode 27). Fixed or dropped the unsupported claims that #238 reports, in 13 opinions and 5 templates. Flagged `ardalis`, `nicholas-blumhardt`, `scott-wlaschin`, and `stephen-cleary` |
 | 2026-11-14 | Let a reference support a reference fact alone (no roster change) | A reference fact is a statement about a reference's own subject that a reader can check against it, including what the subject requires of a project that uses it. It needs no roster source. A choice or a judgement still rests on one. The shared admission criteria define the terms. The maintainer's decision, in awesome-humans/website#188 |
 | 2026-10-23 | Watch-listed `ms-dotnet-skills` | The .NET team's skill pack, first published 2026-02-03, so short of two years. Re-evaluate from 2028-02, and check its MSTest steer then |
