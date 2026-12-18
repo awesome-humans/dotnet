@@ -124,7 +124,11 @@ public static class Stats
     // Shipped in 1.0.
     public static int Sum(IEnumerable<int> values)
     {
-        ArgumentNullException.ThrowIfNull(values);
+        if (values is null)
+        {
+            throw new ArgumentNullException(nameof(values));
+        }
+
         return values.Sum();
     }
 
