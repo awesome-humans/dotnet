@@ -351,7 +351,7 @@ His planning approach is Citadel and Outpost, which he credits to Glenn Henrikse
 
 That gives the co-change test an unmarked source. Until now it rested on `jeremy-miller`, marked **Corroborate.**
 
-He also shows why one enforcement mechanism isn't enough. An ArchUnitNET rule catches a class that uses another module's `DbContext`, but not a raw SQL join, because the query is a string. A Postgres role and schema per module blocks the join, but not the injected `DbContext`, which connects with the other module's role. Use both, and treat neither as evidence that the boundary is right: "An architecture test won't tell you if the split makes sense."
+He also shows why one enforcement mechanism isn't enough. An ArchUnitNET rule catches a class that uses another module's `DbContext`, but not a raw SQL join, because the query is a string. A Postgres schema per module blocks the join only if each module connects with a role of its own, and that role has no access to the other module's schema. It still doesn't block the injected `DbContext`, which connects with the other module's role. Use both, and treat neither as evidence that the boundary is right: "An architecture test won't tell you if the split makes sense." ([Jovanović: When to Merge Two Modules in a Modular Monolith: Three Checks](https://milanjovanovic.tech/blog/where-to-draw-module-boundaries))
 
 **`oskar-dudycz` gives operational criteria.** He lists four reasons to split: different traffic and workload, independent horizontal scaling, tenant isolation, and multi-region deployment. He rejects two common ones: chasing total availability, and wanting a different storage technology. ([Dudycz: How (not) to cut microservices](https://event-driven.io/en/how_to_cut_microservices/), 2021-01-13)
 
