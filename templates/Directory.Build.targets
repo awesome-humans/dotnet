@@ -23,8 +23,8 @@
 
   <!-- The analyzer fails the build until each public symbol is listed in PublicAPI.Shipped.txt
        or PublicAPI.Unshipped.txt beside the project file. Start both files with
-       #nullable enable. Roslyn analyzers don't run in an F# build, so an F# library relies on
-       package validation alone. -->
+       #nullable enable. Roslyn analyzers don't run in an F# build, so record an F# library's API
+       with a snapshot test instead. -->
   <ItemGroup Label="Library compatibility" Condition="'$(IsPackable)' == 'true' and '$(Language)' == 'C#'">
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
   </ItemGroup>

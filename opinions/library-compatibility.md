@@ -78,7 +78,7 @@ Package validation has been in the SDK since .NET 6, and it's still opt-in. ([.N
 
 ([Roslyn: PublicApiAnalyzers](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/Microsoft.CodeAnalysis.PublicApiAnalyzers.md))
 
-Roslyn analyzers don't run in an F# build, so the template doesn't add the package to an F# project, and nothing records its API in review. An F# library relies on baseline validation alone, which runs on `dotnet pack` for any language.
+Roslyn analyzers don't run in an F# build, so the template doesn't add the package to an F# project. Record an F# library's API with a snapshot test instead: PublicApiGenerator and Meziantou.Framework.PublicApiGenerator both read the compiled assembly, so the language that built it doesn't matter. ([Lock: Preventing breaking changes in public APIs with PublicApiGenerator](https://andrewlock.net/preventing-breaking-changes-in-public-apis-with-publicapigenerator/), [Meziantou: Generate and review the public API of a .NET library](https://www.meziantou.net/generate-and-review-the-public-api-of-a-dotnet-library.htm))
 
 Baseline validation fails the pack, but a reviewer doesn't see the change while the pull request is open, and it ignores additions. The public API files show both. They don't replace the baseline, because only the baseline checks against what shipped. Lock: "Neither of these approaches will prevent breaking changes to your API, but they both provide a way for you to document and track what your public API is."
 
@@ -109,6 +109,7 @@ Checked on SDK 11.0.100:
 - **A new `ReadOnlySpan<T>` overload changes what array callers bind to.** With `Sum(IEnumerable<int>)` shipped, adding `Sum(ReadOnlySpan<int>)` makes a C# 13 call with an `int[]` fail with [CS0121](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/overload-resolution), an ambiguous call. A C# 14 or 15 caller binds to the span overload when it recompiles. Baseline validation sees neither, because the new overload is an addition.
 - **Give the new span overload `[OverloadResolutionPriority(1)]`.** Callers on C# 13, 14, and 15 then all bind to it without an error. Microsoft calls this the attribute's "primary use case", and says to use it "as a last resort". Adding it to an existing overload, or changing its value, can itself be a breaking change, so put it only on the new overload.
 - **The attribute doesn't help a caller on C# 12 or earlier.** The compiler honours it from C# 13. A caller on an older language version, such as a `net8.0` project at its default, C# 12, ignores it and still gets CS0121, so for that caller the new overload stays a source break.
+- **For a target older than .NET 9, declare the attribute `internal` yourself.** `OverloadResolutionPriorityAttribute` ships in .NET 9, so a `net8.0` or `netstandard2.0` build of the library fails with CS0246. The compiler recognises the attribute by its full name, so an internal copy in `System.Runtime.CompilerServices` works, as the second sample shows. On SDK 11.0.100, a `net8.0` caller on C# 13 binds to the span overload of the `net8.0` build. Keep the copy internal: Meziantou warns that a polyfill in the public API "may cause issues when using the library from a project with newer TFMs". If the library already references Meziantou.Polyfill, it generates the same attribute.
 - **Don't change the collection type of a `params` parameter,** such as from `params T[]` to `params ReadOnlySpan<T>`. It changes the method's signature, so it's a binary break.
 - **Converting classic extension methods to extension blocks is safe.** "Both forms generate identical IL, so callers can't distinguish between them." The extension-members opinion in [csharp.md](csharp.md) costs a library nothing.
 - **The `field` keyword is safe for callers.** Its backing field is named `<Name>k__BackingField`, like an auto-property's. Replacing a hand-written field, such as `_name`, breaks code that reflects over that private field by name, such as a field-based serializer.
@@ -143,7 +144,22 @@ public static class Stats
 }
 ```
 
-([Microsoft Learn: .NET API changes that affect compatibility](https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules), [Microsoft Learn: OverloadResolutionPriority attribute](https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#overloadresolutionpriority-attribute), [Microsoft Learn: What's new in C# 13](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-13), [Microsoft Learn: C# language versioning](https://learn.microsoft.com/dotnet/csharp/language-reference/language-versioning))
+```csharp
+// For a net8.0 or netstandard2.0 target. .NET 9 and later define the attribute.
+#if !NET9_0_OR_GREATER
+namespace System.Runtime.CompilerServices;
+
+[AttributeUsage(
+    AttributeTargets.Method | AttributeTargets.Constructor | AttributeTargets.Property,
+    Inherited = false)]
+internal sealed class OverloadResolutionPriorityAttribute(int priority) : Attribute
+{
+    public int Priority { get; } = priority;
+}
+#endif
+```
+
+([Microsoft Learn: .NET API changes that affect compatibility](https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules), [Microsoft Learn: OverloadResolutionPriorityAttribute Class](https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.overloadresolutionpriorityattribute), [Meziantou: Polyfills in .NET to ease multi-targeting](https://www.meziantou.net/polyfills-in-dotnet-to-ease-multi-targeting.htm), [Meziantou.Polyfill](https://github.com/meziantou/Meziantou.Polyfill), [Microsoft Learn: OverloadResolutionPriority attribute](https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#overloadresolutionpriority-attribute), [Microsoft Learn: What's new in C# 13](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-13), [Microsoft Learn: C# language versioning](https://learn.microsoft.com/dotnet/csharp/language-reference/language-versioning))
 
 ## Versioning
 
