@@ -55,6 +55,9 @@
        restored and built, and then dotnet test threw a TypeLoadException (opinions/testing.md). -->
   <ItemGroup Label="Testing">
     <PackageVersion Include="bunit" Version="2.15.2" />
+    <!-- Renders an F# library's public API as C# for a snapshot test
+         (opinions/library-compatibility.md). -->
+    <PackageVersion Include="Meziantou.Framework.PublicApiGenerator" Version="2.0.21" />
     <PackageVersion Include="Meziantou.Framework.SnapshotTesting" Version="3.1.27" />
     <!-- WebApplicationFactory<T> for integration tests, and FakeTimeProvider for
          deterministic time. opinions/testing.md requires both. Without a pin here, a consumer
