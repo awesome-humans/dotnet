@@ -165,12 +165,12 @@ internal sealed class OverloadResolutionPriorityAttribute(int priority) : Attrib
 
 **Version the package with SemVer 2.0.0, and set `AssemblyVersion` to the major version only.**
 
-| Version                        | Rule                                                                                   |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| Package version                | SemVer 2.0.0, with a prerelease suffix on any unstable release                         |
-| `AssemblyVersion`              | `<major>.0.0.0`, in step with the package's major version. Never leave it fixed        |
-| `AssemblyInformationalVersion` | Don't set it. Source Link sets it to the package version plus the commit               |
-| Assembly name and strong name  | Never change the assembly name, and never add, remove, or change the strong-naming key |
+| Version                        | Rule                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| Package version                | SemVer 2.0.0, with a prerelease suffix on any unstable release                  |
+| `AssemblyVersion`              | `<major>.0.0.0`, in step with the package's major version. Never leave it fixed |
+| `AssemblyInformationalVersion` | Don't set it. Source Link sets it to the package version plus the commit        |
+| Assembly name and strong name  | Never change either in an update to the same package ID                         |
 
 ([Microsoft Learn: Versioning and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/versioning), [Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes))
 
@@ -180,7 +180,15 @@ internal sealed class OverloadResolutionPriorityAttribute(int priority) : Attrib
 
 Baseline validation doesn't read the attribute. On SDK 11.0.100, adding a parameter to an `[Experimental]` method fails the pack with CP0002, like any other member. Pack once with `-p:GenerateCompatibilitySuppressionFile=true`, check that every new entry in `CompatibilitySuppressions.xml` targets an experimental member, and commit the file, so the review shows which experimental APIs changed. ([Microsoft Learn: Baseline package validator](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/baseline-version-validator))
 
-**To rewrite a library, publish the new major version under a new package ID.** The runtime loads one major version of a package per application, so a new ID lets both load side by side. ([Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes), [Skeet: Options for .NET's versioning issues](https://codeblog.jonskeet.uk/2019/10/25/options-for-nets-versioning-issues/))
+**To rewrite a library, publish it under a new package ID, with a new assembly name and a new root namespace.** Microsoft says to "consider publishing a major rewrite of a library as a new NuGet package". The new ID alone doesn't let both versions load. Checked on SDK 11.0.100, with an app that references `Acme.Text` 1.0.0 and its rewrite:
+
+| Rewrite keeps                                        | Result                                                                                                                                             |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The assembly name `Acme.Text`                        | Builds without a warning, but only the rewrite's `Acme.Text.dll` reaches `bin`, so a call compiled against 1.0.0 runs the rewrite                  |
+| The namespace `Acme.Text`, under a new assembly name | Fails with [CS0433](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs0433), because `Acme.Text.Greeter` is in both |
+| Neither, as `Acme.Text.Ns`                           | Builds, and calls both versions                                                                                                                    |
+
+([Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes), [Skeet: Options for .NET's versioning issues](https://codeblog.jonskeet.uk/2019/10/25/options-for-nets-versioning-issues/))
 
 ## Deprecation
 
