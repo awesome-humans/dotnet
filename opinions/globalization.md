@@ -52,7 +52,7 @@ string localized = $"price={price}";
 string invariant = string.Create(CultureInfo.InvariantCulture, $"price={price}");
 ```
 
-On SDK 11.0.100, CA1305 doesn't report the first form. Meziantou.Analyzer's [MA0076](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.357/docs/Rules/MA0076.md) does, and the templates turn it on.
+On SDK 11.0.100, [CA1305](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1305) doesn't report the first form. Meziantou.Analyzer's [MA0076](https://github.com/meziantou/Meziantou.Analyzer/blob/3.0.357/docs/Rules/MA0076.md) does, and the templates turn it on.
 
 The .NET SDK's code analysis rules report the other calls to fix:
 
