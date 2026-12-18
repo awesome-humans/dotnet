@@ -13,16 +13,19 @@
   </PropertyGroup>
 
   <!-- A project that ships as a package keeps its public API compatible
-       (opinions/library-compatibility.md). Package validation runs on pack. Set
-       PackageValidationBaselineVersion in the project file to the version you last shipped, or
-       a binary break still packs. The analyzer fails the build until each public symbol is
-       listed in PublicAPI.Shipped.txt or PublicAPI.Unshipped.txt beside the project file. Start
-       both files with #nullable enable. -->
+       (opinions/library-compatibility.md). Package validation runs on pack. From the second
+       release on, set PackageValidationBaselineVersion in the project file to the version you
+       last shipped, or a binary break still packs. Leave it out for a first release, which has
+       no baseline. -->
   <PropertyGroup Label="Library compatibility" Condition="'$(IsPackable)' == 'true'">
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
 
-  <ItemGroup Label="Library compatibility" Condition="'$(IsPackable)' == 'true'">
+  <!-- The analyzer fails the build until each public symbol is listed in PublicAPI.Shipped.txt
+       or PublicAPI.Unshipped.txt beside the project file. Start both files with
+       #nullable enable. Roslyn analyzers don't run in an F# build, so an F# library relies on
+       package validation alone. -->
+  <ItemGroup Label="Library compatibility" Condition="'$(IsPackable)' == 'true' and '$(Language)' == 'C#'">
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
   </ItemGroup>
 

@@ -17,8 +17,8 @@ sources:
 
 Treat a published library's public API as a contract that the build checks:
 
-- Validate each package against the version you last shipped, with `PackageValidationBaselineVersion`. Package validation without a baseline lets a binary break ship.
-- Record the public API in `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`, so a reviewer sees every change to it.
+- From the second release on, validate each package against the version you last shipped, with `PackageValidationBaselineVersion`. Package validation without a baseline lets a binary break ship.
+- In a C# library, record the public API in `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`, so a reviewer sees every change to it.
 - Extend, don't modify: add overloads and types beside the ones consumers compiled against.
 - Version the package with SemVer and the assembly by major version only, and retire an API with `[Obsolete]` across major versions.
 
@@ -40,7 +40,7 @@ Even a bug fix can be a behavioural break, "if users relied on the previously br
 
 ## Validate each package against the last release
 
-**In every packable project, set `PackageValidationBaselineVersion` to the version you last shipped, and move it forward after each release.** [templates/Directory.Build.targets](../templates/Directory.Build.targets) sets `EnablePackageValidation` for every project with `IsPackable` set to `true`. The baseline differs per package, so set it in the project file:
+**From a package's second release on, set `PackageValidationBaselineVersion` to the version you last shipped, and move it forward after each release.** A first release has nothing to compare with, so leave the property out until your first version is on nuget.org. [templates/Directory.Build.targets](../templates/Directory.Build.targets) sets `EnablePackageValidation` for every project with `IsPackable` set to `true`, and sets no baseline, so a first pack passes. The baseline differs per package, so set it in the project file:
 
 ```xml
 <PropertyGroup>
@@ -70,13 +70,15 @@ Package validation has been in the SDK since .NET 6, and it's still opt-in. ([.N
 
 ## Record the public API in the repository
 
-**Add `Microsoft.CodeAnalysis.PublicApiAnalyzers` to every packable project, with `#nullable enable` as the first line of both of its files.** [templates/Directory.Build.targets](../templates/Directory.Build.targets) adds the package for every project with `IsPackable` set to `true`, and [templates/Directory.Packages.props](../templates/Directory.Packages.props) pins it. Create empty `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` files beside the project file. The analyzer reads them without an `AdditionalFiles` entry.
+**Add `Microsoft.CodeAnalysis.PublicApiAnalyzers` to every packable C# project, with `#nullable enable` as the first line of both of its files.** [templates/Directory.Build.targets](../templates/Directory.Build.targets) adds the package for every C# project with `IsPackable` set to `true`, and [templates/Directory.Packages.props](../templates/Directory.Packages.props) pins it. Create empty `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` files beside the project file. The analyzer reads them without an `AdditionalFiles` entry.
 
 - [RS0016](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/Microsoft.CodeAnalysis.PublicApiAnalyzers.md) reports a public symbol that the files don't list, and RS0017 reports a listed symbol that no longer exists. With `TreatWarningsAsErrors`, both fail the build, so each new public member needs one line in the pull request.
 - With `#nullable enable` at the top of the files, they record each reference type's annotation, and a changed annotation fails the build with RS0016 and RS0017. Without it, RS0037 fails the build.
 - New entries go in `PublicAPI.Unshipped.txt`. When you release, move them to `PublicAPI.Shipped.txt`. An entry still in the unshipped file hasn't reached a consumer, so you can change it without a break.
 
 ([Roslyn: PublicApiAnalyzers](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/Microsoft.CodeAnalysis.PublicApiAnalyzers.md))
+
+Roslyn analyzers don't run in an F# build, so the template doesn't add the package to an F# project, and nothing records its API in review. An F# library relies on baseline validation alone, which runs on `dotnet pack` for any language.
 
 Baseline validation fails the pack, but a reviewer doesn't see the change while the pull request is open, and it ignores additions. The public API files show both. They don't replace the baseline, because only the baseline checks against what shipped. Lock: "Neither of these approaches will prevent breaking changes to your API, but they both provide a way for you to document and track what your public API is."
 
@@ -106,6 +108,7 @@ Checked on SDK 11.0.100:
 
 - **A new `ReadOnlySpan<T>` overload changes what array callers bind to.** With `Sum(IEnumerable<int>)` shipped, adding `Sum(ReadOnlySpan<int>)` makes a C# 13 call with an `int[]` fail with [CS0121](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/overload-resolution), an ambiguous call. A C# 14 or 15 caller binds to the span overload when it recompiles. Baseline validation sees neither, because the new overload is an addition.
 - **Give the new span overload `[OverloadResolutionPriority(1)]`.** Callers on C# 13, 14, and 15 then all bind to it without an error. Microsoft calls this the attribute's "primary use case", and says to use it "as a last resort". Adding it to an existing overload, or changing its value, can itself be a breaking change, so put it only on the new overload.
+- **The attribute doesn't help a caller on C# 12 or earlier.** The compiler honours it from C# 13. A caller on an older language version, such as a `net8.0` project at its default, C# 12, ignores it and still gets CS0121, so for that caller the new overload stays a source break.
 - **Don't change the collection type of a `params` parameter,** such as from `params T[]` to `params ReadOnlySpan<T>`. It changes the method's signature, so it's a binary break.
 - **Converting classic extension methods to extension blocks is safe.** "Both forms generate identical IL, so callers can't distinguish between them." The extension-members opinion in [csharp.md](csharp.md) costs a library nothing.
 - **The `field` keyword is safe for callers.** Its backing field is named `<Name>k__BackingField`, like an auto-property's. Replacing a hand-written field, such as `_name`, breaks code that reflects over that private field by name, such as a field-based serializer.
@@ -125,6 +128,7 @@ public static class Stats
     }
 
     // Added in 1.1. Without the attribute, a C# 13 caller that passes an int[] gets CS0121.
+    // A C# 12 caller gets CS0121 either way.
     [OverloadResolutionPriority(1)]
     public static int Sum(ReadOnlySpan<int> values)
     {
@@ -139,7 +143,7 @@ public static class Stats
 }
 ```
 
-([Microsoft Learn: .NET API changes that affect compatibility](https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules), [Microsoft Learn: OverloadResolutionPriority attribute](https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#overloadresolutionpriority-attribute))
+([Microsoft Learn: .NET API changes that affect compatibility](https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules), [Microsoft Learn: OverloadResolutionPriority attribute](https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#overloadresolutionpriority-attribute), [Microsoft Learn: What's new in C# 13](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-13), [Microsoft Learn: C# language versioning](https://learn.microsoft.com/dotnet/csharp/language-reference/language-versioning))
 
 ## Versioning
 
@@ -154,9 +158,11 @@ public static class Stats
 
 ([Microsoft Learn: Versioning and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/versioning), [Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes))
 
-**Release every break that baseline validation reports in a new major version.** Seemann: "I find Semantic Versioning useful as it is." ([Seemann: Phased breaking changes](https://blog.ploeh.dk/2025/03/17/phased-breaking-changes/)) The tools make that strictness cheap: a binary break fails the pack, and its suppression file puts the decision in review.
+**Release every break that baseline validation reports in a new major version, unless the API is marked `[Experimental]`.** Seemann: "I find Semantic Versioning useful as it is." ([Seemann: Phased breaking changes](https://blog.ploeh.dk/2025/03/17/phased-breaking-changes/)) The tools make that strictness cheap: a binary break fails the pack, and its suppression file puts the decision in review.
 
-**Mark an API that isn't stable yet with `[Experimental]` and your own diagnostic ID, and change it without a major version.** Stannard ships some breaks without a major version, where "it's part of an experimental or deprecated public API", and calls strict SemVer "hilariously impractical". `[Experimental]` makes that exception visible: each consumer opts in to the diagnostic ID, and so accepts a break there in advance. Microsoft: "If you want to ship a stable package that contains some preview quality APIs, you should mark those APIs using `[Experimental]`. Make sure to use your own diagnostic ID". ([Stannard: Practical vs. Strict Semantic Versioning](https://aaronstannard.com/oss-semver/), [Microsoft Learn: Preview APIs](https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/preview-apis))
+**Mark an API that isn't stable yet with `[Experimental]` and your own diagnostic ID, and change it in a minor version.** Stannard ships some breaks without a major version, where "it's part of an experimental or deprecated public API", and calls strict SemVer "hilariously impractical". `[Experimental]` makes that exception visible: each consumer opts in to the diagnostic ID, and so accepts a break there in advance. Microsoft: "If you want to ship a stable package that contains some preview quality APIs, you should mark those APIs using `[Experimental]`. Make sure to use your own diagnostic ID". ([Stannard: Practical vs. Strict Semantic Versioning](https://aaronstannard.com/oss-semver/), [Microsoft Learn: Preview APIs](https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/preview-apis))
+
+Baseline validation doesn't read the attribute. On SDK 11.0.100, adding a parameter to an `[Experimental]` method fails the pack with CP0002, like any other member. Pack once with `-p:GenerateCompatibilitySuppressionFile=true`, check that every new entry in `CompatibilitySuppressions.xml` targets an experimental member, and commit the file, so the review shows which experimental APIs changed. ([Microsoft Learn: Baseline package validator](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/baseline-version-validator))
 
 **To rewrite a library, publish the new major version under a new package ID.** The runtime loads one major version of a package per application, so a new ID lets both load side by side. ([Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes), [Skeet: Options for .NET's versioning issues](https://codeblog.jonskeet.uk/2019/10/25/options-for-nets-versioning-issues/))
 
