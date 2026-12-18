@@ -165,12 +165,12 @@ internal sealed class OverloadResolutionPriorityAttribute(int priority) : Attrib
 
 **Version the package with SemVer 2.0.0, and set `AssemblyVersion` to the major version only.**
 
-| Version                        | Rule                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------- |
-| Package version                | SemVer 2.0.0, with a prerelease suffix on any unstable release                  |
-| `AssemblyVersion`              | `<major>.0.0.0`, in step with the package's major version. Never leave it fixed |
-| `AssemblyInformationalVersion` | Don't set it. Source Link sets it to the package version plus the commit        |
-| Assembly name and strong name  | Never change either in an update to the same package ID                         |
+| Version                             | Rule                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Package version                     | SemVer 2.0.0, with a prerelease suffix on any unstable release                                                |
+| `AssemblyVersion`                   | `<major>.0.0.0`, in step with the package's major version. Never leave it fixed                               |
+| `AssemblyInformationalVersion`      | Don't set it. Source Link sets it to the package version plus the commit                                      |
+| Assembly name and strong-naming key | In an update to the same package ID, never change the assembly name, and never add, remove, or change the key |
 
 ([Microsoft Learn: Versioning and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/versioning), [Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes))
 
