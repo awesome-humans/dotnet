@@ -22,7 +22,7 @@ As [agents/orchestration.md](../../agents/orchestration.md) describes, fan the p
 ## Steps
 
 1. **Load the roster** from [AWESOME-HUMANS.md](../../AWESOME-HUMANS.md). Only sources in the **Citable** table feed opinions. Use watch-list sources for discovery and cross-checking only: what you find there needs a citable source, or a `vet-source` admission, before it can change an opinion.
-2. **Set the scan window,** from the most recent harvest entry in the `AWESOME-HUMANS.md` decision log to today in UTC. If there's no harvest entry, start from the newest `last-reviewed` date in `opinions/`.
+2. **Set the scan window,** from the most recent harvest entry in the `AWESOME-HUMANS.md` decision log to today in UTC. If there's no harvest entry, start from the decision log's `Initial roster` entry, the date the roster was first vetted. Don't start from a `last-reviewed` date in `opinions/`: a topic promotion can set that date without scanning the roster.
 3. **Scan each source** for posts in the window. A source marked `**Discovery-only.**` only leads to primary posts: follow its links, and never cite it in `sources:`, because CI rejects it.
 4. **Triage each notable post:**
    - **Changes an existing opinion:** It replaces or refines guidance in `opinions/`. Queue an edit.
