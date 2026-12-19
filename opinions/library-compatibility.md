@@ -22,7 +22,7 @@ Treat a published library's public API as a contract that the build checks:
 - Extend, don't modify: add overloads and types beside the ones consumers compiled against.
 - Version the package with SemVer and the assembly by major version only, and retire an API with `[Obsolete]` across major versions.
 
-These rules apply to a project that ships as a package, which sets `IsPackable` to `true`, as [templates/Directory.Build.props](../templates/Directory.Build.props) describes. An application that recompiles everything it references on each build has no binary breaks, only source and behavioural ones.
+These rules apply to a project that ships as a package, which sets `IsPackable` to `true`, as [templates/Directory.Build.props](../templates/Directory.Build.props) describes. An application that recompiles everything it references on each build can't hit a binary break, only a source or behavioural one.
 
 ## Three kinds of break
 
