@@ -50,7 +50,7 @@ Even a bug fix can be a behavioural break, "if users relied on the previously br
 </PropertyGroup>
 ```
 
-Without a baseline, package validation checks a package only against itself. Every runtime-specific implementation must expose the same public API, and every newer framework's build must keep the APIs of the older ones. Only the baseline compares it with what consumers already have. ([Microsoft Learn: Package validation](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/overview), [Microsoft Learn: Baseline package validator](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/baseline-version-validator))
+Without a baseline, package validation checks a package only against itself. Every runtime-specific implementation must expose the same public API, and every framework-specific build must keep the APIs of the more general builds it can replace, such as `netstandard2.0`. Only the baseline compares it with what consumers already have. ([Microsoft Learn: Package validation](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/overview), [Microsoft Learn: Baseline package validator](https://learn.microsoft.com/dotnet/fundamentals/apicompat/package-validation/baseline-version-validator))
 
 On SDK 11.0.100, a package `Compat.Demo` changed `Greet(string name)` in 1.0.0 to `Greet(string name, string greeting = "Hello")` in 1.1.0:
 
