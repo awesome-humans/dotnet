@@ -34,7 +34,7 @@ These rules apply to a project that ships as a package, which sets `IsPackable` 
 
 ([Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes))
 
-A binary break hits developers who did nothing wrong. An application that references two libraries, each built against a different version of a third, loads only one copy of it. If one library calls a member the loaded copy removed, "the runtime will throw a MissingMethodException". ([Skeet: Versioning limitations in .NET](https://codeblog.jonskeet.uk/2019/06/30/versioning-limitations-in-net/))
+A binary break can crash an application whose developers changed nothing. An application that references two libraries, each built against a different version of a third, loads only one copy of it. If one library calls a member the loaded copy removed, "the runtime will throw a MissingMethodException". ([Skeet: Versioning limitations in .NET](https://codeblog.jonskeet.uk/2019/06/30/versioning-limitations-in-net/))
 
 Even a bug fix can be a behavioural break, "if users relied on the previously broken behavior". ([Microsoft Learn: Breaking changes and .NET libraries](https://learn.microsoft.com/dotnet/standard/library-guidance/breaking-changes))
 
