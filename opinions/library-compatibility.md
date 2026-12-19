@@ -153,6 +153,8 @@ public static class Stats
 }
 ```
 
+For a `netstandard2.0` target, also reference the [System.Memory](https://www.nuget.org/packages/System.Memory) package, which supplies `ReadOnlySpan<T>` there. Without it, the span overload fails to build with CS0246. On SDK 11.0.100, both samples build for `netstandard2.0` with it, and for `net8.0` and `net11.0` without it.
+
 ```csharp
 // For a net8.0 or netstandard2.0 target. .NET 9 and later define the attribute.
 #if !NET9_0_OR_GREATER
