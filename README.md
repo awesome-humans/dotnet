@@ -45,6 +45,7 @@ To read the opinions and templates, browse them at [awesome-humans.net](https://
 - **[Dates, times, and time zones](opinions/datetime.md):** choosing a type, UTC versus local storage, `TimeProvider`, and testing time
 - **[F#](opinions/fsharp.md):** domain modelling, mixed C# and F# solutions, and testing
 - **[Globalization & localization](opinions/globalization.md):** culture versus ordinal comparison, ICU and invariant mode, `IStringLocalizer`, and the data that containers drop
+- **[Library compatibility](opinions/library-compatibility.md):** package validation against a baseline, public API files, extend-only design, versioning, and deprecation
 - **[Logging & tracing](opinions/logging.md):** structured logging, source-generated log messages, and OpenTelemetry over OTLP
 - **[Project structure & SDK](opinions/project-structure.md):** project files, solution formats, SDK pinning, Central Package Management, repository layout, `.editorconfig`, and containers
 - **[Runtime & performance](opinions/runtime-performance.md):** measuring first, immutable collections, async code, `Span<T>` and pooling, the GC, and Native AOT
@@ -102,6 +103,7 @@ In this repository, each house opinion is a marked block beside the sourced text
 │   ├── datetime.md
 │   ├── fsharp.md
 │   ├── globalization.md
+│   ├── library-compatibility.md
 │   ├── logging.md
 │   ├── project-structure.md
 │   ├── runtime-performance.md

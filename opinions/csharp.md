@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-12-17
+last-reviewed: 2026-12-18
 sources:
   [
     andrew-lock,
@@ -283,7 +283,7 @@ Fix each diagnostic, or suppress it with a written justification. Never lower se
 
 ### Smaller opinions
 
-- **Take `Span<T>` and `ReadOnlySpan<T>` parameters in new APIs.** C# 14's implicit span conversions let callers pass arrays without an allocation. In .NET 10, span overloads win overload resolution in more cases, which is a breaking change. ([Microsoft Learn: What's new in C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14), [Microsoft Learn: Breaking changes in .NET 10](https://learn.microsoft.com/dotnet/core/compatibility/10))
+- **Take `Span<T>` and `ReadOnlySpan<T>` parameters in new APIs.** C# 14's implicit span conversions let callers pass arrays without an allocation. In .NET 10, span overloads win overload resolution in more cases, which is a breaking change. ([Microsoft Learn: What's new in C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14), [Microsoft Learn: Breaking changes in .NET 10](https://learn.microsoft.com/dotnet/core/compatibility/10)) To add a span overload when no shipped overload takes a type that converts to it, such as beside a lone `IEnumerable<T>` overload, give it `[OverloadResolutionPriority(1)]`, as [library-compatibility.md](library-compatibility.md) describes. Without it, a C# 13 caller that passes an array gets an ambiguous call. A caller on C# 12 or earlier gets one even with the attribute, because the compiler honours it only from C# 13. Leave the attribute off when any shipped overload takes such a type, such as `T[]`, `Span<T>`, or `string` beside `ReadOnlySpan<char>`. The new overload makes no call with that type ambiguous, so the attribute only moves more callers to the span overload without an error. Baseline validation doesn't see that move. ([Microsoft Learn: OverloadResolutionPriority attribute](https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#overloadresolutionpriority-attribute))
 - **Use `nameof(List<>)` on unbound generics instead of hard-coded type names in diagnostics and exceptions.** ([Microsoft Learn: What's new in C# 14](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14))
 - **Leave nested loops with a labelled `break` or `continue`, not a Boolean flag or a `goto`.** Put the label on the loop, as in `outer: for (...)`, and write `break outer;` or `continue outer;`. [IDE0410](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0410) reports the flag and `goto` patterns that a labelled jump replaces. ([Microsoft Learn: What's new in C# 15](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15))
 - **Use `StringComparison.Ordinal` for every machine-facing comparison, and `CultureInfo.InvariantCulture` for every machine-facing format or parse.** Never use `StringComparison.InvariantCulture`: its collation isn't invariant. For details, see [globalization.md](globalization.md).

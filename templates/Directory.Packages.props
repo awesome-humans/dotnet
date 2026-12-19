@@ -1,4 +1,4 @@
-<!-- awesome-humans/dotnet template | targets: net11.0 | last-reviewed: 2026-12-17 | sources: dotnet-blog, meziantou, ms-learn -->
+<!-- awesome-humans/dotnet template | targets: net11.0 | last-reviewed: 2026-12-18 | sources: andrew-lock, dotnet-blog, meziantou, ms-learn -->
 <!-- Central Package Management: every PackageReference in the repository takes its version from here.
      It pins each package an opinion tells you to add, so a reference copied from an opinion restores. -->
 <!-- Versions verified against nuget.org (latest stable) on 2026-12-17. Refresh them with the refresh-dotnet-versions skill. -->
@@ -45,6 +45,8 @@
   <ItemGroup Label="Analyzers">
     <PackageVersion Include="Meziantou.Analyzer" Version="3.0.357" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <!-- Packable C# projects only: Directory.Build.targets adds it (opinions/library-compatibility.md). -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
   </ItemGroup>
 
   <!-- No Microsoft.Testing.Platform entry: xunit.v3 brings its own compatible version, and
@@ -53,6 +55,9 @@
        restored and built, and then dotnet test threw a TypeLoadException (opinions/testing.md). -->
   <ItemGroup Label="Testing">
     <PackageVersion Include="bunit" Version="2.15.2" />
+    <!-- Renders an F# library's public API as C# for a snapshot test
+         (opinions/library-compatibility.md). -->
+    <PackageVersion Include="Meziantou.Framework.PublicApiGenerator" Version="2.0.21" />
     <PackageVersion Include="Meziantou.Framework.SnapshotTesting" Version="3.1.27" />
     <!-- WebApplicationFactory<T> for integration tests, and FakeTimeProvider for
          deterministic time. opinions/testing.md requires both. Without a pin here, a consumer
