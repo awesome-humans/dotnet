@@ -136,7 +136,7 @@ public static class Stats
     }
 
     // Added in 2.0. Without the attribute, a C# 13 caller that passes an int[] gets CS0121.
-    // A C# 12 caller gets CS0121 either way.
+    // A C# 12 caller gets CS0121 with or without the attribute, because C# 12 ignores it.
     // A C# 13 caller with the attribute, or a C# 14 or 15 caller, binds a null int[] here as an
     // empty span, so Sum returns 0 where 1.0 threw.
     [OverloadResolutionPriority(1)]
