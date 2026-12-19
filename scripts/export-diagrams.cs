@@ -61,7 +61,8 @@ internal static class Pipeline
     private const string Description =
         "Swimlane diagram of how this repository maintains itself: vet-source, stage-research, resolve-research, harvest-sources, refresh-dotnet-versions, " +
         "and weave-house-opinion each work on their own branch, pass the CI checks, get an agent review, pass the maintainer's review, and land in the roster, research, or the opinions and templates; " +
-        "audit-freshness, review-opinions, and review-project only report. Their findings, the release watch, and the harvest reminder start the next run. follow-opinions and research-topic aren't shown, because neither changes this repository.";
+        "audit-freshness, review-opinions, and review-project only report. Their findings, the release watch, and the harvest reminder start the next run. " +
+        "harvest-sources scans from the last harvest, or from the roster's first vetting on its first run. follow-opinions and research-topic aren't shown, because neither changes this repository.";
 
     private static readonly (string Key, string Name)[] Lanes =
     [
@@ -76,7 +77,7 @@ internal static class Pipeline
         new("sources", ["candidate source,", "or a change in standing"], "vet-source", "vet/<source-id>", "check evidence", "roster"),
         new("research", ["a question", "about <topic>"], "stage-research", "research/<topic>", "review", "research"),
         new("research", ["topic saved in", "research/"], "resolve-research", "resolve/<topic>", "approve weave", "opinions"),
-        new("opinions", ["monthly harvest", "reminder issue"], "harvest-sources", "harvest/<date>", "review", "opinions"),
+        new("opinions", ["monthly reminder; scans", "since the last harvest"], "harvest-sources", "harvest/<date>", "review", "opinions"),
         new("opinions", ["release-watch PR,", "or a newer pin"], "refresh-dotnet-versions", "refresh/dotnet-<version>", "review", "opinions"),
         new("opinions", ["HOUSE-OPINIONS.md", "inbox entry"], "weave-house-opinion", "house/<slug>", "confirm wording", "opinions"),
         new("reports", ["periodic cadence"], "audit-freshness", null, "", "report"),
