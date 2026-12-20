@@ -24,6 +24,6 @@ jobs:
       issues: read
       id-token: write
       actions: read
-    uses: awesome-humans/.github/.github/workflows/claude.yml@04fc4dbe43087c44c206be752a05d2f0ebdff18b # v1.1.0
+    uses: awesome-humans/.github/.github/workflows/claude.yml@28dd6fc2c6944cb5b04701e9e766bacede8bfc6f # v1.2.0
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
