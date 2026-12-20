@@ -168,6 +168,7 @@ triages
 triaging
 tzdata
 tzdb
+Ultralytics
 unbuilt
 unbumped
 Uncompiled
