@@ -8,7 +8,7 @@ To propose a source, [suggest it for vetting](https://github.com/awesome-humans/
 
 Every awesome-humans ecosystem admits a source by the same rules, in [awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md). Read it before you vet a source or cite one. It defines the track record a source needs, the reserved `house:` prefix, the `**Discovery-only.**` and `**Corroborate.**` markings, and the references an opinion can link without vetting. This roster applies the rules for independence this way:
 
-- `avalonia-blog`, `james-montemagno`, and `shay-rojansky` each record a usage limit under [Source notes](#source-notes).
+- `avalonia-blog`, `james-montemagno`, `maarten-balliauw`, and `shay-rojansky` each record a usage limit under [Source notes](#source-notes).
 - Vendor work with critical distance needs no limit, as from `stephen-toub` or `khalid`.
 - `duende-blog` and `telerik-blog` are on the [Watch list](#watch-list-track-record-still-forming-or-previously-strong-but-now-dormant) because their bylines vary and a usage limit can't address independence that changes with the author.
 
@@ -25,7 +25,7 @@ Every awesome-humans ecosystem admits a source by the same rules, in [awesome-hu
 
 Every source here meets all four criteria. The `Since` column shows the length of each record, and any independence concern, conflict of interest, or usage limit is in the source's section under [Source notes](#source-notes).
 
-The table lists 32 sources: 22 people and 10 publications.
+The table lists 33 sources: 23 people and 10 publications.
 
 | id                   | Kind        | Source                                                                                                                                             | Focus                                                                                                           | Since                                       |
 | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -49,6 +49,7 @@ The table lists 32 sources: 22 people and 10 publications.
 | `jetbrains-dotnet`   | publication | [JetBrains .NET Blog](https://blog.jetbrains.com/dotnet/)                                                                                          | C# language features, tooling                                                                                   | ~2010s                                      |
 | `jon-skeet`          | person      | [Jon Skeet's coding blog](https://codeblog.jonskeet.uk/)                                                                                           | C# language semantics (records, generics, equality), date/time correctness, API design                          | 2005                                        |
 | `khalid`             | person      | [Khalid Abuhakmeh](https://khalidabuhakmeh.com/) and his posts on the [Duende blog](https://duendesoftware.com/blog)                               | Practical .NET, tooling; identity and OpenID Connect since 2025                                                 | ~2012                                       |
+| `maarten-balliauw`   | person      | [Maarten Balliauw](https://blog.maartenballiauw.be/) and his posts on the [Duende blog](https://duendesoftware.com/blog)                           | ASP.NET Core security, passkeys, OpenID Connect, C# language features, NuGet                                    | 2006                                        |
 | `mark-seemann`       | person      | [Mark Seemann: ploeh blog](https://blog.ploeh.dk/)                                                                                                 | Unit testing and TDD, dependency injection, type-driven and functional design in C#, code quality               | 2006                                        |
 | `meziantou`          | person      | [Gérald Barré: Meziantou's blog](https://www.meziantou.net/)                                                                                       | C# language, analyzers, practical best practices                                                                | ~2015                                       |
 | `milan-jovanovic`    | person      | [Milan Jovanović](https://www.milanjovanovic.tech/blog)                                                                                            | Architecture, EF Core, CQRS, modular monoliths                                                                  | ~2020                                       |
@@ -269,7 +270,7 @@ Blocked on independence, not longevity, and on five unvetted bylines.
   It's named, not linked, because the host no longer completes a TLS handshake, so a link would fail the link check.
 - **Longevity:** Publishing since [2020-10-01](https://duendesoftware.com/blog/20201001-helloduende) at one to four posts a month, so six years would be over the two-year minimum.
 - **Authorship:** Several authors, so independence and quality vary by byline, the same blocker as `telerik-blog` and `syncfusion-blog`, not the `avalonia-blog` limit.
-  Where one of the five has a track record, vet that person. `khalid` is vetted, and his posts here are citable under his own ID, with the limit recorded there.
+  Where one of the five has a track record, vet that person. `khalid` and `maarten-balliauw` are vetted, and their posts here are citable under their own IDs, with the limits recorded there.
 - **Independence:** All four posts read in full for this pass end at the paid product in the post's own category, with no caveat against it.
   The depth makes that a blocker: a four-thousand-word piece with code and diagrams still ends by recommending Duende BFF.
 - **Use:** Discovery and cross-checking, on the usual terms.
@@ -328,6 +329,35 @@ Cite the personal blog in full. Cite his Duende posts for platform mechanism, an
   The widening follows `avalonia-blog`, with a stricter version of the same limit: each of the three Duende posts read in full for this pass ends on Duende BFF or IdentityServer.
   ["Understanding .NET 11 Automatic CSRF Protection"](https://duendesoftware.com/blog/20260901-understanding-dotnet-11-automatic-csrf-protection) (2026-09-01) shows the citable kind: it explains what the framework middleware does to OpenID Connect flows, and the product recommendation sits at the end, where a reader expects it.
   ["Securing Minimal APIs with Scope-Based Authorization in .NET 10"](https://duendesoftware.com/blog/securing-minimal-apis-with-scope-based-authorization-in-dotnet-10) (2026-09-29) is citable for the `AddAuthorizationBuilder` and `RequireClaim("scope", …)` mechanism. Its sample assumes IdentityServer's one-claim-per-scope token shape, so check the issuer's format before you quote it.
+
+### `maarten-balliauw`: Citable
+
+Cite the personal blog in full, except its post on what IdentityServer is.
+Cite his Duende posts for platform and protocol mechanism, and never alone on whether to adopt a Duende product.
+
+- **Scope:** Covers [his blog](https://blog.maartenballiauw.be/) and his bylined posts on the [Duende blog](https://duendesoftware.com/blog), about two a month from 2025-02-27 to 2026-12.
+  The publication is watch-listed separately, so this ID covers his byline and nobody else's, as with `khalid`.
+  Talks are out of scope, and so are the Duende docs, which his team owns but whose pages name no author.
+- **Longevity:** Writing on his blog since [2006-08-14](https://blog.maartenballiauw.be/posts/2006-08-14-my-first-blog-post/), with posts in every year from 2006 to 2024 and again from 2026-06-11.
+  The latest is from 2026-12-01.
+  The blog thins to five to fifteen posts a year from 2014 to 2023, while he also wrote under a JetBrains byline, which wasn't counted.
+  Between 2024-11-21 and 2026-06-11 the blog went quiet, and his writing continued under the Duende byline from 2025-02-27.
+  The feed re-dates some old posts when he renames them, so take a post's date from its URL, not the feed.
+- **Depth:** ["Understanding Antiforgery in ASP.NET Core"](https://duendesoftware.com/blog/20250325-understanding-antiforgery-in-aspnetcore) works through the attack, `AddAntiforgery` options, minimal APIs, JavaScript clients, and shared Data Protection keys behind a load balancer.
+  ["Deep-Dive Into Relying Party ID and Origin With Passkeys"](https://duendesoftware.com/blog/20251014-deep-dive-into-relying-party-id-and-origin-with-passkeys) reasons through subdomains, multi-tenancy, user-generated content, and Related Origin Requests.
+  ["Device Bound Session Credentials in ASP.NET Core"](https://blog.maartenballiauw.be/posts/2026-09-16-device-bound-session-credentials-in-aspnet-core/) explains the signed proof and where the server keeps the key, with code against the .NET 11 release candidate.
+  ["Building a supply chain attack with .NET and NuGet"](https://blog.maartenballiauw.be/posts/2026-09-01-building-a-supply-chain-attack-with-dotnet-and-nuget/) builds the attack from module initializers, source generators, MSBuild targets, and startup hooks.
+  The 2022 nullable reference types series reads the IL and attributes the compiler emits.
+- **Accuracy:** He adds dated in-post updates when the platform moves.
+  The Device Bound Session Credentials post opens with an "Update (October 2026)" that the implementation was pulled from .NET 11 after RC1, and links the tracking issue.
+  His 2023 discriminated unions post carries an "Update (2026)" that points to C# 15's unions.
+- **Independence:** Head of Customer Success at Duende Software since 2025, on its leadership team, and his team's work includes sales engineering.
+  Before that he spent about 12 years at JetBrains, latterly as head of developer advocacy.
+  Like `khalid`'s, his Duende posts mix the two kinds: the antiforgery post puts Duende BFF in one section and ends on Data Protection, while the relying party post ends by recommending Duende IdentityServer for complex domain setups.
+  The personal blog's sampled posts don't sell Duende products, except ["Duende IdentityServer: what it is and when you need it"](https://blog.maartenballiauw.be/posts/2026-06-11-what-is-identityserver-and-when-do-you-need-it/).
+- **Conflict of interest:** Duende sells IdentityServer and the BFF Security Framework, which the identity opinions might recommend.
+  He founded MyGet, a hosted NuGet feed, so declare that when citing him on package feeds.
+- **Cite:** His JetBrains-era posts on Rider or ReSharper are vendor material, so cite them only for what the tool does.
 
 ### `mark-seemann`: Citable
 
@@ -526,6 +556,7 @@ Independent depth on GitHub Actions security and the package supply chain, with 
 <!-- prettier-ignore -->
 | Date | Decision | Detail |
 | --- | --- | --- |
+| 2026-12-20 | Admitted `maarten-balliauw` | Writing on .NET since 2006, on his blog and since 2025 under the Duende byline, with dated in-post corrections. Duende employs him, so his Duende posts carry the same limit as `khalid`'s |
 | 2026-12-20 | Admitted `william-woodruff` | Writing since 2015-02-10, and on GitHub Actions security since 2023-09-22, with dated in-post updates. He leads zizmor and helped build PyPI's trusted publishing, which his notes record as conflicts |
 | 2026-12-17 | Harvest (2026-11-14 to 2026-12-17) | Updated `ci.md` (NuGet staged publishing, and a minimum publish age), `csharp.md` (a case type per failure, and switch expressions over unions), `globalization.md` (invariant interpolated strings), `logging.md` (registering an `ActivitySource`, and spans per phase), `runtime-performance.md` (Cleary on runtime async), `testing.md` (fuzzing), and `ui-frameworks.md` (Avalonia 12.2 for WebAssembly on .NET 11). Added to `research/ai-usage.md` and `research/module-boundaries-and-events.md`. Flagged `nicholas-blumhardt` and `scott-wlaschin`. Cleared `stephen-cleary`'s dormancy check, since he posted on 2026-12-03 |
 | 2026-11-14 | Harvest (2026-10-10 to 2026-11-14) | Updated `aspnet-core-security.md` (refresh token families, and a `token_version` check), `aspnet-core.md` (localized validation messages), `runtime-performance.md` (`FileOptions.Asynchronous`, and a runtime async migration order), and `ui-frameworks.md` (the UIKit scene lifecycle for Xcode 27). Fixed or dropped the unsupported claims that #238 reports, in 13 opinions and 5 templates. Flagged `ardalis`, `nicholas-blumhardt`, `scott-wlaschin`, and `stephen-cleary` |
