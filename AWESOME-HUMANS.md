@@ -25,7 +25,7 @@ Every awesome-humans ecosystem admits a source by the same rules, in [awesome-hu
 
 Every source here meets all four criteria. The `Since` column shows the length of each record, and any independence concern, conflict of interest, or usage limit is in the source's section under [Source notes](#source-notes).
 
-The table lists 31 sources: 21 people and 10 publications.
+The table lists 32 sources: 22 people and 10 publications.
 
 | id                   | Kind        | Source                                                                                                                                             | Focus                                                                                                           | Since                                       |
 | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -60,6 +60,7 @@ The table lists 31 sources: 21 people and 10 publications.
 | `stephen-cleary`     | person      | [Stephen Cleary](https://blog.stephencleary.com/)                                                                                                  | Async and concurrency, `SynchronizationContext` and `ConfigureAwait`, cancellation                              | 2008                                        |
 | `stephen-toub`       | person      | [Stephen Toub (author page)](https://devblogs.microsoft.com/dotnet/author/toub/)                                                                   | Runtime/BCL performance, async internals                                                                        | ~2005                                       |
 | `steve-gordon`       | person      | [Steve Gordon](https://www.stevejgordon.co.uk/)                                                                                                    | High-performance .NET, HttpClient, Span/ArrayPool                                                               | ~2016                                       |
+| `william-woodruff`   | person      | [William Woodruff: ENOSUCHBLOG](https://blog.yossarian.net/)                                                                                       | GitHub Actions security, CI/CD and package supply chain, zizmor                                                 | 2015                                        |
 
 ## Watch list: track record still forming, or previously strong but now dormant
 
@@ -494,11 +495,38 @@ Blocked on dormancy: no posts since 2016-02-19, and no continuing written channe
 - **Independence:** Founder and CEO of Particular Software, which sells NServiceBus. That would limit his independence even if he cleared dormancy.
 - **Use:** The 2005 to 2016 archive stays usable for discovery and cross-checking. `ms-learn` already cites him second-hand on domain events.
 
+### `william-woodruff`: Citable
+
+Independent depth on GitHub Actions security and the package supply chain, with a conflict wherever an opinion names zizmor or trusted publishing.
+
+- **Scope:** The blog also covers Python packaging, Rust, and topics outside software.
+  For this roster, only the GitHub Actions, CI/CD, and supply-chain posts are in scope.
+- **Longevity:** Writing since [2015-02-10](https://blog.yossarian.net/2015/02/10/Configuration-For-Fun-And-Profit), with 8 to 31 posts every year since, and still publishing on [2026-12-07](https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives).
+  The GitHub Actions posts run from ["GitHub Actions could be so much better"](https://blog.yossarian.net/2023/09/22/GitHub-Actions-could-be-so-much-better) (2023-09-22) to ["GitHub Actions needs OIDC audience constraints"](https://blog.yossarian.net/2026/08/10/github-actions-needs-oidc-audience-constraints) (2026-08-10).
+- **Depth:** ["zizmor would have caught the Ultralytics workflow vulnerability"](https://blog.yossarian.net/2024/12/06/zizmor-ultralytics-injection) reconstructs a real compromise from the workflow, the attacker's branches, and the cache poisoning, with a timeline appendix.
+  ["Bypassing GitHub Actions policies in the dumbest way possible"](https://blog.yossarian.net/2025/06/11/github-actions-policies-dumb-bypass) shows that actions policies don't restrict a local `uses: ./` path.
+  The OIDC audience post compares GitHub's dynamic token request with GitLab's static `aud`, and explains how a stolen token can pivot between services.
+  ["We should all be using dependency cooldowns"](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns) argues from how supply-chain attacks unfold, and names the Dependabot and Renovate settings.
+- **Accuracy:** Posts carry dated updates: the Ultralytics post through 2024-12-07, and the policy bypass post on 2025-06-13, when GitHub documented the bypass.
+  ["Dependency cooldowns, redux"](https://blog.yossarian.net/2025/12/13/cooldowns-redux) answers the objections to the first post, and the Ultralytics post's TL;DR hedges its own title: "zizmor would have caught the vulnerability that caused this…mostly."
+  No claim in the sample was later shown wrong.
+- **Independence:** A personal blog with no advertising or product to sell, and critical of GitHub and of supply-chain security vendors in turn.
+  He worked at Trail of Bits, a security consultancy, for seven years until 2025-06, then joined Astral, which builds Python tooling, as ["A new adventure"](https://blog.yossarian.net/2025/06/17/a-new-adventure) (2025-06-17) announces.
+  Neither employer sells .NET tooling, and the sampled posts don't market either, so no independence limit.
+- **Conflict of interest:** He leads [zizmor](https://github.com/zizmorcore/zizmor), a free workflow auditor, and several posts promote it.
+  Flag the conflict where an opinion recommends zizmor, and pair any claim about how well it works with another source.
+  He did much of the development of PyPI's trusted publishing at Trail of Bits, as [PyPI's announcement](https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/) credits, and wrote [Trail of Bits' post introducing it](https://blog.trailofbits.com/2023/05/23/trusted-publishing-a-new-benchmark-for-packaging-security/) (2023-05-23).
+  He co-authored the crates.io trusted publishing RFC, as [rust-lang/rfcs#3691](https://github.com/rust-lang/rfcs/pull/3691) credits.
+  Never cite him alone on adopting trusted publishing, NuGet's included.
+- **Cite:** The GitHub Actions and supply-chain posts, for how a workflow is attacked and what a setting does.
+  A post about PyPI or another package index applies to NuGet only where the citing opinion checks that NuGet behaves the same.
+
 ## Decision log
 
 <!-- prettier-ignore -->
 | Date | Decision | Detail |
 | --- | --- | --- |
+| 2026-12-20 | Admitted `william-woodruff` | Writing since 2015-02-10, and on GitHub Actions security since 2023-09-22, with dated in-post updates. He leads zizmor and helped build PyPI's trusted publishing, which his notes record as conflicts |
 | 2026-12-17 | Harvest (2026-11-14 to 2026-12-17) | Updated `ci.md` (NuGet staged publishing, and a minimum publish age), `csharp.md` (a case type per failure, and switch expressions over unions), `globalization.md` (invariant interpolated strings), `logging.md` (registering an `ActivitySource`, and spans per phase), `runtime-performance.md` (Cleary on runtime async), `testing.md` (fuzzing), and `ui-frameworks.md` (Avalonia 12.2 for WebAssembly on .NET 11). Added to `research/ai-usage.md` and `research/module-boundaries-and-events.md`. Flagged `nicholas-blumhardt` and `scott-wlaschin`. Cleared `stephen-cleary`'s dormancy check, since he posted on 2026-12-03 |
 | 2026-11-14 | Harvest (2026-10-10 to 2026-11-14) | Updated `aspnet-core-security.md` (refresh token families, and a `token_version` check), `aspnet-core.md` (localized validation messages), `runtime-performance.md` (`FileOptions.Asynchronous`, and a runtime async migration order), and `ui-frameworks.md` (the UIKit scene lifecycle for Xcode 27). Fixed or dropped the unsupported claims that #238 reports, in 13 opinions and 5 templates. Flagged `ardalis`, `nicholas-blumhardt`, `scott-wlaschin`, and `stephen-cleary` |
 | 2026-11-14 | Let a reference support a reference fact alone (no roster change) | A reference fact is a statement about a reference's own subject that a reader can check against it, including what the subject requires of a project that uses it. It needs no roster source. A choice or a judgement still rests on one. The shared admission criteria define the terms. The maintainer's decision, in awesome-humans/website#188 |
