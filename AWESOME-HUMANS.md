@@ -253,7 +253,8 @@ Independent depth on ASP.NET Core security, OpenID Connect, and BFF, shown in wo
 
 Citable on measured performance work and messaging internals, with a conflict on anything Particular Software sells.
 
-- **Scope:** Includes his posts on the Particular blog, and the dotnet-skills skills whose history shows he wrote them: `aot-trimming` (f4d0d39 and 7a51516) and `csharp-nullable-reference-types` (4332ab4).
+- **Scope:** Includes his posts on the Particular blog, and the text his own commits wrote in two dotnet-skills skills: `aot-trimming` (f4d0d39 and 7a51516) and `csharp-nullable-reference-types` (4332ab4).
+  Another author's later edit to either skill is out of scope, so check `git blame` on a rule before you cite it.
   The OpenTelemetry skill is out of scope, because Tomasz Masternak wrote its later rules.
   planetgeek.ch is a group blog, so only his [author page](https://www.planetgeek.ch/author/danielmarbach/) is in scope.
 - **Longevity:** Writing on planetgeek.ch since 2009-01-15, with 274 posts, and on the Particular blog since 2015-06-10.
@@ -274,6 +275,7 @@ Citable on measured performance work and messaging internals, with a conflict on
   Of his 23 planetgeek.ch posts in 2026, 14 don't name NServiceBus, and the rest use it as the production code under measurement.
 - **Conflict of interest:** Particular sells NServiceBus and the Particular Platform, and his Particular blog posts announce its features.
   Never cite him alone on adopting NServiceBus, or on choosing a messaging framework.
+  The second source must be independent of Particular, so `derek-comartin`, whose posts Particular sponsors, doesn't count.
 - **Cite:** The planetgeek.ch posts, and the Particular posts for mechanism, not adoption.
   Cite a skill only for the principle it states, never its package versions, and never a code sample you haven't compiled against the citing file's `targets`.
 - **Re-evaluate:** The record has a gap from 2022-10-25 to 2025-10-14, so re-evaluate from 2027-12-01 if nothing follows his latest post.
