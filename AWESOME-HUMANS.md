@@ -25,7 +25,7 @@ Every awesome-humans ecosystem admits a source by the same rules, in [awesome-hu
 
 Every source here meets all four criteria. The `Since` column shows the length of each record, and any independence concern, conflict of interest, or usage limit is in the source's section under [Source notes](#source-notes).
 
-The table lists 33 sources: 23 people and 10 publications.
+The table lists 34 sources: 24 people and 10 publications.
 
 | id                   | Kind        | Source                                                                                                                                             | Focus                                                                                                           | Since                                       |
 | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -56,6 +56,7 @@ The table lists 33 sources: 23 people and 10 publications.
 | `ms-learn`           | publication | [Microsoft Learn: .NET docs](https://learn.microsoft.com/dotnet/) and [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/) | Official documentation, breaking changes, architecture e-books, cloud design patterns                           | ~2016 (docs.microsoft.com era; MSDN before) |
 | `nicholas-blumhardt` | person      | [Nicholas Blumhardt](https://nblumhardt.com/)                                                                                                      | Structured logging (Serilog), DI/IoC (Autofac), tracing and diagnostics                                         | 2007                                        |
 | `oskar-dudycz`       | person      | [Oskar Dudycz: Event-Driven.io](https://event-driven.io/)                                                                                          | Event sourcing, event-driven architecture, CQRS, vertical slices                                                | 2011                                        |
+| `rockford-lhotka`    | person      | [Rockford Lhotka: blog.lhotka.net](https://blog.lhotka.net/) and his [weblog archive](https://lhotka.net/weblog/index.html)                        | CSLA .NET, Blazor render modes and per-user state, building AI agents in .NET                                   | 2004                                        |
 | `scott-wlaschin`     | person      | [Scott Wlaschin: F# for Fun and Profit](https://fsharpforfunandprofit.com/)                                                                        | F#, functional design, domain modelling                                                                         | 2012                                        |
 | `shay-rojansky`      | person      | [Shay Rojansky](https://www.roji.org/)                                                                                                             | .NET ↔ PostgreSQL mapping (Npgsql), EF Core internals                                                           | 2014                                        |
 | `stephen-cleary`     | person      | [Stephen Cleary](https://blog.stephencleary.com/)                                                                                                  | Async and concurrency, `SynchronizationContext` and `ConfigureAwait`, cancellation                              | 2008                                        |
@@ -451,6 +452,30 @@ Event sourcing and event-driven design in worked, typed examples, from someone w
   The conflict is recorded, not limited, following `milan-jovanovic` and `nicholas-blumhardt`. The marking states the usage rule.
 - **Cite:** The .NET material. He also writes about Node, so check an example's language before you cite it.
 
+### `rockford-lhotka`: Citable, **Corroborate.**
+
+Marked for uneven depth: a 22-year record whose deepest posts are on Blazor and CSLA, while the 2026 agent series argues from his own project in prose.
+
+- **Scope:** The ID also covers his [weblog archive](https://lhotka.net/weblog/index.html), which he moved from dasBlog to Markdown in 2021 and which holds his posts from 2004 to 2018.
+  His books count as writing, but commits and releases to CSLA don't.
+- **Longevity:** Writing since [2004-02-04](https://lhotka.net/weblog/Busyspring.aspx), with posts in every year from 2004 to 2026, and live, with a post on 2026-11-25.
+  The archive thins to 3 posts in 2018, and the current blog, from 2018-03-24, takes over that year.
+  The longest gap since then is 222 days, from 2019-01-11 to 2019-08-21.
+- **Depth:** ["Per-User Blazor 8 State"](https://blog.lhotka.net/2023/11/28/Per-User-Blazor-8-State) tabulates which navigations between render modes keep the DI scope and `HttpContext`, with code and a demo repository, and follows ["Blazor 8 State Management"](https://blog.lhotka.net/2023/10/12/Blazor-8-State-Management), which links the ASP.NET Core issue he filed.
+  ["CSLA 2-tier Data Portal Behavior History"](https://blog.lhotka.net/2025/04/21/CSLA-2-tier-Data-Portal-Behavior-History) reasons through why serializing the object graph even in 2-tier beat the faster by-reference path.
+  The 2026 agent series, including ["Tools and Skills: Better Together"](https://blog.lhotka.net/2026/03/25/Tools-And-Skills-Better-Together), ["How RockBot Remembers"](https://blog.lhotka.net/2026/02/24/Agent-Memory-Systems), and ["Closing the Loop"](https://blog.lhotka.net/2026/09/25/Closing-The-Loop), describes the design of RockBot, his own .NET agent, without code or reproducible measurements, and most of it isn't .NET-specific.
+  Much of the rest is CSLA release posts and the "How I Got Into Computers" career series.
+- **Accuracy:** Sound: no claim found reversed or left standing wrong.
+  ["Blazor EditForm OnSubmit behavior"](https://blog.lhotka.net/2024/12/12/Blazor-EditForm-OnSubmit-behavior) corrects its own premise in a Solution section, crediting Jeff Handley: a `<button>` without a `type` defaults to `submit`.
+  The same post's claim that MAUI Hybrid and WebAssembly hosts behave differently is left unexplained, so don't cite it.
+- **Independence:** A Microsoft MVP and VP of Strategy at Xebia USA, a consultancy, not a vendor, so no independence limit.
+  ["CSLA Sync API Poll Results"](https://blog.lhotka.net/2024/06/04/CSLA-Sync-API-Poll-Results) publishes that 12% of respondents would stop using CSLA without sync APIs, and the .NET team's contrary direction, which is evidence of critical distance.
+- **Conflict of interest:** He created CSLA .NET, which is MIT-licensed, and sells consulting, training, and books on it through Marimer LLC.
+  The agent series promotes RockBot, his own open-source project.
+  Never cite him on adopting CSLA, mobile business objects, or RockBot.
+- **Cite:** The Blazor and .NET architecture posts, for mechanism.
+  Cite the agent series for a design argument beside an unmarked source, never for a measured result.
+
 ### `scott-brady`: Watch list
 
 Blocked on dormancy, in his own words on the site: "While I am no longer actively blogging since moving away from individual contributor roles, this website includes an archive of material for those looking to learn OAuth and web security."
@@ -558,6 +583,7 @@ Independent depth on GitHub Actions security and the package supply chain, with 
 <!-- prettier-ignore -->
 | Date | Decision | Detail |
 | --- | --- | --- |
+| 2026-12-20 | Admitted `rockford-lhotka` (marked **Corroborate.**) | Writing on .NET since 2004-02-04 and live, with depth in his Blazor and CSLA posts, while his 2026 agent series argues in prose from his own RockBot. Found as a candidate in `research/ai-usage.md`, and CSLA recorded as a conflict |
 | 2026-12-20 | Admitted `maarten-balliauw` | Writing on .NET since 2006, on his blog and since 2025 under the Duende byline, with dated in-post corrections. Duende employs him, so his Duende posts carry the same limit as `khalid`'s |
 | 2026-12-20 | Admitted `william-woodruff` | Writing since 2015-02-10, and on GitHub Actions security since 2023-09-22, with dated in-post updates. He leads zizmor and helped build PyPI's trusted publishing, which his notes record as conflicts |
 | 2026-12-17 | Harvest (2026-11-14 to 2026-12-17) | Updated `ci.md` (NuGet staged publishing, and a minimum publish age), `csharp.md` (a case type per failure, and switch expressions over unions), `globalization.md` (invariant interpolated strings), `logging.md` (registering an `ActivitySource`, and spans per phase), `runtime-performance.md` (Cleary on runtime async), `testing.md` (fuzzing), and `ui-frameworks.md` (Avalonia 12.2 for WebAssembly on .NET 11). Added to `research/ai-usage.md` and `research/module-boundaries-and-events.md`. Flagged `nicholas-blumhardt` and `scott-wlaschin`. Cleared `stephen-cleary`'s dormancy check, since he posted on 2026-12-03 |
