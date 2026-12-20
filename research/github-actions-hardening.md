@@ -126,4 +126,5 @@ Four gaps to resolve:
 
 **Source sweep note:** Searches of `meziantou`, `andrew-lock`, `dotnet-blog`, `damien-bowden`, `steve-gordon`, and the watch-list `barry-dorrans` found nothing on credential persistence, secret inheritance, or workflow linters.
 Andrew Lock's Actions posts cover trusted publishing and SBOM attestations, which ci.md already uses.
-The roster has no GitHub Actions security source, so no `vet-source` candidate came out of this sweep. The tools' own documentation and GitHub's announcements supported every claim.
+The roster had no GitHub Actions security source when this sweep ran, so no `vet-source` candidate came out of it. The tools' own documentation and GitHub's announcements supported every claim.
+`vet-source` admitted William Woodruff as `william-woodruff` on 2026-12-20, as a GitHub Actions security source, and [his notes in AWESOME-HUMANS.md](../AWESOME-HUMANS.md#william-woodruff-citable) give what a citation can rest on.
