@@ -40,6 +40,7 @@ Comartin's
 compilable
 Consolas
 contoso
+CSLA
 cutoff
 Dahan
 dasharray
@@ -61,6 +62,7 @@ frontmatter
 Greptile
 Grzybek
 Haack's
+Handley
 headerless
 Henriksen
 hideable
@@ -91,6 +93,7 @@ lycheecache
 lycheeverse
 Maarten
 Marbach
+Marimer
 Masternak
 mckenna
 Mediat
@@ -190,6 +193,7 @@ Wayback
 wlaschin
 Worktrees
 Xamarin
+Xebia
 xunit
 YARP
 zizmor
