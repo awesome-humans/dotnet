@@ -122,6 +122,7 @@ ordinally
 Oskar
 paywalled
 Petabridge
+planetgeek
 Pluralsight
 prerendering
 profiler
