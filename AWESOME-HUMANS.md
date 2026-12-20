@@ -264,13 +264,13 @@ Includes Stephen Toub's annual "Performance Improvements in .NET" posts and the 
 
 ### `duende-blog`: Watch list
 
-Blocked on independence, not longevity, and on five unvetted bylines.
+Blocked on independence, not longevity, and on four unvetted bylines.
 
 - **Scope:** Dominick Baier's personal blog is a separate channel, dormant since 2024-10-01.
   It's named, not linked, because the host no longer completes a TLS handshake, so a link would fail the link check.
 - **Longevity:** Publishing since [2020-10-01](https://duendesoftware.com/blog/20201001-helloduende) at one to four posts a month, so six years would be over the two-year minimum.
 - **Authorship:** Several authors, so independence and quality vary by byline, the same blocker as `telerik-blog` and `syncfusion-blog`, not the `avalonia-blog` limit.
-  Where one of the five has a track record, vet that person. `khalid` and `maarten-balliauw` are vetted, and their posts here are citable under their own IDs, with the limits recorded there.
+  Where one of the four has a track record, vet that person. `khalid` and `maarten-balliauw` are vetted, and their posts here are citable under their own IDs, with the limits recorded there.
 - **Independence:** All four posts read in full for this pass end at the paid product in the post's own category, with no caveat against it.
   The depth makes that a blocker: a four-thousand-word piece with code and diagrams still ends by recommending Duende BFF.
 - **Use:** Discovery and cross-checking, on the usual terms.
