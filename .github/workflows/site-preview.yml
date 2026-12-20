@@ -18,14 +18,14 @@ concurrency:
 
 jobs:
   build:
-    uses: awesome-humans/website/.github/workflows/build.yml@9b559db688c2b6f4aabce962cc3b676f5c0cfeee # main
+    uses: awesome-humans/website/.github/workflows/build.yml@9b5e30782134ba0e8ce0bd4d10d19826f71e2f31 # main
     with:
       ecosystem: dotnet
       ref: ${{ github.event.pull_request.head.sha }}
 
   deploy:
     needs: build
-    uses: awesome-humans/website/.github/workflows/deploy.yml@9b559db688c2b6f4aabce962cc3b676f5c0cfeee # main
+    uses: awesome-humans/website/.github/workflows/deploy.yml@9b5e30782134ba0e8ce0bd4d10d19826f71e2f31 # main
     with:
       preview-alias: pr-dotnet-${{ github.event.pull_request.number }}
     # Pass only the secrets deploy.yml needs, not `secrets: inherit`.
