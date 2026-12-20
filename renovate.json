@@ -33,22 +33,10 @@
       "enabled": false
     },
     {
-      "description": "The workflows pin each tool to a release at least two weeks old when picked. minimumReleaseAge holds Renovate to that, and strict keeps a younger release from being offered at all.",
-      "matchManagers": ["custom.regex"],
+      "description": "The workflows pin each tool that install-action installs to a release at least two weeks old when picked. minimumReleaseAge holds Renovate to that, and strict keeps a younger release from being offered at all. Matched by name alone, not by manager: the github-actions manager reads install-action's tool input itself, as depType uses-with.",
       "matchDepNames": ["just"],
       "minimumReleaseAge": "14 days",
       "internalChecksFilter": "strict"
-    }
-  ],
-  "customManagers": [
-    {
-      "description": "just, which install-action installs from its tool input. Renovate tracks the action, not the tools it installs, so without this the pin never moves.",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": ["\\bjust@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
-      "depNameTemplate": "just",
-      "packageNameTemplate": "casey/just",
-      "datasourceTemplate": "github-releases"
     }
   ],
   "nuget": {
