@@ -1,0 +1,29 @@
+name: Claude Code
+
+# Runs Claude Code when the owner, a member, or a collaborator mentions @claude on an
+# issue or pull request, using the organisation's shared workflow in awesome-humans/.github.
+# Claude reads and comments, reviewing pull requests against REVIEW.md, and doesn't push.
+on:
+  issue_comment: # zizmor: ignore[dangerous-triggers] the shared job's guard admits only members
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  claude:
+    # A called workflow can't widen its caller's permissions, so grant what the shared job declares.
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+      actions: read
+    uses: awesome-humans/.github/.github/workflows/claude.yml@04fc4dbe43087c44c206be752a05d2f0ebdff18b # v1.1.0
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
