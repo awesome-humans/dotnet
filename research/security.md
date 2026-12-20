@@ -36,6 +36,6 @@ sources: [andrew-lock, barry-dorrans, code-with-mukesh, ms-learn]
   <!-- Verified: Microsoft.NET.SdkVulnerabilityCheck.targets in SDK 11.0.100 defaults CheckSdkVulnerabilities to false, and Microsoft.NET.Build.Tasks.dll carries NETSDK1238, NETSDK1239, and NETSDK1240 (2026-11-28) -->
 - **.NET 8 and 9 end of support, 2026-11-10:** [opinions/security.md](../opinions/security.md) records the date. After it, `review-project` should report either target framework as a finding.
 
-## A lead for `vet-source`
+## A lead `vet-source` admitted
 
-On the Duende blog, the passkey and antiforgery deep dives have Maarten Balliauw's byline, not Khalid's, so the wider `khalid` scope doesn't reach them. He has a long personal publishing record that nobody here has examined. This repository's passkeys opinion rests on a single source, so run `vet-source` on him, on the same terms that admitted Khalid's byline instead of the publication.
+On the Duende blog, the passkey and antiforgery deep dives have Maarten Balliauw's byline, not Khalid's, so the wider `khalid` scope doesn't reach them. `vet-source` admitted him as `maarten-balliauw` on 2026-12-20, on his personal blog and his Duende byline, with the same Duende usage limit as `khalid`: cite his Duende posts for platform and protocol mechanism, never alone on whether to adopt a Duende product. [AWESOME-HUMANS.md](../AWESOME-HUMANS.md#maarten-balliauw-citable) records the evidence. Nothing here cites him yet, though this repository's passkeys opinion rests on a single source.
