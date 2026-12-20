@@ -508,7 +508,7 @@ Independent depth on GitHub Actions security and the package supply chain, with 
   The OIDC audience post compares GitHub's dynamic token request with GitLab's static `aud`, and explains how a stolen token can pivot between services.
   ["We should all be using dependency cooldowns"](https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns) argues from how supply-chain attacks unfold, and names the Dependabot and Renovate settings.
 - **Accuracy:** Posts carry dated updates: the Ultralytics post through 2024-12-07, and the policy bypass post on 2025-06-13, when GitHub documented the bypass.
-  ["Dependency cooldowns, redux"](https://blog.yossarian.net/2025/12/13/cooldowns-redux) answers the objections to the first post, and the Ultralytics post's own title says zizmor would have caught it "mostly".
+  ["Dependency cooldowns, redux"](https://blog.yossarian.net/2025/12/13/cooldowns-redux) answers the objections to the first post, and the Ultralytics post's TL;DR hedges its own title: "zizmor would have caught the vulnerability that caused this…mostly."
   No claim in the sample was later shown wrong.
 - **Independence:** A personal blog with no advertising or product to sell, and critical of GitHub and of supply-chain security vendors in turn, so no independence limit.
 - **Conflict of interest:** He leads [zizmor](https://github.com/zizmorcore/zizmor), a free workflow auditor, and several posts promote it.
