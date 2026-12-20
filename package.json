@@ -10,10 +10,10 @@
     "check": "npm run format:check && npm run lint && npm run spell"
   },
   "devDependencies": {
-    "@cspell/dict-en-au": "1.1.31",
-    "cspell": "10.6.0",
-    "markdownlint-cli2": "0.24.2",
-    "prettier": "3.10.1"
+    "@cspell/dict-en-au": "1.1.34",
+    "cspell": "10.7.0",
+    "markdownlint-cli2": "0.25.0",
+    "prettier": "3.10.3"
   },
   "overrides": {
     "katex": "0.19.1",
