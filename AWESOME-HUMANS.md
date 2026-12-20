@@ -275,7 +275,7 @@ Citable on measured performance work and messaging internals, with a conflict on
   Of his 23 planetgeek.ch posts in 2026, 14 don't name NServiceBus, and the rest use it as the production code under measurement.
 - **Conflict of interest:** Particular sells NServiceBus and the Particular Platform, and his Particular blog posts announce its features.
   Never cite him alone on adopting NServiceBus, or on choosing a messaging framework.
-  The second source must be independent of Particular, so `derek-comartin`, whose posts Particular sponsors, doesn't count.
+  The second source must have no stake in a messaging framework, so `derek-comartin`, whose posts Particular sponsors, and `jeremy-miller`, who sells Wolverine, don't count.
 - **Cite:** The planetgeek.ch posts, and the Particular posts for mechanism, not adoption.
   Cite a skill only for the principle it states, never its package versions, and never a code sample you haven't compiled against the citing file's `targets`.
 - **Re-evaluate:** The record has a gap from 2022-10-25 to 2025-10-14, so re-evaluate from 2027-12-01 if nothing follows his latest post.
