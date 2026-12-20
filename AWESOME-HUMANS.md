@@ -353,7 +353,9 @@ Cite his Duende posts for platform and protocol mechanism, and never alone on wh
   His 2023 discriminated unions post carries an "Update (2026)" that points to C# 15's unions.
 - **Independence:** Head of Customer Success at Duende Software since 2025, on its leadership team, and his team's work includes sales engineering.
   Before that he spent about 12 years at JetBrains, latterly as head of developer advocacy.
-  Like `khalid`'s, his Duende posts mix the two kinds: the antiforgery post puts Duende BFF in one section and ends on Data Protection, while the relying party post ends by recommending Duende IdentityServer for complex domain setups.
+  Like `khalid`'s, his Duende posts mix the two kinds.
+  The antiforgery post puts Duende BFF in one section and ends on Data Protection.
+  The relying party post ends by recommending Duende IdentityServer for complex domain setups.
   The personal blog's sampled posts don't sell Duende products, except ["Duende IdentityServer: what it is and when you need it"](https://blog.maartenballiauw.be/posts/2026-06-11-what-is-identityserver-and-when-do-you-need-it/).
 - **Conflict of interest:** Duende sells IdentityServer and the BFF Security Framework, which the identity opinions might recommend.
   He founded MyGet, a hosted NuGet feed, so declare that when citing him on package feeds.
