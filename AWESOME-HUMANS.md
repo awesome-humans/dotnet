@@ -453,8 +453,7 @@ The "What's new" and "Breaking changes" pages for each release.
 
 - **Scope:** Widened on 2026-08-24 from the .NET docs to first-party technical documentation across `learn.microsoft.com`, including the .NET architecture e-books and the Azure Architecture Center pattern catalogue.
   Same publisher and editorial standard, so a clarification, not an admission, following the `avalonia-blog` widening of 2026-08-20.
-- **Longevity:** `Since` counts from about 2016, when the docs moved to docs.microsoft.com.
-  MSDN published them before that.
+  `Since` counts from about 2016, when the docs moved to docs.microsoft.com, and MSDN published them before that.
 - **Cite:** For mechanism and pattern trade-offs, never product marketing or a service page that argues for adoption.
   Quote the page's review date from its `ms.date` metadata field, never `updated_at`. `updated_at` is a docset build timestamp shared by every page in a bulk republish, and it can run years ahead of the text.
   The difference matters because the pages age unevenly.
