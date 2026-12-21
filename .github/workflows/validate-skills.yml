@@ -65,6 +65,9 @@ jobs:
       - name: Verify template package entries are sorted
         run: just validate-template-order
 
+      - name: Test the citation stripping for the citation-free opinion copies
+        run: just test-citations
+
       # The README shows the committed SVGs, so they can drift from the script that draws
       # them. Redraw every diagram, and fail on any difference, including one never committed.
       - name: Verify the diagrams match the script that draws them

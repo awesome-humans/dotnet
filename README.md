@@ -112,6 +112,7 @@ In this repository, each house opinion is a marked block beside the sourced text
 │   └── ui-frameworks.md
 ├── research/                 ← saved research topics (staging: promote or discard)
 ├── scripts/                  ← this repository's own CI checks, as .NET file-based apps
+│   ├── Citations.cs          ← shared helper, pulled in with #:include
 │   ├── CommentHeader.cs      ← shared helper, pulled in with #:include
 │   ├── Frontmatter.cs        ← shared helper, pulled in with #:include
 │   ├── House.cs              ← shared helper, pulled in with #:include
@@ -119,6 +120,7 @@ In this repository, each house opinion is a marked block beside the sourced text
 │   ├── build-site.cs
 │   ├── build-templates.cs
 │   ├── export-diagrams.cs
+│   ├── test-citations.cs
 │   ├── validate-metadata.cs
 │   ├── validate-readme-index.cs
 │   ├── validate-sources.cs
@@ -185,6 +187,7 @@ A scheduled GitHub Action, [`.github/workflows/dotnet-release-watch.yml`](.githu
 | [`export-diagrams.cs`](scripts/export-diagrams.cs)                 | Draws the SVG diagrams in `assets/diagrams/`. It doesn't check anything, but CI reruns it and fails if the committed SVGs differ from its output                                                                                                                                                                                          |
 | [`build-site.cs`](scripts/build-site.cs)                           | Stages the `/dotnet/` pages of awesome-humans.net in `<dir>/dotnet/`, given `-- --out <dir>`, to the [awesome-humans/website staging contract](https://github.com/awesome-humans/website#staging-contract). The `Site preview` workflow then builds the whole site with Zensical in strict mode, which fails on any broken link or anchor |
 | [`build-templates.cs`](scripts/build-templates.cs)                 | Assembles the files under `templates/` into the layout `example.slnx` describes, as the default copy and as each house profile's, and runs restore, build, test, and `dotnet format --verify-no-changes` on each. It also builds through `example.slnf`                                                                                   |
+| [`test-citations.cs`](scripts/test-citations.cs)                   | Tests `Citations.cs`, which `build-site.cs` uses to remove the inline citations from each opinion's citation-free copy                                                                                                                                                                                                                    |
 
 Run them from the repository root through their [`justfile`](justfile) recipes, as CI does. Each recipe has the script's name, and `just` with no arguments lists them:
 
@@ -192,14 +195,15 @@ Run them from the repository root through their [`justfile`](justfile) recipes, 
 just validate-metadata
 ```
 
-`just verify` runs every offline check CI runs, in one command: `just check`, the script-permission and skills checks, the four validators, `check-diagrams`, and `build-site.cs`, which stages into `artifacts/site/`. `check-diagrams` redraws the diagrams in place and fails until you commit any SVG it changes. Three checks are left out: the link check, because lychee is a separate binary and depends on third-party hosts, the Zensical build, because it needs Python and the website repository, and `just build-templates`, because it restores packages from nuget.org. Run `just build-templates` yourself after you change anything under `templates/`. The `Templates` workflow runs it on every pull request, and weekly, because a new advisory against a pinned package fails restore without any change here.
+`just verify` runs every offline check CI runs, in one command: `just check`, the script-permission and skills checks, the four validators, the citation tests, `check-diagrams`, and `build-site.cs`, which stages into `artifacts/site/`. `check-diagrams` redraws the diagrams in place and fails until you commit any SVG it changes. Three checks are left out: the link check, because lychee is a separate binary and depends on third-party hosts, the Zensical build, because it needs Python and the website repository, and `just build-templates`, because it restores packages from nuget.org. Run `just build-templates` yourself after you change anything under `templates/`. The `Templates` workflow runs it on every pull request, and weekly, because a new advisory against a pinned package fails restore without any change here.
 
-Four helper files support the scripts:
+Five helper files support the scripts:
 
 - [`Opinions.cs`](scripts/Opinions.cs) lists the opinion files.
 - [`Frontmatter.cs`](scripts/Frontmatter.cs) parses the YAML frontmatter in `opinions/` and `research/` files.
 - [`CommentHeader.cs`](scripts/CommentHeader.cs) lists the `templates/` files that have a header and parses their first-line comment.
 - [`House.cs`](scripts/House.cs) finds the house blocks in `opinions/` and the house regions in `templates/`, and writes a file's copy for one house profile, or for none.
+- [`Citations.cs`](scripts/Citations.cs) removes the inline citations from an opinion, for the citation-free copy that `build-site.cs` stages beside each cited one.
 
 The helpers have no top-level statements, so they don't run alone. Each compiles into the scripts that `#:include` it.
 

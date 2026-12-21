@@ -94,6 +94,10 @@ validate-readme-index:
 validate-template-order:
     dotnet run scripts/validate-template-order.cs
 
+# Test the citation stripping that build-site.cs uses for the citation-free opinion copies
+test-citations:
+    dotnet run scripts/test-citations.cs
+
 # Build, test, and format-check the templates, as the default copy and each house profile's (needs nuget.org)
 build-templates out="artifacts/templates":
     dotnet run scripts/build-templates.cs -- --out "{{ out }}"
@@ -119,4 +123,4 @@ build-site out="artifacts/site":
     dotnet run scripts/build-site.cs -- --out "{{ out }}"
 
 # Run every offline check CI runs. It redraws the diagrams, and fails until you commit any SVG it changes
-verify: check check-script-permissions validate-skills validate-metadata validate-sources validate-readme-index validate-template-order check-diagrams build-site
+verify: check check-script-permissions validate-skills validate-metadata validate-sources validate-readme-index validate-template-order test-citations check-diagrams build-site

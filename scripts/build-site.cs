@@ -3,6 +3,7 @@
 #:include Opinions.cs
 #:include Frontmatter.cs
 #:include House.cs
+#:include Citations.cs
 #:property PublishAot=false
 #:property Nullable=enable
 #:property TreatWarningsAsErrors=true
@@ -28,6 +29,9 @@
 // llms.txt links copies of the opinions, templates, skills, and roster under raw/, with
 // every house block and region removed, and llms-<profile>.txt links copies with only that
 // profile's. Every link is to the site, so an agent needs only the host it already reached.
+// Each copy of an opinion has a citation-free copy beside it, <name>.citation-free.md.txt,
+// which the llms files list first, for applying the rules, and the cited copies after, for
+// research.
 //
 // A .NET 11 file-based app. Run it from the repository root, through its recipe or
 // directly. awesome-humans/website runs it directly, because it doesn't install just:
@@ -401,7 +405,9 @@ Write(
 // Copies of every file llms.txt links, for agents. A file that holds house opinions gets one
 // with every house block or region removed, and one per profile it holds, with only that
 // profile's. Any other file gets the one copy, under raw/none/. A Markdown file's copy ends
-// in .md.txt, because the site renders every .md file as a page.
+// in .md.txt, because the site renders every .md file as a page. Each copy of an opinion has a
+// citation-free copy beside it, for an agent that applies the rules rather than checks them,
+// whose links to other opinions go to their citation-free copies.
 foreach (string path in served)
 {
     string text = File.ReadAllText(path);
@@ -410,6 +416,10 @@ foreach (string path in served)
         string copy = housed.ContainsKey(path) ? House.ForProfile(path, text, profile) : text;
         copy = path.StartsWith($"{SkillsDirectory}/", StringComparison.Ordinal) ? WithRepositoryNote(path, copy) : copy;
         Write($"{Ecosystem}/{RawPage(path, profile)}", path.EndsWith(".md", StringComparison.Ordinal) ? AbsoluteLinks(path, copy, profile) : copy);
+        if (IsOpinion(path))
+        {
+            Write($"{Ecosystem}/{CitationFreePage(path, profile)}", AbsoluteLinks(path, Citations.Strip(copy), profile, citationFree: true));
+        }
     }
 }
 
@@ -450,8 +460,12 @@ string skillLinks = string.Join("\n", skills.Select(skill =>
 
 foreach (string? profile in profiles.Prepend(null))
 {
-    string opinionLinks = string.Join("\n", Site.ScopeBullet().Matches(readme).Select(bullet =>
-        $"- [{bullet.Groups["title"].Value}]({RawLink(bullet.Groups["path"].Value, profile)}): {bullet.Groups["summary"].Value.Trim()}"));
+    // Each opinion is listed twice: the citation-free copy to apply its rules, and the cited copy
+    // to research a question or check a claim against its sources.
+    string OpinionLinks(Func<string, string> link) => string.Join("\n", Site.ScopeBullet().Matches(readme).Select(bullet =>
+        $"- [{bullet.Groups["title"].Value}]({link(bullet.Groups["path"].Value)}): {bullet.Groups["summary"].Value.Trim()}"));
+    string opinionLinks = OpinionLinks(path => CitationFreeLink(path, profile));
+    string citedLinks = OpinionLinks(path => RawLink(path, profile));
     string templateLinks = string.Join("\n", templates.Select(template =>
         $"- [{Site.Normalise(Path.GetRelativePath(TemplatesDirectory, template))}]({RawLink(template, profile)})"));
     string house = profile is null
@@ -477,7 +491,7 @@ foreach (string? profile in profiles.Prepend(null))
 
         ## {EcosystemName} opinions
 
-        Follow these when writing or reviewing .NET code. In an existing project, keep the versions it targets unless the task asks to change them. In an empty repository, target the versions in each file's `targets:` frontmatter. Never silently downgrade to an older one.
+        Follow these when writing or reviewing .NET code. In an existing project, keep the versions it targets unless the task asks to change them. In an empty repository, target the versions in each file's `targets:` frontmatter. Never silently downgrade to an older one. These are the citation-free copies, which leave out the inline citations, for applying the rules. To research a question, or to check a rule against its sources, read that opinion's cited copy under Cited .NET opinions instead.
 
         {opinionLinks}
 
@@ -495,6 +509,16 @@ foreach (string? profile in profiles.Prepend(null))
 
         """;
 
+    string cited = $"""
+
+        ## Cited {EcosystemName} opinions
+
+        The same opinions, with each claim's citation inline. To research a question, or to check a rule against its sources, read an opinion's copy here. To apply the rules, read its citation-free copy above instead. Read one copy of an opinion, not both.
+
+        {citedLinks}
+
+        """;
+
     // llmstxt.org puts the Optional section last, so an agent short of context can drop the end.
     string optional = $"""
 
@@ -504,7 +528,7 @@ foreach (string? profile in profiles.Prepend(null))
         - [House opinions]({RawLink("HOUSE-OPINIONS.md", profile)}): the house profiles, and the record of every house opinion woven in
 
         """;
-    Write($"{Ecosystem}/{(profile is null ? "llms.txt" : $"llms-{profile}.txt")}", (llms + profileLinks + optional).ReplaceLineEndings("\n"));
+    Write($"{Ecosystem}/{(profile is null ? "llms.txt" : $"llms-{profile}.txt")}", (llms + profileLinks + cited + optional).ReplaceLineEndings("\n"));
 }
 
 // The navigation. This ecosystem's section goes to nav.json, with its paths relative to
@@ -617,6 +641,22 @@ static string RawPage(string path, string? profile)
     return $"raw/{profile ?? NoProfile}/{name}";
 }
 
+// Where an opinion's citation-free copy for a profile lands under dotnet/, or its default copy
+// with null: beside its cited copy, as <name>.citation-free.md.txt.
+static string CitationFreePage(string path, string? profile) =>
+    $"raw/{profile ?? NoProfile}/{path[..^".md".Length]}.citation-free.md.txt";
+
+// Whether a repository path is an opinion, which alone has a citation-free copy.
+static bool IsOpinion(string path) =>
+    path.StartsWith($"{Opinions.DirectoryName}/", StringComparison.Ordinal)
+    && path.EndsWith(".md", StringComparison.Ordinal)
+    && !path[(Opinions.DirectoryName.Length + 1)..].Contains('/');
+
+// The citation-free copy of an opinion an agent reads for a profile, or for the default with
+// null, which is the default's when none of the opinion's house opinions are this profile's.
+string CitationFreeLink(string path, string? profile) =>
+    $"{SiteUrl}{Ecosystem}/{CitationFreePage(path, profile is not null && housed.GetValueOrDefault(path, []).Contains(profile) ? profile : null)}";
+
 // The raw file an agent reads for a profile, or for the default with null. A file with house
 // opinions is this profile's copy, or the default copy when none of its house opinions are
 // this profile's. Any other file llms.txt links is the same for everyone, so it's the default
@@ -643,9 +683,10 @@ string PageUrl(string page)
 // the repository leads nowhere, so each one becomes absolute: the file RawLink gives, or the
 // GitHub tree for a directory with no page on the site. A link to a shared convention on
 // GitHub becomes its copy on the site. A link shown as an example, such as
-// one to opinions/<file>.md, names no file, and stays as written. Fenced code blocks are left
+// one to opinions/<file>.md, names no file, and stays as written. In a citation-free copy, a
+// link to an opinion goes to that opinion's citation-free copy. Fenced code blocks are left
 // alone.
-string AbsoluteLinks(string source, string text, string? profile)
+string AbsoluteLinks(string source, string text, string? profile, bool citationFree = false)
 {
     bool fenced = false;
     IEnumerable<string> lines = text.ReplaceLineEndings("\n").Split('\n').Select(line =>
@@ -682,7 +723,10 @@ string AbsoluteLinks(string source, string text, string? profile)
                 return match.Value;
             }
 
-            return $"]({(Directory.Exists(resolved) && !pages.ContainsKey(resolved) ? Site.GitHub(resolved, isDirectory: true) : RawLink(resolved, profile))}{anchor})";
+            string url = Directory.Exists(resolved) && !pages.ContainsKey(resolved) ? Site.GitHub(resolved, isDirectory: true)
+                : citationFree && IsOpinion(resolved) ? CitationFreeLink(resolved, profile)
+                : RawLink(resolved, profile);
+            return $"]({url}{anchor})";
         });
     });
     return string.Join("\n", lines);
