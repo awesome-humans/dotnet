@@ -54,13 +54,10 @@ Use Blazor for web UI, .NET MAUI for mobile, and Avalonia for cross-platform des
       [Fact]
       public void Counter_ClickingButton_IncrementsCount()
       {
-          // Arrange
           IRenderedComponent<Counter> cut = Render<Counter>();
 
-          // Act
           cut.Find("button").Click();
 
-          // Assert
           cut.Find("[role=status]").MarkupMatches(
               """<p role="status">Current count: 1</p>""");
       }

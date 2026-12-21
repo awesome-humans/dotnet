@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-12-17
+last-reviewed: 2026-12-21
 sources:
   [
     andrew-lock,
@@ -18,7 +18,7 @@ Hold tests to the same review bar and conventions as production code.
 
 /// house | simon-mckenna
 
-**House:** Name tests `UnitOfWork_Scenario_ExpectedBehaviour`, and mark each test's Arrange, Act, and Assert sections with comments. Leave out the marker for a section with no statements of its own. When the only setup is a literal passed to the call, inline it and mark that line `// Act`. When the call and the check are one expression, such as `Assert.Throws`, mark it `// Act & Assert`. A marker over an empty section labels nothing, and a fixed set of markers lets a reviewer or a script check the rule. ([HOUSE-OPINIONS.md](../HOUSE-OPINIONS.md))
+**House:** Name tests `UnitOfWork_Scenario_ExpectedBehaviour`. ([HOUSE-OPINIONS.md](../HOUSE-OPINIONS.md))
 
 ```csharp
 public sealed class BasketTests
@@ -26,35 +26,28 @@ public sealed class BasketTests
     [Fact]
     public void Total_MultipleItemsAdded_SumsAllItemPrices()
     {
-        // Arrange
         var basket = new Basket();
         basket.Add(10.00m);
         basket.Add(2.50m);
 
-        // Act
         decimal total = basket.Total;
 
-        // Assert
         Assert.Equal(12.50m, total);
     }
 
     [Fact]
     public void Total_EmptyBasket_IsZero()
     {
-        // Act
         decimal total = new Basket().Total;
 
-        // Assert
         Assert.Equal(0m, total);
     }
 
     [Fact]
     public void Add_NegativePrice_ThrowsArgumentOutOfRangeException()
     {
-        // Arrange
         var basket = new Basket();
 
-        // Act & Assert
         Assert.Throws<ArgumentOutOfRangeException>(() => basket.Add(-1.00m));
     }
 }
@@ -135,14 +128,11 @@ public sealed class BasketTests
       [Fact]
       public void IsExpired_LifetimeElapsed_ReturnsTrue()
       {
-          // Arrange
           var token = new Token(issuedAt: new DateTimeOffset(2026, 10, 25, 0, 57, 0, TimeSpan.Zero), lifetime: TimeSpan.FromMinutes(5));
           var validator = new TokenValidator(new FakeTimeProvider(new DateTimeOffset(2026, 10, 25, 1, 3, 0, TimeSpan.Zero)));
 
-          // Act
           bool expired = validator.IsExpired(token);
 
-          // Assert
           Assert.True(expired);
       }
   }
@@ -156,17 +146,14 @@ public sealed class BasketTests
       [Fact]
       public void IsExpired_LifetimeElapsedAcrossFallBack_ReturnsTrue()
       {
-          // Arrange
           var time = new FakeTimeProvider(new DateTimeOffset(2026, 10, 25, 0, 57, 0, TimeSpan.Zero));
           time.SetLocalTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Europe/Paris"));
           var lifetime = TimeSpan.FromMinutes(5);
           var token = new Token(issuedAt: time.GetUtcNow(), lifetime);
           var validator = new TokenValidator(time);
 
-          // Act
           time.Advance(TimeSpan.FromMinutes(6));
 
-          // Assert
           Assert.Equal(time.Start.Add(lifetime), token.ExpiresAt);
           Assert.True(validator.IsExpired(token));
       }
@@ -196,14 +183,11 @@ public sealed class BasketTests
   [Fact]
   public void FahrenheitToCelsius_RoundTrip_ReturnsOriginalReading()
   {
-      // Arrange
       double celsius = 37d;
 
-      // Act
       double fahrenheit = Temperature.CelsiusToFahrenheit(celsius);
       double roundTripped = Temperature.FahrenheitToCelsius(fahrenheit);
 
-      // Assert
       Assert.Equal(98.6d, fahrenheit, 1e-9); // fails if both conversions return their input
       Assert.Equal(celsius, roundTripped, 1e-9);
   }
