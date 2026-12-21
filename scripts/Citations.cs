@@ -11,11 +11,13 @@
 // ([Lock: Title](https://…), [Title](https://…)) or ([Title](https://…), reviewed 2018-10-08).
 // Removing each one, with the space before it, and nothing else leaves the prose as it is. A
 // line that held only citations goes, and so does the blank line it leaves doubled. Fenced code
-// blocks and code spans are left alone.
+// blocks and code spans are left alone, and so is a group that only names diagnostics, such as
+// ([IDE0032](https://…)), because the ID is part of the rule, not its source.
 
 using System.Text;
+using System.Text.RegularExpressions;
 
-internal static class Citations
+internal static partial class Citations
 {
     /// <summary>The text with every citation removed.</summary>
     internal static string Strip(string text)
@@ -101,7 +103,7 @@ internal static class Citations
                 output.Append(line, at, end - at);
                 at = end;
             }
-            else if (string.CompareOrdinal(line, at, "([", 0, 2) == 0 && GroupEnd(line, at) is int close)
+            else if (string.CompareOrdinal(line, at, "([", 0, 2) == 0 && GroupEnd(line, at) is int close && !Diagnostics().IsMatch(line[at..(close + 1)]))
             {
                 if (output.Length > 0 && output[^1] == ' ')
                 {
@@ -130,6 +132,10 @@ internal static class Citations
 
         return output.ToString();
     }
+
+    // A parenthesised group of links whose text is each a diagnostic ID, such as CA1307 or IDE0032.
+    [GeneratedRegex(@"\A\((?:\[`?[A-Z]+[0-9]{3,}`?\]\([^)\s]+\)(?:, |\)\z))+\z")]
+    private static partial Regex Diagnostics();
 
     // The end of the code span that opens at start: past the closing run of as many backticks,
     // or the end of the line when it has none, which leaves the rest as written.
