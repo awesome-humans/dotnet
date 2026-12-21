@@ -108,13 +108,10 @@ open Xunit
 
 [<Fact>]
 let ``Create_StringWithoutAtSign_ReturnsNone`` () =
-    // Arrange
     let input = "not-an-email"
 
-    // Act
     let result = EmailAddress.create input
 
-    // Assert
     Assert.Equal(None, result)
 ```
 
