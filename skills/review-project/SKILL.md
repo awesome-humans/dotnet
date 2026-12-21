@@ -16,6 +16,8 @@ By default, it checks sourced community practice only. If the user names a house
 
 "This repository" in this skill means [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet). Each path in it, such as `opinions/` or `AWESOME-HUMANS.md`, is relative to the repository's root. Without a checkout, read an opinion, a template, a skill, the roster, or the house opinions record from its copy at `https://awesome-humans.net/dotnet/raw/none/<path>`, with `.txt` added to a Markdown file's name and the leading dot dropped from a file or directory name. [llms.txt](https://awesome-humans.net/dotnet/llms.txt) links the opinions, templates, and skills. Any other file is at `https://raw.githubusercontent.com/awesome-humans/dotnet/main/<path>`.
 
+**Read an opinion from its citation-free copy where one exists.** The site and an installed copy of this skill hold `opinions/<name>.citation-free.md` beside each `opinions/<name>.md`: the same text without the inline citations, which you don't need to apply the rules. On the site it's at `https://awesome-humans.net/dotnet/raw/none/opinions/<name>.citation-free.md.txt`, and `llms.txt` links it. A house profile's `llms-<profile>.txt` links that profile's citation-free copies. A checkout has none, so read `opinions/<name>.md` there. When the user asks why a rule exists, read the opinion's cited copy, and give the source it cites.
+
 ## Steps
 
 1. **Resolve the target,** from a local path or a repository URL:
@@ -36,7 +38,7 @@ By default, it checks sourced community practice only. If the user names a house
 4. **Compare versions:** TFMs, `LangVersion`, and the SDK version against the opinions' `targets:`.
    - An older LTS target is a finding under the freshness policy, even if the project has reasons.
    - A `global.json` a band or two behind the newest isn't a finding, because `latestFeature` rolls forward from the minimum. Report only a patch-level pin, a narrower `rollForward`, or a minimum below `targets:` ([project-structure.md](../../opinions/project-structure.md)).
-5. **Compare code-level opinions** for the areas the target uses, such as ASP.NET Core, testing, or F#. Sample representative files, and say what you sampled.
+5. **Compare code-level opinions** for the areas the target uses, such as ASP.NET Core, testing, or F#. Read each of those opinions in full, from its citation-free copy where one exists, and skip the opinions for areas the target doesn't use. Sample representative files, and say what you sampled.
 6. **Write the report:**
    - Group findings by severity:
      - **Violation:** Contradicts an opinion. Cite the opinion file.
