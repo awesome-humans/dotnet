@@ -37,7 +37,7 @@ Report at most five Nits per review, the ones a reader would notice first. Writi
 - `last-reviewed` changes only where the content was checked against its sources in the same pull request.
 - A transition note says what ends it and closes with `**Review by YYYY-MM-DD.**`, and the date is in the future.
 - An opinion gives one recommendation. A second option gets at most one line on the cost that rules it out.
-- A pull request that changes a skill or lifecycle also updates its diagram in `scripts/export-diagrams.cs`.
+- A pull request that changes something a diagram shows, such as what starts a skill, its gates, or where its output lands, also updates the diagram in `scripts/export-diagrams.cs`. A change to a skill's internal steps doesn't need one.
 
 ## Evidence
 
