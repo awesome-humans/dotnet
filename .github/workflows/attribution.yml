@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   attribution:
-    uses: awesome-humans/.github/.github/workflows/attribution.yml@28dd6fc2c6944cb5b04701e9e766bacede8bfc6f # v1.2.0
+    uses: awesome-humans/.github/.github/workflows/attribution.yml@c8d333ee92a65baea6880600d8564306ac4e67bd # v1.2.1
