@@ -176,6 +176,8 @@ public sealed class BasketTests
           var delay = TimeSpan.FromMinutes(5);
 
           Task send = reminder.SendAfterAsync(delay, TestContext.Current.CancellationToken);
+          Assert.False(reminder.Sent); // fails if the code ignores the delay
+
           time.Advance(delay);
           await send.WaitAsync(TestContext.Current.CancellationToken); // times out if the delay is longer than 5 minutes
 
@@ -184,7 +186,7 @@ public sealed class BasketTests
   }
   ```
 
-  <!-- Verified: with the templates' analyzers on, the sample passes, and fails at 10 seconds when SendAfterAsync waits twice the delay, with or without its token. Without Timeout, that run was still going when it was killed at 20 seconds. Tests with an unbounded advance loop, sync or async, or an await that ignores the token fail at their Timeout, the tests beside them still report, and the run exits with code 2. On xunit.v3 4.0.4 / SDK 11.0.100 (2026-12-22) -->
+  <!-- Verified: with the templates' analyzers on, the sample passes, and fails at 10 seconds when SendAfterAsync waits twice the delay, with or without its token. Without Timeout, that run was still going when it was killed at 20 seconds. It fails on Assert.False when SendAfterAsync ignores the delay. Tests with an unbounded advance loop, sync or async, or an await that ignores the token fail at their Timeout, the tests beside them still report, and the run exits with code 2. On xunit.v3 4.0.4 / SDK 11.0.100 (2026-12-22) -->
 
 ## Output and scale
 
