@@ -46,7 +46,7 @@ By default, it checks sourced community practice only. If the user names a house
      - **Drift:** Older versions.
      - **Gap:** Missing scaffolding.
      - **Observation:** A local choice that no opinion covers.
-   - **List the recorded decisions apart,** under Recorded decisions, if the user didn't say in step 1 whether to accept them. Give each house profile or decision the target's files name or record, and the file, and ask the user to accept it or not. For a decision, name the opinion it departs from, and report the findings it causes as violations until the user accepts it. For a house profile, say that the review skipped its house blocks, and that accepting it means checking them.
+   - **List the recorded decisions apart,** under Recorded decisions, if the user didn't say in step 1 whether to accept them. Give each house profile or decision the target's files name or record, and the file, and ask the user to accept it or not. For a decision, name the opinion it departs from, and report the findings it causes at their usual severity, not as acknowledged departures, until the user accepts it. For a house profile, say that the review skipped its house blocks, and that accepting it means checking them. If [HOUSE-OPINIONS.md](../../HOUSE-OPINIONS.md) doesn't list the profile, say so instead, and ask for the right name.
    - For each finding, give the path in the target, what the opinion says, and a one-line fix, ideally "copy `templates/<file>` and trim".
    - If the violated opinion is a house block of the chosen profile, say so, and grade the finding one level lower. The target can reasonably follow the sourced text instead.
    - End with a short verdict that reads on its own.
