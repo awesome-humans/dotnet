@@ -3,8 +3,8 @@ name: Markdown
 on:
   pull_request:
   # A pull request can only restore caches saved on its own ref or on main, so
-  # without a run on main after each merge, every pull request restores the cache
-  # from the last weekly run and discards it as older than --max-cache-age.
+  # without a run on main after each merge, every pull request would request the
+  # links merged since the last weekly run again.
   push:
     branches: [main]
   workflow_dispatch:
@@ -80,8 +80,11 @@ jobs:
           key: lychee-${{ github.run_id }}
           restore-keys: lychee-
 
+      # The weekly run requests every link last checked over a day ago. Other runs
+      # reuse its results for 8 days: a week, and a day spare in case it starts late.
+      # A shorter limit expires most links at once, and pull requests wait for them.
       - name: Check links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
-          args: --config lychee.toml --no-progress --cache --max-cache-age 1d .
+          args: --config lychee.toml --no-progress --cache --max-cache-age ${{ github.event_name == 'schedule' && '1d' || '8d' }} .
           fail: true
