@@ -1,5 +1,5 @@
 #!/usr/bin/env dotnet
-#:package YamlDotNet@18.1.1
+#:package YamlDotNet@18.1.2
 #:include Opinions.cs
 #:include Frontmatter.cs
 #:include CommentHeader.cs
