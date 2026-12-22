@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-12-21
+last-reviewed: 2026-12-22
 sources:
   [
     andrew-lock,
@@ -159,6 +159,37 @@ public sealed class BasketTests
       }
   }
   ```
+
+- **Set `Timeout` on a test that waits for work driven by fake time, and pass `TestContext.Current.CancellationToken` to its waits.** Fake time moves only when the test moves it, so if a regression makes the code wait longer than the test advances, the wait never ends. With `[Fact(Timeout = 10_000)]`, that test fails after 10 seconds of real time. Microsoft Learn's MSTest page gives the reason for a limit: timeout attributes "prevent tests from running indefinitely". Choose a value that a slow CI machine doesn't reach. ([Microsoft Learn: Test execution and control in MSTest](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-writing-tests-controlling-execution#timeout-attributes))
+  - Await the work through `WaitAsync` with the test's token, which ends the wait even when the code under test drops its own token. xUnit doesn't stop a timed-out test. It signals the token, and a test that ignores the token can keep running in the background. [xUnit1069](https://xunit.net/xunit.analyzers/rules/xUnit1069) reports a test that has a `Timeout` and doesn't use the token, and [xUnit1051](https://xunit.net/xunit.analyzers/rules/xUnit1051) reports a call that accepts a token and isn't passed one. ([Microsoft Learn: Task.WaitAsync](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task.waitasync), [xUnit.net: What's New in v3?](https://xunit.net/docs/getting-started/v3/whats-new))
+  - Don't limit the wait with `TimeProvider.System` instead. Learn says not to mix it with `FakeTimeProvider` in the same test, because that "can lead to unpredictable behavior". ([Microsoft Learn: Testing with FakeTimeProvider](https://learn.microsoft.com/dotnet/core/extensions/timeprovider-testing))
+- **Advance fake time by a fixed amount or a fixed number of steps, not in a loop that runs until the task completes.** `while (!task.IsCompleted)` never ends if the task never completes, and it doesn't check when the task completed. Learn's advice is to advance time explicitly, "to make the test behavior clear and predictable". Seemann's rule of thumb is that a test that isn't parametrised "probably shouldn't contain loops or branching". ([Microsoft Learn: Testing with FakeTimeProvider](https://learn.microsoft.com/dotnet/core/extensions/timeprovider-testing), [Seemann: Critiquing tests](https://blog.ploeh.dk/2026/02/16/critiquing-tests/))
+
+  The sample relies on `SendAfterAsync` starting its delay before it returns to the test: if the delay starts after the test advances the clock, correct code times out.
+
+  ```csharp
+  public sealed class ReminderTests
+  {
+      [Fact(Timeout = 10_000)]
+      public async Task SendAfterAsync_DelayElapsed_SendsReminder()
+      {
+          var time = new FakeTimeProvider(new DateTimeOffset(2026, 10, 25, 0, 57, 0, TimeSpan.Zero));
+          var reminder = new Reminder(time);
+          var delay = TimeSpan.FromMinutes(5);
+
+          Task send = reminder.SendAfterAsync(delay, TestContext.Current.CancellationToken);
+          time.Advance(delay - TimeSpan.FromMilliseconds(1));
+          Assert.False(reminder.Sent); // fails if the delay is ignored or shorter than 5 minutes
+
+          time.Advance(TimeSpan.FromMilliseconds(1));
+          await send.WaitAsync(TestContext.Current.CancellationToken); // times out if the delay is longer than 5 minutes
+
+          Assert.True(reminder.Sent); // fails if the delay ends and nothing is sent
+      }
+  }
+  ```
+
+  <!-- Verified: with the templates' analyzers on, the sample passes. It fails on Assert.False when SendAfterAsync ignores the delay, or waits one minute or 1 ms under five, on Assert.True when nothing is sent, and at 10 seconds when SendAfterAsync waits 1 ms over five minutes or twice the delay, the latter with or without its token. It also times out when SendAfterAsync awaits real work before a correct delay. An earlier form of the sample, without Timeout, was still going at 20 seconds against twice the delay. Tests with an unbounded advance loop, sync or async, or an await that ignores the token fail at their Timeout, the tests beside them still report, and the run exits with code 2. On xunit.v3 4.0.4 / SDK 11.0.100 (2026-12-22) -->
 
 ## Output and scale
 
