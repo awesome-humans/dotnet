@@ -136,7 +136,7 @@ The BCL doesn't expose the host total, so call the platform:
 | macOS   | `sysctlbyname("hw.logicalcpu")`        |
 | Linux   | Parse `/sys/devices/system/cpu/online` |
 
-The value can't change while the process runs, so cache it in a singleton. Declare the import with `[LibraryImport]`, so the marshalling is source-generated and survives trimming. ([Lock: Finding the total number of processors on a machine with .NET](https://andrewlock.net/finding-the-total-number-of-processors-on-a-machine-with-dotnet/))
+The value can't change while the process runs, so cache it in a singleton. Declare the import with `[LibraryImport]`, as [Native interop](#native-interop) describes. ([Lock: Finding the total number of processors on a machine with .NET](https://andrewlock.net/finding-the-total-number-of-processors-on-a-machine-with-dotnet/))
 
 ## Native AOT
 
