@@ -24,12 +24,14 @@ benchmarked
 bindable
 Blazor
 Blazor's
+blittable
 blumhardt
 Bogard
 Bowden
 bunit
 bylined
 Cascadia
+checksums
 chiseled
 citability
 CLDR
@@ -40,6 +42,7 @@ Comartin's
 compilable
 Consolas
 contoso
+Convs
 CSLA
 cutoff
 Dahan
@@ -82,6 +85,7 @@ katex
 Kiota
 labelledby
 Lhotka
+libc's
 lifecycles
 linted
 linters
@@ -127,6 +131,7 @@ Pluralsight
 prerendering
 profiler
 Publickey
+qsort
 quot
 RDBMS
 recompiles

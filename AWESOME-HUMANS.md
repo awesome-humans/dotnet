@@ -617,6 +617,7 @@ Independent depth on GitHub Actions security and the package supply chain, with 
 <!-- prettier-ignore -->
 | Date | Decision | Detail |
 | --- | --- | --- |
+| 2026-12-23 | Harvest (2026-12-17 to 2026-12-23), plus an archive search for the gaps in [#280](https://github.com/awesome-humans/dotnet/issues/280) and [#325](https://github.com/awesome-humans/dotnet/issues/325) | From the window, updated `fsharp.md` (units of measure) and `research/ai-usage.md`. From the archives, sourced or corrected claims in `csharp.md`, `data-access.md`, `datetime.md`, `fsharp.md`, `logging.md`, and `testing.md`, added native interop to `runtime-performance.md`, and added evidence to `research/ai-usage.md`, `research/github-actions-hardening.md`, and `research/security.md` |
 | 2026-12-20 | Admitted `daniel-marbach` | Writing since 2009, with measured performance posts, and back on planetgeek.ch since 2026-05-15 after a gap from 2022-10-25. Particular Software recorded as a conflict, and his two dotnet-skills skills brought into scope |
 | 2026-12-20 | Admitted `rockford-lhotka` (marked **Corroborate.**) | Writing on .NET since 2004-02-04 and live, with depth in his Blazor and CSLA posts, while his 2026 agent series argues in prose from his own RockBot. Found as a candidate in `research/ai-usage.md`, and CSLA recorded as a conflict |
 | 2026-12-20 | Admitted `maarten-balliauw` | Writing on .NET since 2006, on his blog and since 2025 under the Duende byline, with dated in-post corrections. Duende employs him, so his Duende posts carry the same limit as `khalid`'s |
