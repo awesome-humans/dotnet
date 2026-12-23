@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-12-18
+last-reviewed: 2026-12-23
 sources:
   [
     andrew-lock,
@@ -188,7 +188,7 @@ List<int> ids = [1, 2, 3];
 int[] merged = [.. first, .. second];
 ```
 
-The target type must be explicit: `List<int> ids = [...]`, not `var ids = [...]`.
+The target type must be explicit: `List<int> ids = [...]`, not `var ids = [...]`. The second form fails with [CS9176](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors#invalid-collection-initializer), "There is no target type for the collection expression". ([Lock: Introducing collection expressions in C# 12](https://andrewlock.net/behind-the-scenes-of-collection-expressions-part-1-introducing-collection-expressions-in-csharp12/))
 
 To pass a capacity or a comparer, put a `with(...)` element first, as in `HashSet<string> names = [with(StringComparer.OrdinalIgnoreCase), "Alice", "ALICE"];`. It calls the collection's constructor or factory method with those arguments, so a comparer is no longer a reason to go back to `new`.
 

@@ -1,7 +1,7 @@
 ---
 targets: [net10.0]
 last-reviewed: 2026-10-17
-sources: [dotnet-blog, meziantou]
+sources: [dotnet-blog, meziantou, ms-learn, william-woodruff]
 ---
 
 # GitHub Actions hardening: credentials, secrets, and workflow linting
@@ -45,6 +45,13 @@ Its remediation is the rule above, and it adds one more: "If the persisted crede
 It saves any persisted credential before it starts and restores it afterwards, so it works with `persist-credentials: false`.
 ([peter-evans/create-pull-request: git-config-helper.ts](https://github.com/peter-evans/create-pull-request/blob/main/src/git-config-helper.ts))
 Check a pushing action's own documentation or source before you assume it needs the checkout's credential.
+
+**Two roster sources come close, and neither states the rule.**
+Woodruff lists "“ArtiPACKED” style credential persistence and disclosure" among the "common security issues in Github Actions workflows" that zizmor finds.
+He names the problem but not `persist-credentials: false`, and he leads zizmor, a conflict his notes record.
+([Woodruff: Introducing zizmor: now you can have beautiful clean workflows](https://blog.yossarian.net/2024/10/27/Now-you-can-have-beautiful-clean-workflows), 2024-10-27, `william-woodruff`)
+A Microsoft Learn tutorial sets `persist-credentials: false` in its sample workflow, with no explanation.
+([Microsoft Learn: Create and share Unity Gateway Skills](https://learn.microsoft.com/azure/databricks/agents/uc-skills/create-share-uc-skills), reviewed 2026-12-15, `ms-learn`)
 
 ## Secrets in reusable workflows
 
@@ -128,3 +135,4 @@ Four gaps to resolve:
 Andrew Lock's Actions posts cover trusted publishing and SBOM attestations, which ci.md already uses.
 The roster had no GitHub Actions security source when this sweep ran, so no `vet-source` candidate came out of it. The tools' own documentation and GitHub's announcements supported every claim.
 `vet-source` admitted William Woodruff as `william-woodruff` on 2026-12-20, as a GitHub Actions security source, and [his notes in AWESOME-HUMANS.md](../AWESOME-HUMANS.md#william-woodruff-citable) give what a citation can rest on.
+The 2026-12-23 harvest searched his GitHub Actions posts. Only the zizmor introduction mentions credential persistence, as [Credential persistence after checkout](#credential-persistence-after-checkout) records.

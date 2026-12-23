@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-11-14
+last-reviewed: 2026-12-23
 sources:
   [andrew-lock, dotnet-blog, jon-skeet, meziantou, ms-learn, shay-rojansky]
 ---
@@ -76,7 +76,15 @@ Provider behaviour:
 - `LocalDateTime` and `DateTimeZone` for what a person enters.
 - `ZonedDateTime` for the derived conversion.
 
-The cost is an adapter at every boundary the BCL types cross natively: `NodaTime.Serialization.SystemTextJson`, a provider plugin such as `Npgsql.NodaTime`, and model binding. An ordinary service gets everything it needs from `DateTimeOffset`, `DateOnly`, `TimeOnly`, and `TimeProvider`. Conflict of interest: the cited source created NodaTime. ([Skeet: More fun with DateTime](https://codeblog.jonskeet.uk/2012/05/02/more-fun-with-datetime/))
+The cost is an adapter at most boundaries the BCL types cross natively:
+
+- **JSON:** `NodaTime.Serialization.SystemTextJson`. Without it, `System.Text.Json` writes a `LocalDate` as an object with its calendar and era, not as `"2026-12-23"`. ([NodaTime: Serialization](https://nodatime.org/3.3.x/userguide/serialization))
+- **The database:** a provider plugin, such as `Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime`. ([Npgsql: Date/Time Mapping with NodaTime](https://www.npgsql.org/efcore/mapping/nodatime.html))
+- **Minimal API parameters:** a wrapper type with a static `TryParse` or `BindAsync` method, because the NodaTime types have neither. MVC needs no adapter: it binds a `LocalDate` through the type's own `TypeConverter`. ([Microsoft Learn: Parameter binding in minimal APIs](https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding#custom-binding), [nodatime/nodatime: LocalDate.cs](https://github.com/nodatime/nodatime/blob/cee37f17fcb462d0d17c3374844e253c96e4a7cd/src/NodaTime/LocalDate.cs#L38))
+
+<!-- Verified 2026-12-23 on SDK 11.0.100 with NodaTime 3.3.7: a [FromQuery] LocalDate binds in an MVC controller, the same parameter on MapGet gives a 500, and JsonSerializer writes LocalDate as an object -->
+
+An ordinary service gets everything it needs from `DateTimeOffset`, `DateOnly`, `TimeOnly`, and `TimeProvider`. Conflict of interest: the cited source created NodaTime. ([Skeet: More fun with DateTime](https://codeblog.jonskeet.uk/2012/05/02/more-fun-with-datetime/))
 
 ## Services: inject `TimeProvider`, stop writing your own clock
 

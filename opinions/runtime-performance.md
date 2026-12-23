@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-12-17
+last-reviewed: 2026-12-23
 sources:
   [
     andrew-lock,
@@ -170,6 +170,47 @@ For `PublishAot`, pass the file to ILC directly. The `Microsoft.DotNet.ILCompile
   <IlcArg Include="--substitution:$(MSBuildThisFileDirectory)ILLink.Substitutions.xml" />
 </ItemGroup>
 ```
+
+### Native interop
+
+**Declare native calls with `[LibraryImport]`, not `[DllImport]`, and pass callbacks as function pointers to `[UnmanagedCallersOnly]` methods, not as delegates.** `[DllImport]` marshals through an IL stub generated at run time, so "it isn't available for ahead-of-time (AOT) compiler or IL trimming scenarios". `[LibraryImport]` generates that code at compile time, and [SYSLIB1054](https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib1050-1069) reports an import to convert. The garbage collector doesn't track a pointer made from a delegate, so native code can call a delegate that's already collected. A static method has no such lifetime. ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation), [Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices))
+
+```csharp
+internal static unsafe partial class NativeMethods
+{
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool EnumWindows(
+        delegate* unmanaged[Stdcall]<nint, nint, int> callback, nint lParam);
+
+    // Win32 BOOL is 4 bytes, so the callback returns int, not bool.
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
+    private static int OnWindow(nint window, nint lParam)
+    {
+        *(int*)lParam += 1;
+        return 1;
+    }
+
+    internal static int CountWindows()
+    {
+        int count = 0;
+        if (!EnumWindows(&OnWindow, (nint)(&count)))
+        {
+            throw new Win32Exception(Marshal.GetLastPInvokeError());
+        }
+
+        return count;
+    }
+}
+```
+
+- **Use only blittable types in an `[UnmanagedCallersOnly]` signature and in the structs you pass.** From .NET 11, a Native AOT app terminates when native code calls such a method with a `bool` return type or a `char` parameter while runtime marshalling is on. ([Microsoft Learn: Native code interop with Native AOT](https://learn.microsoft.com/dotnet/core/deploying/native-aot/interop#native-exports))
+- **If you add `[assembly: DisableRuntimeMarshalling]`, check every `bool` first.** It makes every C# `unmanaged` type blittable, unless a field uses `LayoutKind.Auto`. A `bool` is then "passed as a 1-byte value and not normalized", which doesn't match the 4-byte Win32 `BOOL`. ([Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices#blittable-types-when-runtime-marshalling-is-disabled))
+- **Set `AllowUnsafeBlocks` for interop, and keep `unsafe` inside the interop class.** `[LibraryImport]` requires the property, and function pointers need an `unsafe` context. For code outside interop, see [Opinions](#opinions). ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation#differences-from-dllimport))
+
+<!-- Verified 2026-12-23 on SDK 11.0.100: the sample publishes with PublishAot and no warnings on linux-x64, where the same callback pattern runs against libc's qsort. EnumWindows itself hasn't been run on Windows -->
+
+### Globalization
 
 **Decide on invariant globalization separately from AOT.** `dotnet new webapiaot` sets `<InvariantGlobalization>true</InvariantGlobalization>` next to `<PublishAot>true</PublishAot>`, so the property arrives with an unrelated decision. It changes what every `ToString` and `Compare` call does, so keep it only if you chose it. For details, see [globalization.md](globalization.md).
 

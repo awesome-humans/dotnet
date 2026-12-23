@@ -1,6 +1,6 @@
 ---
 targets: [net11.0, csharp-15]
-last-reviewed: 2026-12-22
+last-reviewed: 2026-12-23
 sources:
   [
     andrew-lock,
@@ -58,6 +58,7 @@ public sealed class BasketTests
 ## Framework and platform
 
 - **Use xUnit v3 on Microsoft.Testing.Platform (MTP) for new test projects, and opt in to the MTP runner in `global.json`.** xunit.v3 includes a native MTP runner, so each test project builds to an executable that `dotnet run` runs directly, without VSTest's slower process model.
+  - xUnit is the default because Microsoft adopted it for CoreFX and ASP.NET Core, and Meziantou calls it "the test framework I use on most of my projects". He wrote that in 2020, about xUnit v2. The choice matters less than MTP does: his 2026 benchmark of xUnit v3, NUnit, MSTest, and TUnit found that "The runner matters more than the framework". So don't migrate a suite that already uses another framework. Lock agrees: "In general, I wouldn't recommend changing your test framework". ([Meziantou: Quick introduction to xUnit.net](https://www.meziantou.net/quick-introduction-to-xunitdotnet.htm), [Meziantou: Benchmarking .NET test frameworks: xUnit v3, NUnit, MSTest, and TUnit](https://www.meziantou.net/benchmarking-dotnet-test-frameworks-xunit-v3-nunit-mstest-and-tunit.htm), [Lock: Converting an xUnit test project to TUnit](https://andrewlock.net/converting-an-xunit-project-to-tunit/))
   - `dotnet test` uses MTP only with the runner opt-in below. Without it, the SDK uses VSTest, and xunit.v3 4.0.0 and later (MTP v2) fails on the .NET 10 SDK and later with `Testing with VSTest target is no longer supported`.
   - On xunit.v3 3.x, the same mistake runs **zero** tests and exits with code 0.
   - On the .NET 11 SDK, the `DOTNET_TEST_RUNNER` environment variable "accepts VSTest or Microsoft.Testing.Platform, without regard to case, and overrides the global.json value". Keep the opt-in in `global.json`, where every machine reads it, and check for the variable when `dotnet test` picks VSTest despite the opt-in. ([Microsoft Learn: dotnet test](https://learn.microsoft.com/dotnet/core/tools/dotnet-test))
