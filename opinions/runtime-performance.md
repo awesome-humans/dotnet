@@ -173,9 +173,13 @@ For `PublishAot`, pass the file to ILC directly. The `Microsoft.DotNet.ILCompile
 
 ### Native interop
 
-**Declare native calls with `[LibraryImport]`, not `[DllImport]`, and pass callbacks as function pointers to `[UnmanagedCallersOnly]` methods, not as delegates.** `[DllImport]` marshals through an IL stub generated at run time, so "it isn't available for ahead-of-time (AOT) compiler or IL trimming scenarios". `[LibraryImport]` generates that code at compile time, and [SYSLIB1054](https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib1050-1069) reports an import to convert. The garbage collector doesn't track a pointer made from a delegate, so native code can call a delegate that's already collected. A static method has no such lifetime. ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation), [Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices))
+**Declare native calls with `[LibraryImport]`, not `[DllImport]`, and pass callbacks as function pointers to `[UnmanagedCallersOnly]` methods, not as delegates.** `[LibraryImport]` generates the marshalling code at compile time, as C# you can read and step through in a debugger. `[DllImport]` leaves it to an IL stub that the runtime generates. `[DllImport]` still works in a Native AOT app, where the AOT compiler generates that code at build time, so readable code is the reason to prefer `[LibraryImport]`, not compatibility. [SYSLIB1054](https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib1050-1069) reports an import to convert. A delegate works as a callback too, at the cost of keeping it alive for as long as native code can call it. The garbage collector doesn't track a function pointer made from a delegate. A static method has no such lifetime to manage. ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation), [Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices))
 
 ```csharp
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
 internal static unsafe partial class NativeMethods
 {
     [LibraryImport("user32.dll", SetLastError = true)]
@@ -208,7 +212,7 @@ internal static unsafe partial class NativeMethods
 - **If you add `[assembly: DisableRuntimeMarshalling]`, check every `bool` first.** It makes every C# `unmanaged` type blittable, unless a field uses `LayoutKind.Auto`. A `bool` is then "passed as a 1-byte value and not normalized", which doesn't match the 4-byte Win32 `BOOL`. ([Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices#blittable-types-when-runtime-marshalling-is-disabled))
 - **Set `AllowUnsafeBlocks` for interop, and keep `unsafe` inside the interop class.** `[LibraryImport]` requires the property, and function pointers need an `unsafe` context. For code outside interop, see [Opinions](#opinions). ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation#differences-from-dllimport))
 
-<!-- Verified 2026-12-23 on SDK 11.0.100: the sample publishes with PublishAot and no warnings on linux-x64, where the same callback pattern runs against libc's qsort. EnumWindows itself hasn't been run on Windows -->
+<!-- Verified 2026-12-23 on SDK 11.0.100: the sample publishes with PublishAot and no warnings on linux-x64, where the same callback pattern runs against libc's qsort. EnumWindows itself hasn't been run on Windows. A second PublishAot app calls the C library through [DllImport], with a string parameter and with a delegate callback. Both calls work with RuntimeFeature.IsDynamicCodeSupported false, although the cited Learn page on source generation says DllImport isn't an option for full Native AOT -->
 
 ### Globalization
 

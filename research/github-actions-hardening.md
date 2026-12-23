@@ -10,8 +10,9 @@ Set `persist-credentials: false` on every `actions/checkout` step unless a later
 Pass a reusable workflow only the secrets it uses, not `secrets: inherit`.
 Lint the workflows in CI, so a regression fails the pull request instead of waiting for a review to spot it.
 
-All three are sound practice, but no roster source supports them yet.
-No citable source covers credential persistence or secret inheritance, and the one that covers workflow checks recommends a different tool.
+All three are sound practice, but no roster source states any of them as a rule yet.
+`william-woodruff` names credential persistence as a security issue, but not the setting that prevents it. No citable source covers secret inheritance.
+For workflow checks, the .NET Blog recommends OpenSSF Scorecard. Woodruff invites readers to try zizmor, which he leads, but doesn't say to fail a pull request on it.
 The evidence below is the actions' own documentation, which corroborates a claim and never supports one alone ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
 To promote any of it, either a roster source has to say it, or the maintainer has to adopt it as a house opinion.
 
@@ -70,7 +71,7 @@ It targeted a public preview within three to six months of 2026-03-26. No previe
 
 ## Checking workflows in CI
 
-**The citable source recommends OpenSSF Scorecard.**
+**The .NET Blog recommends OpenSSF Scorecard.**
 The .NET team's write-up on Scorecard for the NuGet ecosystem names read-only workflow tokens as one of the "low-hanging fruit" checks.
 It ranks Dangerous-Workflow, which "Does the project avoid dangerous coding patterns in GitHub Action workflows?", as "the most critical security check".
 For build and release workflows, it says to "pin dependencies by hash".
@@ -89,7 +90,14 @@ A repository that runs both has to turn one rule off until actionlint catches up
 Both are references for their own behaviour here, not for the practice.
 Meziantou's posts already in ci.md cover two of zizmor's audits: SHA pinning, and passing input through environment variables to avoid script injection.
 ([Meziantou: Safely passing extra arguments in GitHub Actions workflows using PowerShell](https://www.meziantou.net/safely-passing-extra-arguments-in-github-actions-workflows-using-powershell.htm))
-Neither he nor any other roster source recommends a workflow linter.
+He doesn't recommend a workflow linter.
+
+**Woodruff names both linters, and stops short of the rule.**
+His zizmor announcement asks readers to "please try it out!". It gives running "automatically in CI on every commit" as a hope for the tool, not as advice.
+He leads zizmor, so that invitation can't carry a recommendation of it alone.
+([Woodruff: Introducing zizmor: now you can have beautiful clean workflows](https://blog.yossarian.net/2024/10/27/Now-you-can-have-beautiful-clean-workflows), 2024-10-27, `william-woodruff`)
+Of actionlint, he says he uses it "much more regularly" than `act`, and that its biggest deficiency for him is "its inability to lint actions instead of just workflows". That describes his own practice, not advice.
+([Woodruff: GitHub Actions could be so much better](https://blog.yossarian.net/2023/09/22/GitHub-Actions-could-be-so-much-better), 2023-09-22, `william-woodruff`)
 
 ## Two changes GitHub has shipped since ci.md was reviewed
 
@@ -124,8 +132,8 @@ actionlint 1.7.12 reports nothing. zizmor 1.31.1 reports:
 
 Four gaps to resolve:
 
-1. **[ci.md](../opinions/ci.md) has no rule on credential persistence or secret inheritance,** and its sample workflow omits `persist-credentials: false`. No roster source supports either rule. Adopting them as house opinions, through `weave-house-opinion`, is the route that exists today. awesome-humans/website already follows both.
-2. **ci.md doesn't recommend checking workflows automatically.** The citable source names Scorecard. actionlint and zizmor are the pull request gates, but no roster source names them. This is also a house opinion, or it waits for a source.
+1. **[ci.md](../opinions/ci.md) has no rule on credential persistence or secret inheritance,** and its sample workflow omits `persist-credentials: false`. No roster source states either rule. Woodruff names credential persistence as an issue, and nothing covers secret inheritance. Adopting them as house opinions, through `weave-house-opinion`, is the route that exists today. awesome-humans/website already follows both.
+2. **ci.md doesn't recommend checking workflows automatically.** The .NET Blog names Scorecard. actionlint and zizmor are the pull request gates, and Woodruff names both, but he doesn't recommend either as a gate. This is also a house opinion, or it waits for a source.
 3. **The workflow fixes in the table are a `ci:` change to this repository,** not an opinion change. They can go ahead now, whatever happens to items 1 and 2, as website's did.
 4. **Two later notes for ci.md:** the v7 `pull_request_target` block belongs beside the script-injection rule once a roster source covers it, and workflow lockfiles belong in a "Coming next" note until they reach GA.
 
@@ -135,4 +143,4 @@ Four gaps to resolve:
 Andrew Lock's Actions posts cover trusted publishing and SBOM attestations, which ci.md already uses.
 The roster had no GitHub Actions security source when this sweep ran, so no `vet-source` candidate came out of it. The tools' own documentation and GitHub's announcements supported every claim.
 `vet-source` admitted William Woodruff as `william-woodruff` on 2026-12-20, as a GitHub Actions security source, and [his notes in AWESOME-HUMANS.md](../AWESOME-HUMANS.md#william-woodruff-citable) give what a citation can rest on.
-The 2026-12-23 harvest searched his GitHub Actions posts. Only the zizmor introduction mentions credential persistence, as [Credential persistence after checkout](#credential-persistence-after-checkout) records.
+The 2026-12-23 harvest searched his GitHub Actions posts. Only the zizmor introduction mentions credential persistence, as [Credential persistence after checkout](#credential-persistence-after-checkout) records. None mentions `secrets: inherit`. [Checking workflows in CI](#checking-workflows-in-ci) records what he says about linters.
