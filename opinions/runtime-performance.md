@@ -173,9 +173,27 @@ For `PublishAot`, pass the file to ILC directly. The `Microsoft.DotNet.ILCompile
 
 ### Native interop
 
-**Declare native calls with `[LibraryImport]`, not `[DllImport]`, and pass callbacks as function pointers to `[UnmanagedCallersOnly]` methods, not as delegates.** `[LibraryImport]` generates the marshalling code at compile time, as C# you can read and step through in a debugger. `[DllImport]` leaves it to an IL stub that the runtime generates. Learn also says that using `DllImport` "isn't an option for platforms that require full Native AOT scenarios". That's broader than what this repository's test found: on .NET 11, a Native AOT app on Linux called `[DllImport]` methods with a string parameter and with a delegate callback, and both worked. Other signatures weren't tested. [SYSLIB1054](https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib1050-1069) reports an import to convert. A delegate works as a callback too, at the cost of keeping it alive for as long as native code can call it. The garbage collector doesn't track a function pointer made from a delegate. A static method has no such lifetime to manage. ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation), [Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices))
+**Declare native calls with `[LibraryImport]`, not `[DllImport]`, and pass callbacks as function pointers to `[UnmanagedCallersOnly]` methods, not as delegates.** `[LibraryImport]` generates the marshalling code at compile time, as C# you can read and step through in a debugger. `[DllImport]` leaves it to an IL stub that the runtime generates. [SYSLIB1054](https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib1050-1069) reports an import to convert. ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation))
+
+A delegate works as a callback too, at the cost of keeping it alive for as long as native code can call it. The garbage collector doesn't track a function pointer made from a delegate. A static method has no such lifetime to manage. ([Microsoft Learn: Native interoperability best practices](https://learn.microsoft.com/dotnet/standard/native-interop/best-practices))
+
+Learn also says that using `DllImport` "isn't an option for platforms that require full Native AOT scenarios". That's broader than what this repository's test found: on .NET 11, a Native AOT app on Linux called `[DllImport]` methods with a string parameter and with a delegate callback, and both worked. Other signatures weren't tested. ([Microsoft Learn: Source generation for platform invokes](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke-source-generation))
 
 ```csharp
+// Before
+using System.Runtime.InteropServices;
+
+internal static class NativeMethods
+{
+    private delegate bool EnumWindowsCallback(nint window, nint lParam);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool EnumWindows(EnumWindowsCallback callback, nint lParam);
+}
+```
+
+```csharp
+// After
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
