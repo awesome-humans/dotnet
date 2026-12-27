@@ -87,6 +87,7 @@ if (!Opinions.DirectoryExists)
 }
 
 List<string> errors = [];
+HashSet<string> written = [];
 
 // Other ecosystems might already have staged beside this one, so only this ecosystem's
 // directory is cleared.
@@ -284,6 +285,7 @@ foreach ((string page, string text) in rosterText)
 // than the opinions.
 int layout = readme.IndexOf("\n## Repository layout", StringComparison.Ordinal);
 string overview = readme[..layout];
+HashSet<string> overviewAnchors = [.. Site.Heading().Matches(overview).Select(heading => "#" + Site.Slug(heading.Groups["text"].Value))];
 Write(pages["README.md"], Rewrite("README.md", overview + "\n", anchorsToGitHub: true));
 
 foreach ((string page, string text) in rosterText)
@@ -667,6 +669,10 @@ string RawLink(string path, string? profile) =>
         : pages.TryGetValue(path, out string? page) ? PageUrl(page)
         : Site.Raw(path);
 
+// Whether a link is to a heading in README.md that the overview leaves out, which only GitHub has.
+bool CutFromOverview(string path, string anchor) =>
+    path == "README.md" && anchor.Length > 0 && !overviewAnchors.Contains(anchor);
+
 // A staged page's URL on the site, which serves page.md at page/ and index.md at its directory.
 string PageUrl(string page)
 {
@@ -723,7 +729,8 @@ string AbsoluteLinks(string source, string text, string? profile, bool citationF
                 return match.Value;
             }
 
-            string url = Directory.Exists(resolved) && !pages.ContainsKey(resolved) ? Site.GitHub(resolved, isDirectory: true)
+            string url = CutFromOverview(resolved, anchor) ? Site.GitHub(resolved, isDirectory: false)
+                : Directory.Exists(resolved) && !pages.ContainsKey(resolved) ? Site.GitHub(resolved, isDirectory: true)
                 : citationFree && IsOpinion(resolved) ? CitationFreeLink(resolved, profile)
                 : RawLink(resolved, profile);
             return $"]({url}{anchor})";
@@ -838,6 +845,11 @@ string Target(string source, string from, string target, bool anchorsToGitHub)
         return target;
     }
 
+    if (CutFromOverview(resolved, anchor))
+    {
+        return Site.GitHub(resolved, isDirectory: false) + anchor;
+    }
+
     if (pages.TryGetValue(resolved, out string? page))
     {
         return Site.Normalise(Path.GetRelativePath(Path.GetDirectoryName(from) ?? "", page)) + anchor;
@@ -852,8 +864,15 @@ string Target(string source, string from, string target, bool anchorsToGitHub)
     return target;
 }
 
+// Two files that land on one page are an error, because the second would replace the first.
 void Write(string page, string content)
 {
+    if (!written.Add(page))
+    {
+        errors.Add($"{page}: two files land on this page; rename one of them");
+        return;
+    }
+
     string path = Path.Combine(docsDirectory, page);
     Directory.CreateDirectory(Path.GetDirectoryName(path)!);
     File.WriteAllText(path, content);
@@ -880,8 +899,8 @@ internal sealed record NavSection(string Title, NavItem[] Items) : NavItem(Title
 
 internal static partial class Site
 {
-    // One source in the contract's sources.json, from its roster row and the heading of its
-    // notes, which holds the marking. A person's name is the start of their Source link
+    // One source in the contract's sources.json, from its roster row and its notes, which hold
+    // the marking. A person's name is the start of their Source link
     // text, before ": ", " (", or "'s", as AWESOME-HUMANS.md: How the roster is organised
     // requires. A publication's is the whole link text. Since keeps only its leading year,
     // so "~2016 (docs.microsoft.com era)" exports as "~2016".
@@ -905,11 +924,13 @@ internal static partial class Site
             errors.Add($"AWESOME-HUMANS.md: the Since cell for '{id}' is '{since}', not a year, a ~year, or —");
         }
 
-        Match heading = Regex.Match(roster, $@"^### `{Regex.Escape(id)}`:(?<rest>.*)$", RegexOptions.Multiline);
-        string? marking = heading.Groups["rest"].Value switch
+        // The notes run to the next source's, or to the end of the section, as validate-sources
+        // reads them.
+        Match notes = Regex.Match(roster, $@"^### `{Regex.Escape(id)}`.*(?:\n(?!## |### `).*)*", RegexOptions.Multiline);
+        string? marking = notes.Value switch
         {
-            string rest when rest.Contains("**Corroborate.**", StringComparison.Ordinal) => "corroborate",
-            string rest when rest.Contains("**Discovery-only.**", StringComparison.Ordinal) => "discovery-only",
+            string body when body.Contains("**Discovery-only.**", StringComparison.Ordinal) => "discovery-only",
+            string body when body.Contains("**Corroborate.**", StringComparison.Ordinal) => "corroborate",
             _ => null,
         };
 
