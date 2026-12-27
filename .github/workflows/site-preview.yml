@@ -4,7 +4,8 @@ name: Site preview
 # /dotnet/ section and every other ecosystem at main, and deploys it as a preview at its
 # own URL. awesome-humans/website owns the build and the deploy; this repository only
 # stages its pages, as agents/site.md describes. A pull request from a fork builds but
-# doesn't deploy, because GitHub doesn't give a fork's pull request any secrets.
+# doesn't deploy, because GitHub doesn't give a fork's pull request any secrets. A copy of
+# this repository outside the organisation skips both jobs.
 on:
   pull_request:
 
@@ -18,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository_owner == 'awesome-humans'
     uses: awesome-humans/website/.github/workflows/build.yml@9b5e30782134ba0e8ce0bd4d10d19826f71e2f31 # main
     with:
       ecosystem: dotnet
@@ -25,6 +27,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.repository_owner == 'awesome-humans'
     uses: awesome-humans/website/.github/workflows/deploy.yml@9b5e30782134ba0e8ce0bd4d10d19826f71e2f31 # main
     with:
       preview-alias: pr-dotnet-${{ github.event.pull_request.number }}
