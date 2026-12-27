@@ -307,7 +307,7 @@ internal static partial class Patterns
 
     // A Scope bullet's bold title: its text and target, in groups 1 and 2, when it is a link,
     // as in **[Title](...):**, and group 3 when it is plain text, as in **Libraries:**.
-    [GeneratedRegex(@"^- \*\*(?:\[([^\]]+)]\(([^)#\s]+)[^)]*\)|([^*]+?):?\*\*)", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^- \*\*(?:\[([^\]]+)]\(([^)#\s]+)(?:#[^)\s]*)?(?:\s+""[^""]*"")?\)|([^*]+?):?\*\*)", RegexOptions.Multiline)]
     internal static partial Regex ScopeBullet();
 
     [GeneratedRegex(@"^[├└]── opinions/")]

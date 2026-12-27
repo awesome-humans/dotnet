@@ -115,7 +115,7 @@ foreach ((string path, IDictionary? fields, string? readError, string[] fieldsFo
         {
             errors.Add($"{path}: '{field}' must be a list");
         }
-        else if (items.Length == 0 || items.Contains(""))
+        else if (items.Contains(""))
         {
             errors.Add($"{path}: '{field}' has an empty item");
         }
@@ -143,7 +143,7 @@ foreach ((string path, IDictionary? fields, string? readError, string[] fieldsFo
     // agents/metadata.md: a sources list is sorted by ID, `house` included. One order means two
     // edits that add the same source land on the same line, and a reader scanning for an
     // ID knows where to look.
-    if (fields.Contains("sources") && ListItems(fields["sources"]) is string[] ids)
+    if (fields.Contains("sources") && ListItems(fields["sources"]) is string[] ids && !ids.Contains(""))
     {
         string[] sorted = [.. ids.Order(StringComparer.Ordinal)];
         if (!ids.SequenceEqual(sorted, StringComparer.Ordinal))
@@ -180,11 +180,12 @@ static bool IsEmpty(object? value) => value switch
 };
 
 // A field's items in declared order: a YAML list from frontmatter, or the comma-separated
-// text of a comment header. Null when the value is neither.
+// text of a comment header. Each item is trimmed, and a blank one is kept, so it's reported.
+// Null when the value is neither.
 static string[]? ListItems(object? value) => value switch
 {
-    string text => text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
-    IList list => [.. list.Cast<object?>().Select(entry => entry?.ToString() ?? "")],
+    string text => text.Split(',', StringSplitOptions.TrimEntries),
+    IList list => [.. list.Cast<object?>().Select(entry => entry?.ToString()?.Trim() ?? "")],
     _ => null,
 };
 
