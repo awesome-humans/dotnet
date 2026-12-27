@@ -16,7 +16,7 @@
     "prettier": "3.10.3"
   },
   "overrides": {
-    "katex": "0.19.1",
+    "katex": "0.19.4",
     "smol-toml": "1.9.1"
   }
 }
