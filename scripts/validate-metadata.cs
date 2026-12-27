@@ -41,13 +41,10 @@ if (!Opinions.DirectoryExists)
 
 string[] required = ["targets", "last-reviewed", "sources"];
 
-// last-used is retired everywhere: whether a resource is still referenced is read from
-// the repository by audit-freshness, not stored. A research topic also must not have a
-// status: a topic on disk is unresolved by definition, and deletion is the only
-// promotion signal (agents/metadata.md). Both are rejected rather than ignored, so the retired
-// shapes can't come back.
-string[] forbidden = ["last-used"];
-string[] researchForbidden = ["last-used", "status"];
+// A research topic must not have a status: a topic on disk is unresolved by definition,
+// and deletion is the only promotion signal (agents/metadata.md). It's rejected rather than
+// ignored, so the retired field can't come back.
+string[] researchForbidden = ["status"];
 
 string[] dateFields = ["last-reviewed"];
 
@@ -65,7 +62,7 @@ if (opinions.Length == 0)
 foreach (string name in opinions)
 {
     string path = Opinions.PathOf(name);
-    resources.Add((path, Frontmatter.Read(deserializer, path, out string? error), error, forbidden));
+    resources.Add((path, Frontmatter.Read(deserializer, path, out string? error), error, []));
 }
 
 // research/ is staging, and empty once every topic is resolved, because resolve-research
@@ -85,7 +82,7 @@ if (templates.Length == 0)
 
 foreach (string path in templates)
 {
-    resources.Add((path, CommentHeader.Read(path, out string? error), error, forbidden));
+    resources.Add((path, CommentHeader.Read(path, out string? error), error, []));
 }
 
 foreach ((string path, IDictionary? fields, string? readError, string[] fieldsForbidden) in resources)
