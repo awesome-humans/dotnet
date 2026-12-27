@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     if: github.repository_owner == 'awesome-humans'
-    uses: awesome-humans/website/.github/workflows/build.yml@9b5e30782134ba0e8ce0bd4d10d19826f71e2f31 # main
+    uses: awesome-humans/website/.github/workflows/build.yml@d0585ddc6369aea07d770fcf967f32f02760016e # main
     with:
       ecosystem: dotnet
       ref: ${{ github.event.pull_request.head.sha }}
@@ -28,7 +28,7 @@ jobs:
   deploy:
     needs: build
     if: github.repository_owner == 'awesome-humans'
-    uses: awesome-humans/website/.github/workflows/deploy.yml@9b5e30782134ba0e8ce0bd4d10d19826f71e2f31 # main
+    uses: awesome-humans/website/.github/workflows/deploy.yml@d0585ddc6369aea07d770fcf967f32f02760016e # main
     with:
       preview-alias: pr-dotnet-${{ github.event.pull_request.number }}
     # Pass only the secrets deploy.yml needs, not `secrets: inherit`.
