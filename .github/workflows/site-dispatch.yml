@@ -17,7 +17,7 @@ jobs:
   dispatch:
     # Skipped in a copy of this repository outside the organisation, which has no site to update.
     if: github.repository_owner == 'awesome-humans'
-    uses: awesome-humans/website/.github/workflows/dispatch.yml@71a28b60889c5044457389a4437aa0d09c11705e # main
+    uses: awesome-humans/website/.github/workflows/dispatch.yml@c8b3cc969b611ce4f233539c93adeb0332bdfe20 # main
     with:
       ecosystem: dotnet
       app-client-id: ${{ vars.APP_CLIENT_ID }}

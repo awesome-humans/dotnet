@@ -13,4 +13,4 @@ jobs:
   remind:
     permissions:
       issues: write # opens the reminder issue here
-    uses: awesome-humans/website/.github/workflows/harvest-reminder.yml@71a28b60889c5044457389a4437aa0d09c11705e # main
+    uses: awesome-humans/website/.github/workflows/harvest-reminder.yml@c8b3cc969b611ce4f233539c93adeb0332bdfe20 # main
