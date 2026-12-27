@@ -46,6 +46,8 @@ string[] required = ["targets", "last-reviewed", "sources"];
 // ignored, so the retired field can't come back.
 string[] researchForbidden = ["status"];
 
+string[] listFields = ["targets", "sources"];
+
 string[] dateFields = ["last-reviewed"];
 
 List<string> errors = [];
@@ -101,6 +103,24 @@ foreach ((string path, IDictionary? fields, string? readError, string[] fieldsFo
         }
     }
 
+    foreach (string field in listFields)
+    {
+        // The required-field check above reports an empty value.
+        if (!fields.Contains(field) || IsEmpty(fields[field]))
+        {
+            continue;
+        }
+
+        if (ListItems(fields[field]) is not string[] items)
+        {
+            errors.Add($"{path}: '{field}' must be a list");
+        }
+        else if (items.Length == 0 || items.Contains(""))
+        {
+            errors.Add($"{path}: '{field}' has an empty item");
+        }
+    }
+
     foreach (string field in fieldsForbidden)
     {
         if (fields.Contains(field))
@@ -123,7 +143,7 @@ foreach ((string path, IDictionary? fields, string? readError, string[] fieldsFo
     // agents/metadata.md: a sources list is sorted by ID, `house` included. One order means two
     // edits that add the same source land on the same line, and a reader scanning for an
     // ID knows where to look.
-    if (fields.Contains("sources") && SourceIds(fields["sources"]) is string[] ids)
+    if (fields.Contains("sources") && ListItems(fields["sources"]) is string[] ids)
     {
         string[] sorted = [.. ids.Order(StringComparer.Ordinal)];
         if (!ids.SequenceEqual(sorted, StringComparer.Ordinal))
@@ -159,10 +179,9 @@ static bool IsEmpty(object? value) => value switch
     _ => false,
 };
 
-// The source IDs in declared order: a YAML list from frontmatter, or the comma-separated
-// text of a comment header. Null when the value is neither, which the required-field and
-// roster checks already report.
-static string[]? SourceIds(object? value) => value switch
+// A field's items in declared order: a YAML list from frontmatter, or the comma-separated
+// text of a comment header. Null when the value is neither.
+static string[]? ListItems(object? value) => value switch
 {
     string text => text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
     IList list => [.. list.Cast<object?>().Select(entry => entry?.ToString() ?? "")],

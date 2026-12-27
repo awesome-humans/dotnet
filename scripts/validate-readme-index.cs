@@ -65,11 +65,13 @@ HashSet<string> paths = [.. opinions.Select(Opinions.PathOf)];
 
 if (scope is not null)
 {
-    // Opinion paths the Scope section links to, in any Markdown link style.
+    // Only a bullet's own title link lists an opinion. A link in its text, or a reference
+    // definition that nothing uses, doesn't.
     HashSet<string> linked =
     [
-        .. Patterns.InlineOpinionLink().Matches(scope).Select(match => match.Groups[1].Value),
-        .. Patterns.ReferenceOpinionLink().Matches(scope).Select(match => match.Groups[1].Value),
+        .. Patterns.ScopeBullet().Matches(scope)
+            .Select(match => match.Groups[2].Value)
+            .Where(target => target.StartsWith($"{Opinions.DirectoryName}/", StringComparison.Ordinal)),
     ];
 
     foreach (string path in paths)
@@ -237,7 +239,7 @@ static List<(string Title, bool Linked)> ScopeBullets(string scope) =>
 [
     .. Patterns.ScopeBullet().Matches(scope).Select(match => match.Groups[1].Success
         ? (match.Groups[1].Value, true)
-        : (match.Groups[2].Value, false)),
+        : (match.Groups[3].Value, false)),
 ];
 
 // Files listed under the `opinions/` node of the repository layout tree, in tree order.
@@ -303,17 +305,9 @@ internal static partial class Patterns
     [GeneratedRegex(@"^## (.*)$", RegexOptions.Multiline)]
     internal static partial Regex SectionHeading();
 
-    // Inline link to an opinion file, with an optional #anchor and optional "title".
-    [GeneratedRegex(@"]\(\s*(opinions/[\w.-]+\.md)(?:#[^)\s]*)?(?:\s+""[^""]*"")?\s*\)")]
-    internal static partial Regex InlineOpinionLink();
-
-    // Reference-style link definition: [label]: opinions/x.md
-    [GeneratedRegex(@"^\s*\[[^\]]+]:\s*(opinions/[\w.-]+\.md)", RegexOptions.Multiline)]
-    internal static partial Regex ReferenceOpinionLink();
-
-    // A Scope bullet's bold title: group 1 when it is a link, as in **[Title](...):**, and
-    // group 2 when it is plain text, as in **Libraries:**.
-    [GeneratedRegex(@"^- \*\*(?:\[([^\]]+)]|([^*]+?):?\*\*)", RegexOptions.Multiline)]
+    // A Scope bullet's bold title: its text and target, in groups 1 and 2, when it is a link,
+    // as in **[Title](...):**, and group 3 when it is plain text, as in **Libraries:**.
+    [GeneratedRegex(@"^- \*\*(?:\[([^\]]+)]\(([^)#\s]+)[^)]*\)|([^*]+?):?\*\*)", RegexOptions.Multiline)]
     internal static partial Regex ScopeBullet();
 
     [GeneratedRegex(@"^[├└]── opinions/")]
