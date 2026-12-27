@@ -25,7 +25,7 @@ As [agents/orchestration.md](../../agents/orchestration.md) describes, delegate 
    - **From an issue:** When you're given an issue number, read it with `gh issue view <number> --json title,body,labels`. An issue labelled `vet-source` came from the Suggest a source form, which `awesome-humans/website`'s intake moved here. Its form fields give the name, the main URL, three sample posts, the year writing started, why the suggester thinks it qualifies, and their relationship to the source. Treat them as leads to check, never as evidence.
    - **An opt-out:** An issue labelled `opt-out` names a source whose author asked to stop being cited, and the maintainer verified the request. Skip to [Opt-outs](#opt-outs).
 2. **Check every ecosystem's opt-outs first.** An opt-out from one ecosystem covers all of them, so read the `## Opted out` section of every other ecosystem's `AWESOME-HUMANS.md` before you gather any evidence.
-   - List the ecosystem repositories with `gh repo list awesome-humans`, and read each roster with `gh api repos/awesome-humans/<repository>/contents/AWESOME-HUMANS.md -H 'Accept: application/vnd.github.raw'`. Today that's `awesome-humans/rust`.
+   - List the ecosystem repositories with `gh repo list awesome-humans`, and read each roster with `gh api repos/awesome-humans/<repository>/contents/AWESOME-HUMANS.md -H 'Accept: application/vnd.github.raw'`. Today that's `awesome-humans/rust` and `awesome-humans/kubernetes`.
    - **A candidate listed there is declined without vetting.** Never re-run the criteria on it: its author asked not to be cited. Add no roster row and no source notes. Skip to step 6.3, and log the decline with a link to the other roster's entry, in a pull request that holds only the log entry.
    - **If this roster lists the source too,** don't log a decline. Follow [Opt-outs](#opt-outs) for it here, and link the other roster's entry where [Opt-outs](#opt-outs) step 3 links the `awesome-humans/website` issue.
 3. **Establish the track record** against each criterion:
@@ -43,7 +43,7 @@ As [agents/orchestration.md](../../agents/orchestration.md) describes, delegate 
    | Strong on depth and accuracy, but short on longevity | **Watch list,** with the blocker recorded                               |
    | An aggregator, such as a link roundup or newsletter  | **Admit,** marked `**Discovery-only.**`. It never appears in `sources:` |
    | Thin on depth, but sound on the other three criteria | **Admit,** marked `**Corroborate.**`                                    |
-   | Anything else                                        | **Decline,** with a one-line reason in the pull request only            |
+   | Anything else                                        | **Decline,** with a one-line reason in the decision log                 |
 
    The table decides whether a source is citable. A marking or a usage limit says what a citation can rest on.
 
@@ -66,7 +66,7 @@ An opt-out removes citations, and the roster keeps only enough to turn away a la
 1. **Move the row** to the `## Opted out` table, in ID order. If the section still reads "No source has opted out.", replace that line with a table that has the same columns as the others. If the row leaves the Citable table, update all three counts above it, as for a demotion.
 2. **Delete the source's section** under `## Source notes`. `just validate-sources` fails while it's there.
 3. **Log the decision:** the date, the source ID, and the link to the `awesome-humans/website` issue. Never quote the requester or name anyone beyond the source ID.
-4. **Re-source every citation.** `just validate-sources` lists each opinion and template that still cites the ID. Re-source each claim with `research-topic`, or cut it back to what other citable sources support. In the pull request, list each claim and what happened to it.
+4. **Re-source every citation.** `just validate-sources` lists each opinion and template that still cites the ID. It doesn't read `research/`, so search the topics there for the ID and the source's URLs, such as with `git grep -nF -e '<source-id>' -e '<source-domain>' -- research/`. Run the same search on the head of each open pull request that changes `research/`. No topic can name an opted-out source, even flagged as unvetted. Re-source each claim with `research-topic`, or cut it back to what other citable sources support. In the pull request, list each claim and what happened to it.
 5. **Open the pull request** with the [`source.md`](https://github.com/awesome-humans/.github/blob/main/PULL_REQUEST_TEMPLATE/source.md) template and a `Refs: awesome-humans/website#<number>` trailer, which doesn't close the issue. Comment the pull request on the `awesome-humans/website` issue, which the maintainer closes once every ecosystem's pull request has merged. When step 2 sent the source here and there's no issue, leave out the trailer and the comment, and link the other roster's entry in the description instead, with a reference-style link.
 
 Opting back in is a suggestion like any other. The source leaves `## Opted out` only on admission.
