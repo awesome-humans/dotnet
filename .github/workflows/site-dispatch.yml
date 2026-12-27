@@ -4,9 +4,8 @@ name: Site dispatch
 # awesome-humans.net with the new /dotnet/ pages. The dispatch sends no content:
 # website fetches every ecosystem at main itself.
 #
-# It sends the dispatch as the organisation's awesome-humans-app, with a short-lived token
-# limited to the website repository. The APP_CLIENT_ID variable and APP_PRIVATE_KEY
-# secret are set on the organisation.
+# website's reusable dispatch.yml sends it as the organisation's awesome-humans-app. The
+# APP_CLIENT_ID variable and APP_PRIVATE_KEY secret are set on the organisation.
 on:
   push:
     branches: [main]
@@ -16,22 +15,12 @@ permissions: {}
 
 jobs:
   dispatch:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Mint an app token for website
-        id: token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          owner: awesome-humans
-          repositories: website
-          permission-contents: write
-
-      - name: Send ecosystem-updated to website
-        env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-        run: |
-          gh api repos/awesome-humans/website/dispatches --input - <<EOF
-          {"event_type": "ecosystem-updated", "client_payload": {"ecosystem": "dotnet", "sha": "$GITHUB_SHA"}}
-          EOF
+    # Skipped in a copy of this repository outside the organisation, which has no site to update.
+    if: github.repository_owner == 'awesome-humans'
+    uses: awesome-humans/website/.github/workflows/dispatch.yml@c8b3cc969b611ce4f233539c93adeb0332bdfe20 # main
+    with:
+      ecosystem: dotnet
+      app-client-id: ${{ vars.APP_CLIENT_ID }}
+    # Pass only the secret dispatch.yml needs, not `secrets: inherit`.
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

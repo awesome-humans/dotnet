@@ -3,8 +3,10 @@
 rules:
   ref-version-mismatch:
     ignore:
-      # site-preview.yml pins website's workflows to a commit on main, commented # main.
+      # These pin website's workflows to a commit on main, commented # main.
       # Renovate bumps the pin weekly, but main moves several times a day, so the pin is
       # rarely main's head, and the check would fail every pull request over a change
       # made in website.
+      - harvest-reminder.yml
+      - site-dispatch.yml
       - site-preview.yml
