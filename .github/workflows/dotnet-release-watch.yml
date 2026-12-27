@@ -1,6 +1,7 @@
 # Watches the official .NET releases index for new GA releases, and opens a pull
-# request when the known state changes. The runtime, ASP.NET Core, and the SDK ship
-# together per channel.
+# request when the known state changes. When the index matches main again, the next run
+# closes that pull request and deletes its branch. The runtime, ASP.NET Core, and the SDK
+# ship together per channel.
 #
 # The pull request is a TRIGGER, not the update: it refreshes only
 # .github/state/dotnet-releases.json. To fold the release into opinions/ and templates/,
@@ -73,26 +74,24 @@ jobs:
         id: diff
         run: |
           set -euo pipefail
-          if git diff --quiet -- .github/state/dotnet-releases.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            # Random delimiter, because the summary is remote content: a diff line reading
-            # exactly the delimiter would close the block early and let the rest be parsed
-            # as further step outputs (opinions/ci.md on never interpolating input).
-            delimiter="EOF_$(openssl rand -hex 16)"
-            {
-              echo "summary<<$delimiter"
-              git diff -- .github/state/dotnet-releases.json | grep -E '^[+-] ' || true
-              echo "$delimiter"
-            } >> "$GITHUB_OUTPUT"
-          fi
+          # Random delimiter, because the summary is remote content: a diff line reading
+          # exactly the delimiter would close the block early and let the rest be parsed
+          # as further step outputs (opinions/ci.md on never interpolating input).
+          delimiter="EOF_$(openssl rand -hex 16)"
+          {
+            echo "summary<<$delimiter"
+            git diff -- .github/state/dotnet-releases.json | grep -E '^[+-] ' || true
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Open trigger PR
-        if: steps.diff.outputs.changed == 'true'
+      # Runs even without a change: when the snapshot matches main, delete-branch removes a
+      # leftover branch, which closes its pull request. Otherwise a release that upstream
+      # withdraws would leave its trigger open.
+      - name: Open, update, or close the trigger PR
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           branch: automation/dotnet-release-watch
+          delete-branch: true
           title: "chore: new .NET GA release detected"
           commit-message: "chore: update .NET GA release snapshot"
           labels: dotnet-release
