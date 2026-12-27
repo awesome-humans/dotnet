@@ -30,7 +30,6 @@ A `research/` topic has no status field. Promoting or discarding a topic deletes
 
 Rules:
 
-- **Don't record when a resource was used.** A `last-used` field is rejected. Writing a date on every read left uncommitted edits in every checkout an agent read from, and they conflicted with real changes to the same line. To find pruning candidates, `audit-freshness` counts what refers to each opinion and template instead.
 - **Update `last-reviewed` only after you verify the content against its sources.**
 - **Use `sources` IDs that exist in `AWESOME-HUMANS.md`,** either in the roster tables or as a house profile's reserved `house:<profile>` ID.
   - CI reads the `**Discovery-only.**` and `**Corroborate.**` markings from a source's section under `## Source notes`, not from its table row.
