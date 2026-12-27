@@ -285,6 +285,7 @@ foreach ((string page, string text) in rosterText)
 // than the opinions.
 int layout = readme.IndexOf("\n## Repository layout", StringComparison.Ordinal);
 string overview = readme[..layout];
+HashSet<string> overviewAnchors = [.. Site.Heading().Matches(overview).Select(heading => "#" + Site.Slug(heading.Groups["text"].Value))];
 Write(pages["README.md"], Rewrite("README.md", overview + "\n", anchorsToGitHub: true));
 
 foreach ((string page, string text) in rosterText)
@@ -668,6 +669,10 @@ string RawLink(string path, string? profile) =>
         : pages.TryGetValue(path, out string? page) ? PageUrl(page)
         : Site.Raw(path);
 
+// Whether a link is to a heading in README.md that the overview leaves out, which only GitHub has.
+bool CutFromOverview(string path, string anchor) =>
+    path == "README.md" && anchor.Length > 0 && !overviewAnchors.Contains(anchor);
+
 // A staged page's URL on the site, which serves page.md at page/ and index.md at its directory.
 string PageUrl(string page)
 {
@@ -724,7 +729,8 @@ string AbsoluteLinks(string source, string text, string? profile, bool citationF
                 return match.Value;
             }
 
-            string url = Directory.Exists(resolved) && !pages.ContainsKey(resolved) ? Site.GitHub(resolved, isDirectory: true)
+            string url = CutFromOverview(resolved, anchor) ? Site.GitHub(resolved, isDirectory: false)
+                : Directory.Exists(resolved) && !pages.ContainsKey(resolved) ? Site.GitHub(resolved, isDirectory: true)
                 : citationFree && IsOpinion(resolved) ? CitationFreeLink(resolved, profile)
                 : RawLink(resolved, profile);
             return $"]({url}{anchor})";
@@ -837,6 +843,11 @@ string Target(string source, string from, string target, bool anchorsToGitHub)
     if (path.Length == 0)
     {
         return target;
+    }
+
+    if (CutFromOverview(resolved, anchor))
+    {
+        return Site.GitHub(resolved, isDirectory: false) + anchor;
     }
 
     if (pages.TryGetValue(resolved, out string? page))
