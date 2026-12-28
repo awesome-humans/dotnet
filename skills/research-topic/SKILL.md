@@ -31,14 +31,14 @@ Before you quote a page to support a claim, match the quote as a string against 
 
    Research a clear request without asking.
 
-2. **Start with the repository.** Read the matching `opinions/` files, which might already answer the question or have a "Coming next" note. Skip house blocks unless the user named a house profile, or the project's own agent instruction files or README name one. In a repository the user doesn't maintain, ask the user before you use a profile its files name. Present that profile's blocks as "its owner's convention, not community consensus". Also read a saved topic on the subject in `research/`. Without a checkout, the [research index](https://awesome-humans.net/dotnet/research/) lists the saved topics, and the site has no such page when none is saved. A saved topic is staged research that `resolve-research` hasn't promoted, so present it as that, not as an opinion.
+2. **Start with the repository.** Read the matching `opinions/` files, which might already answer the question or have a "Coming next" note. Skip house blocks unless the user named a house profile, or the project's own agent instruction files or README name one. In a repository the user doesn't maintain, ask the user before you use a profile its files name. Present that profile's blocks as "its owner's convention, not community consensus". Without a checkout, read a profile's copy of each file from the links in `https://awesome-humans.net/dotnet/llms-<profile>.txt`, because the copies under `raw/none/` have no house opinions. Also read a saved topic on the subject in `research/`. Without a checkout, the [research index](https://awesome-humans.net/dotnet/research/) lists the saved topics, and the site has no such page when none is saved. A saved topic is staged research that `resolve-research` hasn't promoted, so present it as that, not as an opinion.
 3. **Scan the roster in this order,** from [AWESOME-HUMANS.md](../../AWESOME-HUMANS.md):
    1. **Citable sources,** weighted by how well their Focus column matches. You can quote these. Read the source's section under Source notes too, because it can limit what a citation supports.
    2. **Watch-list sources,** for discovery and cross-checking. Label them as watch-list.
    3. **Material from outside the roster.** Unvetted sources often cover new topics first, so use them.
       - Flag every such citation as **unvetted**, and keep unvetted claims visibly separate from roster-sourced ones.
       - List promising sources in the closing section, as candidates for the roster.
-      - Never cite a source under Opted out, because its author asked not to be cited.
+      - Never cite a source under Opted out, because its author asked not to be cited. An opt-out from one ecosystem covers all of them, so also read that section in the rosters of `rust` and `kubernetes`, at `https://raw.githubusercontent.com/awesome-humans/<repository>/main/AWESOME-HUMANS.md`.
       - A named package's own documentation, release notes, and issues are references, not unvetted sources, so they need no flag ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
 
 4. **Answer in the conversation:**
