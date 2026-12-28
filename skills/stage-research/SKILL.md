@@ -41,7 +41,7 @@ Before you use an excerpt to support a claim, match it as a string against the p
 
    Then start the worktree, following [agents/worktrees.md](../../agents/worktrees.md), and create it before the first write:
    - **No saved topic:** Start it on the new branch `research/<topic-slug>`, such as `research/union-types`.
-   - **A topic in `research/`:** Start it on the new branch too. Build on that file, refresh its dates, and don't start a second topic.
+   - **A topic in `research/`:** Start it on the new branch too. Build on that file, and don't start a second topic. Update its `last-reviewed` only once every claim in it has been checked again.
    - **A topic on an existing `research/<topic-slug>` branch:** Don't create a second branch or a second slug. Add a worktree for the existing branch with `git worktree add <dir> research/<topic-slug>`, and build on the topic there. If another worktree already holds the branch, Git refuses to add a second. Work in that one, once whoever is using it agrees.
 
 3. **Read the opinions and scan the roster,** as steps 2 and 3 of `research-topic` do. Research accepts any source. **Promotion is the strict gate,** as [Persistence and lifecycle](#persistence-and-lifecycle) describes.
