@@ -42,7 +42,7 @@ Before you quote a page to support a claim, match the quote as a string against 
    3. **Material from outside the roster.** Unvetted sources often cover new topics first, so use them.
       - Flag every such citation as **unvetted**, and keep unvetted claims visibly separate from roster-sourced ones.
       - List promising sources in the closing section, as candidates for the roster.
-      - Never cite a source under Opted out, because its author asked not to be cited. An opt-out from one ecosystem covers all of them, so also read that section in every other ecosystem's roster, at `https://raw.githubusercontent.com/awesome-humans/<repository>/main/AWESOME-HUMANS.md`. Today those are `rust` and `kubernetes`.
+      - Never cite a source under Opted out, because its author asked not to be cited. An opt-out from one ecosystem covers all of them, so also read that section in every other ecosystem's roster, at `https://raw.githubusercontent.com/awesome-humans/<repository>/main/AWESOME-HUMANS.md`. Find the ecosystems in the [organisation's repositories](https://github.com/orgs/awesome-humans/repositories). Today the others are `rust` and `kubernetes`.
       - A named package's own documentation, release notes, and issues are references, not unvetted sources, so they need no flag ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
 
 4. **Answer in the conversation:**
