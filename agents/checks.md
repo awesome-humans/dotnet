@@ -18,6 +18,7 @@
 - Entry points use kebab-case names because you type them on a command line. Helper files take the name of the type they contain, following C# file-naming convention.
 - Add a check as a script with a recipe, not as an inline script in a workflow, and hold it to the repository's own opinions: `global.json` pins the SDK, `TreatWarningsAsErrors` is on, the language version is latest, and the `[scripts/*.cs]` block in `.editorconfig` turns the analyzer set into build failures.
 - When you add or rename a script, add or rename its recipe, and update the [Repository scripts](../README.md#repository-scripts) table and the layout tree.
+- When a job fails because install-action doesn't support a tool's version, update install-action to a release whose manifest has that version, and never remove `fallback: none`.
 - Renovate bumps `#:package` pins. It reads the directive but only scans `.cs` files under `scripts/`, because `renovate.json` opts that directory into the NuGet manager. A check placed anywhere else wouldn't get bumped.
 
 ## Links
