@@ -20,7 +20,7 @@ The writers are listed in [AWESOME-HUMANS.md](AWESOME-HUMANS.md): people and pub
   npx skills add https://awesome-humans.net/dotnet
   ```
 
-The command installs three skills:
+The command asks which of these three skills to install. Keep `follow-dotnet-opinions` selected, because it holds the opinions and templates the other two read.
 
 | Installed as             | Skill                                                | What your agent does with it                                                    |
 | ------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------- |
